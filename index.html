@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamburg English Internships — jobs.penghaus.com</title>
+  <meta name="description" content="English-speaking internships and working student roles in Hamburg. No German required." />
+  <link rel="canonical" href="https://jobs.penghaus.com/" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --ink: #161614;
+      --muted: #6b6a65;
+      --border: #e8e6df;
+      --accent: #9f2d20;
+      --hover: #f3f1eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+
+    /* Header: minimal single block */
+    header {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 16px; padding-bottom: 28px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+    .brand span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* Inline subscribe */
+    .sub-form { display: flex; gap: 6px; align-items: center; }
+    .sub-form input {
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
+      background: #fff; font-size: 13px; width: 190px; color: var(--ink); outline: none;
+    }
+    .sub-form input:focus { border-color: var(--ink); }
+    .sub-form button {
+      padding: 6px 12px; border: 0; border-radius: 6px; background: var(--ink); color: #fff;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .sub-form button:hover { background: var(--accent); }
+
+    /* Single-row filter bar */
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 16px; }
+    .tab {
+      background: none; border: 0; padding: 4px 0; font-size: 13px; color: var(--muted);
+      cursor: pointer; position: relative; font-weight: 500;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--ink); font-weight: 600; }
+    .tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 2px; background: var(--accent);
+    }
+    .right-filters { display: flex; align-items: center; gap: 10px; }
+    select, .search {
+      border: 1px solid var(--border); border-radius: 6px; background: #fff;
+      padding: 5px 9px; font-size: 13px; color: var(--ink); outline: none;
+    }
+    .search { width: 150px; }
+    select:focus, .search:focus { border-color: var(--ink); }
+
+    /* Clean row list */
+    .list { margin-top: 4px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 8px; border-bottom: 1px solid var(--border);
+      text-decoration: none; color: inherit; border-radius: 6px; transition: background 0.1s;
+    }
+    .row:hover { background: var(--hover); }
+    .row-main { min-width: 0; }
+    .row-title {
+      font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot-new {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+    .row-meta {
+      font-size: 13px; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .row-right {
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+      font-size: 12px; color: var(--muted);
+    }
+    .chip {
+      padding: 2px 7px; border-radius: 4px; background: #efede6; color: var(--ink); font-weight: 500;
+    }
+    .arrow { font-size: 14px; color: var(--muted); }
+    .row:hover .arrow { color: var(--accent); }
+
+    .empty { padding: 56px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    footer {
+      margin-top: 36px; font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .wrap { padding-top: 28px; }
+      .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .row-right { width: 100%; justify-content: space-between; }
+      .sub-form, .sub-form input { width: 100%; }
+      .search { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Hamburg Internships</h1>
+        <span>English-only · No German required</span>
+      </div>
+      <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="_blank">
+        <input type="email" name="email" placeholder="Daily digest email" required aria-label="Email" />
+        <input type="hidden" value="1" name="embed" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </header>
+
+    <div class="bar">
+      <div class="tabs" id="cat-tabs">
+        <button class="tab active" data-cat="ALL">All</button>
+        <button class="tab" data-cat="Business">Business</button>
+        <button class="tab" data-cat="Analytics">Analytics</button>
+        <button class="tab" data-cat="Event_Planning">Events &amp; Community</button>
+        <button class="tab" data-cat="HR">HR</button>
+      </div>
+      <div class="right-filters">
+        <select id="type-filter" aria-label="Role type">
+          <option value="ALL">All types</option>
+          <option value="Internship">Internship</option>
+          <option value="Working_Student">Working Student</option>
+        </select>
+        <input class="search" id="search" type="search" placeholder="Filter…" aria-label="Search" />
+      </div>
+    </div>
+
+    <main class="list" id="job-list"></main>
+
+    <footer>
+      <span id="meta-line"></span>
+      <span><a href="https://penghaus.com">penghaus.com</a> · <a href="/jobs.json">json</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"updated":"2026-12-19 05:23","count":11,"jobs":[{"id":"smartrecruiters:744000167918906","company":"Eurofins","size":"Large","title":"Working Student (m/f/d) Data Management & International Project Support","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, de (Remote)","summary":"Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.","url":"https://jobs.smartrecruiters.com/Eurofins/744000167918906","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6009982513","company":"Airbus","size":"Large","title":"Intern (d/f/m) - Aftermarket Procurement for Aerostructure","category":"Business","role_type":"Internship","german":"German_Plus","location":"Finkenwerder, Hamburg","summary":"Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.","url":"https://www.adzuna.de/details/6009982513?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6007634376","company":"Plausity","size":"Startup_SME","title":"Growth Associate Internship (m/w/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","summary":"Conduct B2B outbound sales to M&A advisors and PE funds to book qualified demos for an AI due diligence platform.","url":"https://www.adzuna.de/details/6007634376?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6008648668","company":"REHAU New Ventures","size":"Mid_Size","title":"Working Student \"Venture Clienting and AI Transformation\" (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Analyze business pain points and support AI transformation initiatives within the corporate venture team.","url":"https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6008693206","company":"Beiersdorf AG","size":"Large","title":"Working Student Global Sales eCommerce (all genders) - Inklusiver Job   ","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Support global eCommerce reporting, data validation, and ad-hoc analysis for international sales teams.","url":"https://www.adzuna.de/details/6008693206?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6006951120","company":"Eventim Media House","size":"Mid_Size","title":"Working Student Search & Display Marketing (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.","url":"https://www.adzuna.de/details/6006951120?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6006953716","company":"Impossible Founders","size":"Startup_SME","title":"Working Student Marketing (all genders)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Manage LinkedIn, create content, and edit short videos for the company's external communication channels.","url":"https://www.adzuna.de/details/6006953716?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6002765255","company":"Impossible Cloud","size":"Startup_SME","title":"Strategic Finance Intern - Finance Operations & Automation","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","summary":"Support finance operations and automate processes for a B2B cloud infrastructure company.","url":"https://www.adzuna.de/details/6002765255?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-13"},{"id":"adzuna:5980171149","company":"PRIOjet GmbH","size":"Startup_SME","title":"Working Student Corporate and Business Development (m/f/d)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"HafenCity, Hamburg","summary":"Support founders with strategy, marketing, and operations for a time-critical logistics SaaS platform.","url":"https://www.adzuna.de/details/5980171149?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-11-27"},{"id":"ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company":"Taktile","size":"SME","title":"People Ops Intern","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin Office  (Remote)","summary":"Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.","url":"https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018","added":"2026-12-18","posted":"2026-11-04"},{"id":"ashby:287c0239-776d-4f48-b41d-fc88cd11bd25","company":"Plancraft","size":"SME","title":"Intern GTM AI Growth Development (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (hybrid); Hamburg (hybrid) (Remote)","summary":"Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.","url":"https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25","added":"2026-12-18","posted":"2026-10-13"}]};
+    const CAT = { Business: 'Business', Analytics: 'Analytics', Event_Planning: 'Events & Community', HR: 'HR' };
+    const TYPE = { Internship: 'Internship', Working_Student: 'Working Student' };
+
+    let cat = 'ALL', type = 'ALL', q = '';
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const isNew = (d) => d && (Date.now() - new Date(d + 'T00:00:00Z').getTime()) / 86400000 <= 3;
+
+    function render() {
+      const term = q.trim().toLowerCase();
+      const rows = DATA.jobs.filter(j =>
+        (cat === 'ALL' || j.category === cat) &&
+        (type === 'ALL' || j.role_type === type) &&
+        (!term || `${j.company} ${j.title} ${j.location}`.toLowerCase().includes(term))
+      );
+
+      document.getElementById('meta-line').textContent = `${rows.length} open · updated ${DATA.updated || '—'}`;
+      const el = document.getElementById('job-list');
+      if (!rows.length) {
+        el.innerHTML = `<div class="empty">No matching roles yet.</div>`;
+        return;
+      }
+
+      el.innerHTML = rows.map(j => `
+        <a class="row" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title">
+              ${isNew(j.added) ? '<span class="dot-new" title="New"></span>' : ''}
+              <span>${esc(j.title)}</span>
+            </div>
+            <div class="row-meta">${esc(j.company)} · ${esc(j.location || 'Hamburg')} · ${esc(TYPE[j.role_type] || j.role_type)}</div>
+          </div>
+          <div class="row-right">
+            <span class="chip">${esc(CAT[j.category] || j.category)}</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.getElementById('cat-tabs').addEventListener('click', (e) => {
+      if (!e.target.matches('.tab')) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      cat = e.target.dataset.cat;
+      render();
+    });
+    document.getElementById('type-filter').addEventListener('change', (e) => { type = e.target.value; render(); });
+    document.getElementById('search').addEventListener('input', (e) => { q = e.target.value; render(); });
+
+    render();
+  </script>
+</body>
+</html>
