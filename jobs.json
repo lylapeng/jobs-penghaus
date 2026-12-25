@@ -1,6 +1,6 @@
 {
   "mode": "students",
-  "updated": "2026-12-25 21:11",
+  "updated": "2026-12-25 22:11",
   "count": 82,
   "other_count": 446,
   "companies_tracked": 168,
@@ -1135,10 +1135,9 @@
       "category": "Software_DevOps",
       "role_type": "Internship",
       "german": "No_German",
-      "location": "Berlin Office  (Remote)",
+      "location": "Berlin Office  (Hybrid)",
       "cities": [
-        "Berlin",
-        "Remote"
+        "Berlin"
       ],
       "summary": "HPI students build backend or frontend features for an AI-driven financial decision platform over 6 months.",
       "url": "https://jobs.ashbyhq.com/taktile/e8f17427-9dbf-49ae-9401-bcd0f3e13f4a",
@@ -1153,10 +1152,9 @@
       "category": "Business",
       "role_type": "Internship",
       "german": "German_Plus",
-      "location": "Hamburg (Remote)",
+      "location": "Hamburg (Hybrid)",
       "cities": [
-        "Hamburg",
-        "Remote"
+        "Hamburg"
       ],
       "summary": "Support customer success operations, manage investor communications, and drive process improvements for a FinTech startup.",
       "url": "https://jobs.ashbyhq.com/bunch/1aa588aa-e05a-42e0-91e7-5da8f4fa2d87",
@@ -1171,10 +1169,9 @@
       "category": "Software_DevOps",
       "role_type": "Internship",
       "german": "No_German",
-      "location": "Iasi Office; Berlin Office  (Remote)",
+      "location": "Iasi Office; Berlin Office  (Hybrid)",
       "cities": [
-        "Berlin",
-        "Remote"
+        "Berlin"
       ],
       "summary": "Intern builds backend services in Python/FastAPI or frontend components in React/TypeScript for an AI-native financial platform.",
       "url": "https://jobs.ashbyhq.com/taktile/bce11078-1da2-4826-a70e-7eccfd702dd1",
@@ -1377,10 +1374,9 @@
       "category": "HR",
       "role_type": "Internship",
       "german": "German_Plus",
-      "location": "Berlin Office  (Remote)",
+      "location": "Berlin Office  (Hybrid)",
       "cities": [
-        "Berlin",
-        "Remote"
+        "Berlin"
       ],
       "summary": "Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.",
       "url": "https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018",
@@ -1395,10 +1391,9 @@
       "category": "Business",
       "role_type": "Internship",
       "german": "German_Plus",
-      "location": "Hamburg (hybrid); Hamburg (hybrid) (Remote)",
+      "location": "Hamburg (hybrid); Hamburg (hybrid)",
       "cities": [
-        "Hamburg",
-        "Remote"
+        "Hamburg"
       ],
       "summary": "Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.",
       "url": "https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25",
