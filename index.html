@@ -405,14 +405,66 @@
       .right-filters { width: 100%; }
       .search { flex: 1; width: auto; }
     }
+
+    /* Holiday snow overlay */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .snow-toggle {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(22, 22, 20, 0.06);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .snow-toggle:hover {
+      border-color: var(--border-hover);
+      color: var(--ink);
+    }
+    .holiday-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+    }
   </style>
 </head>
 <body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <button id="snow-toggle" class="snow-toggle" type="button" aria-label="Toggle holiday snow">❄ Snow on</button>
   <div class="wrap">
     <header>
       <div class="eyebrow">
         <span class="live-dot"></span>
         <span id="eyebrow-text">Live · Updated daily at 08:30 CET · Germany companies tracked</span>
+        <span id="holiday-badge" class="holiday-badge">🎄 Happy Holidays</span>
       </div>
       <div class="brand">
         <h1>Germany English Internships</h1>
@@ -632,6 +684,88 @@
     initHeaderAndCities();
     updateCounts();
     render();
+
+    // ---- Subtle Christmas / Holiday Snowfall (auto-active Dec 20 – Jan 5) ----
+    (function initHolidaySnow() {
+      const now = new Date();
+      const m = now.getMonth() + 1, d = now.getDate();
+      const isHolidaySeason = (m === 12 && d >= 20) || (m === 1 && d <= 5);
+      if (!isHolidaySeason) return;
+
+      const badge = document.getElementById('holiday-badge');
+      if (badge) badge.style.display = 'inline-flex';
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('snow-canvas');
+      const toggle = document.getElementById('snow-toggle');
+      if (!canvas || !toggle) return;
+      toggle.style.display = 'inline-flex';
+
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = 1, raf = null;
+      let active = !reduced;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const COUNT = Math.min(68, Math.max(36, Math.round(W / 22)));
+      const flakes = Array.from({ length: COUNT }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.6 + Math.random() * 2.8,
+        vy: 0.45 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        amp: 0.25 + Math.random() * 0.45,
+        alpha: 0.42 + Math.random() * 0.38,
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        if (!active) return;
+        for (const f of flakes) {
+          f.phase += 0.012;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * f.amp;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          if (f.x > W + 8) f.x = -8;
+          if (f.x < -8) f.x = W + 8;
+
+          // Cool frost tint + bright core so flakes stay crisp on warm #faf9f6 paper
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(148, 172, 196, ${f.alpha * 0.72})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(f.x - f.r * 0.18, f.y - f.r * 0.18, f.r * 0.55, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.18)})`;
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(draw);
+      }
+
+      function syncButton() {
+        toggle.textContent = active ? '❄ Snow on' : '❄ Snow off';
+      }
+      toggle.addEventListener('click', () => {
+        active = !active;
+        syncButton();
+        if (active) draw();
+        else { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+      });
+
+      syncButton();
+      if (active) draw();
+    })();
   </script>
 </body>
 </html>
