@@ -1,7 +1,21 @@
 {
-  "updated": "2026-12-24 08:31",
-  "count": 13,
+  "updated": "2026-12-25 13:12",
+  "count": 14,
   "jobs": [
+    {
+      "id": "adzuna:6018336737",
+      "company": "ABOUT YOU SE & Co. KG",
+      "size": "Mid_Size",
+      "title": "Intern Account Management (all genders)",
+      "category": "Business",
+      "role_type": "Internship",
+      "german": "German_Plus",
+      "location": "Hamburg, Deutschland",
+      "summary": "Support account managers with partner communication, business development projects, and assortment reporting.",
+      "url": "https://www.adzuna.de/details/6018336737?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-23"
+    },
     {
       "id": "adzuna:6010649677",
       "company": "Plausity",
