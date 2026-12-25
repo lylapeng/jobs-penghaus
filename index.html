@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamburg English Internships — jobs.penghaus.com</title>
-  <meta name="description" content="Daily-updated English-speaking internships and working student roles in Hamburg. No German required." />
+  <title>Germany English Internships — jobs.penghaus.com</title>
+  <meta name="description" content="Daily-updated English-speaking internships and working student roles across Germany (Hamburg, Berlin, Munich, Frankfurt & Remote). No German required." />
   <link rel="canonical" href="https://jobs.penghaus.com/" />
   <style>
     :root {
@@ -412,11 +412,11 @@
     <header>
       <div class="eyebrow">
         <span class="live-dot"></span>
-        <span>Live · Updated daily at 08:30 CET · 96 Hamburg companies tracked</span>
+        <span id="eyebrow-text">Live · Updated daily at 08:30 CET · Germany companies tracked</span>
       </div>
       <div class="brand">
-        <h1>Hamburg English Internships</h1>
-        <p>Curated internships &amp; working student roles in Hamburg — strictly English-speaking, no German required.</p>
+        <h1>Germany English Internships</h1>
+        <p>Curated internships &amp; working student roles across Germany — strictly English-speaking, no German required.</p>
       </div>
 
       <div class="sub-card">
@@ -441,6 +441,9 @@
         <button class="tab" data-cat="HR">HR <span class="cnt" id="cnt-HR"></span></button>
       </div>
       <div class="right-filters">
+        <select id="city-filter" aria-label="City">
+          <option value="ALL">All cities</option>
+        </select>
         <select id="type-filter" aria-label="Role type">
           <option value="ALL">All types</option>
           <option value="Internship">Internship</option>
@@ -469,7 +472,7 @@
   </div>
 
   <script>
-    const DATA = {"updated":"2026-12-25 13:12","count":14,"jobs":[{"id":"adzuna:6018336737","company":"ABOUT YOU SE & Co. KG","size":"Mid_Size","title":"Intern Account Management (all genders)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg, Deutschland","summary":"Support account managers with partner communication, business development projects, and assortment reporting.","url":"https://www.adzuna.de/details/6018336737?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6010649677","company":"Plausity","size":"Startup_SME","title":"Growth Associate Internship (m/w/d) – Hamburg","category":"Business","role_type":"Internship","german":"German_Plus","location":"Harvestehude, Hamburg","summary":"Execute B2B outbound sales activities to build pipeline and book demos for an AI due diligence platform.","url":"https://www.adzuna.de/details/6010649677?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-12-19"},{"id":"adzuna:5974338890","company":"Hapag-Lloyd","size":"Large","title":"Intern (m/f/d) Network Controlling Data Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","summary":"Automate data processes and build Python scripts to support network controlling and partnership settlements.","url":"https://www.adzuna.de/details/5974338890?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-11-21"},{"id":"adzuna:5972229133","company":"RWE","size":"Large","title":"Internship Finance Management & Controlling Offshore Wind Operations d/f/m","category":"Analytics","role_type":"Internship","german":"German_Plus","location":"Neustadt, Hamburg","summary":"Support financial reporting, IT system improvements, and process automation for offshore wind farm operations.","url":"https://www.adzuna.de/details/5972229133?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-11-20"},{"id":"smartrecruiters:744000167918906","company":"Eurofins","size":"Large","title":"Working Student (m/f/d) Data Management & International Project Support","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, de (Remote)","summary":"Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.","url":"https://jobs.smartrecruiters.com/Eurofins/744000167918906","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6009982513","company":"Airbus","size":"Large","title":"Intern (d/f/m) - Aftermarket Procurement for Aerostructure","category":"Business","role_type":"Internship","german":"German_Plus","location":"Finkenwerder, Hamburg","summary":"Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.","url":"https://www.adzuna.de/details/6009982513?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6008648668","company":"REHAU New Ventures","size":"Mid_Size","title":"Working Student \"Venture Clienting and AI Transformation\" (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Analyze business pain points and support AI transformation initiatives within the corporate venture team.","url":"https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6008693206","company":"Beiersdorf AG","size":"Large","title":"Working Student Global Sales eCommerce (all genders)","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Support global eCommerce reporting, data validation, and ad-hoc analysis for international sales teams.","url":"https://www.adzuna.de/details/6008693206?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6006951120","company":"Eventim Media House","size":"Mid_Size","title":"Working Student Search & Display Marketing (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.","url":"https://www.adzuna.de/details/6006951120?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6006953716","company":"Impossible Founders","size":"Startup_SME","title":"Working Student Marketing (all genders)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","summary":"Manage LinkedIn, create content, and edit short videos for the company's external communication channels.","url":"https://www.adzuna.de/details/6006953716?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6002765255","company":"Impossible Cloud","size":"Startup_SME","title":"Strategic Finance Intern - Finance Operations & Automation","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","summary":"Support finance operations and automate processes for a B2B cloud infrastructure company.","url":"https://www.adzuna.de/details/6002765255?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-13"},{"id":"adzuna:5980171149","company":"PRIOjet GmbH","size":"Startup_SME","title":"Working Student Corporate and Business Development (m/f/d)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"HafenCity, Hamburg","summary":"Support founders with strategy, marketing, and operations for a time-critical logistics SaaS platform.","url":"https://www.adzuna.de/details/5980171149?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-11-27"},{"id":"ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company":"Taktile","size":"SME","title":"People Ops Intern","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin Office  (Remote)","summary":"Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.","url":"https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018","added":"2026-12-18","posted":"2026-11-04"},{"id":"ashby:287c0239-776d-4f48-b41d-fc88cd11bd25","company":"Plancraft","size":"SME","title":"Intern GTM AI Growth Development (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (hybrid); Hamburg (hybrid) (Remote)","summary":"Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.","url":"https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25","added":"2026-12-18","posted":"2026-10-13"}]};
+    const DATA = {"updated":"2026-12-25 13:43","count":14,"companies_tracked":159,"jobs":[{"id":"adzuna:6018336737","company":"ABOUT YOU SE & Co. KG","size":"Mid_Size","title":"Intern Account Management (all genders)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support account managers with partner communication, business development projects, and assortment reporting.","url":"https://www.adzuna.de/details/6018336737?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6010649677","company":"Plausity","size":"Startup_SME","title":"Growth Associate Internship (m/w/d) – Hamburg","category":"Business","role_type":"Internship","german":"German_Plus","location":"Harvestehude, Hamburg","cities":["Hamburg"],"summary":"Execute B2B outbound sales activities to build pipeline and book demos for an AI due diligence platform.","url":"https://www.adzuna.de/details/6010649677?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-12-19"},{"id":"adzuna:5974338890","company":"Hapag-Lloyd","size":"Large","title":"Intern (m/f/d) Network Controlling Data Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Automate data processes and build Python scripts to support network controlling and partnership settlements.","url":"https://www.adzuna.de/details/5974338890?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-11-21"},{"id":"adzuna:5972229133","company":"RWE","size":"Large","title":"Internship Finance Management & Controlling Offshore Wind Operations d/f/m","category":"Analytics","role_type":"Internship","german":"German_Plus","location":"Neustadt, Hamburg","cities":["Hamburg"],"summary":"Support financial reporting, IT system improvements, and process automation for offshore wind farm operations.","url":"https://www.adzuna.de/details/5972229133?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-11-20"},{"id":"smartrecruiters:744000167918906","company":"Eurofins","size":"Large","title":"Working Student (m/f/d) Data Management & International Project Support","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, de (Remote)","cities":["Hamburg","Remote"],"summary":"Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.","url":"https://jobs.smartrecruiters.com/Eurofins/744000167918906","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6009982513","company":"Airbus","size":"Large","title":"Intern (d/f/m) - Aftermarket Procurement for Aerostructure","category":"Business","role_type":"Internship","german":"German_Plus","location":"Finkenwerder, Hamburg","cities":["Hamburg"],"summary":"Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.","url":"https://www.adzuna.de/details/6009982513?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6008648668","company":"REHAU New Ventures","size":"Mid_Size","title":"Working Student \"Venture Clienting and AI Transformation\" (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Analyze business pain points and support AI transformation initiatives within the corporate venture team.","url":"https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6008693206","company":"Beiersdorf AG","size":"Large","title":"Working Student Global Sales eCommerce (all genders)","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support global eCommerce reporting, data validation, and ad-hoc analysis for international sales teams.","url":"https://www.adzuna.de/details/6008693206?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6006951120","company":"Eventim Media House","size":"Mid_Size","title":"Working Student Search & Display Marketing (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.","url":"https://www.adzuna.de/details/6006951120?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6006953716","company":"Impossible Founders","size":"Startup_SME","title":"Working Student Marketing (all genders)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Manage LinkedIn, create content, and edit short videos for the company's external communication channels.","url":"https://www.adzuna.de/details/6006953716?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6002765255","company":"Impossible Cloud","size":"Startup_SME","title":"Strategic Finance Intern - Finance Operations & Automation","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support finance operations and automate processes for a B2B cloud infrastructure company.","url":"https://www.adzuna.de/details/6002765255?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-13"},{"id":"adzuna:5980171149","company":"PRIOjet GmbH","size":"Startup_SME","title":"Working Student Corporate and Business Development (m/f/d)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"HafenCity, Hamburg","cities":["Hamburg"],"summary":"Support founders with strategy, marketing, and operations for a time-critical logistics SaaS platform.","url":"https://www.adzuna.de/details/5980171149?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-11-27"},{"id":"ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company":"Taktile","size":"SME","title":"People Ops Intern","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin Office  (Remote)","cities":["Berlin","Remote"],"summary":"Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.","url":"https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018","added":"2026-12-18","posted":"2026-11-04"},{"id":"ashby:287c0239-776d-4f48-b41d-fc88cd11bd25","company":"Plancraft","size":"SME","title":"Intern GTM AI Growth Development (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (hybrid); Hamburg (hybrid) (Remote)","cities":["Hamburg","Remote"],"summary":"Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.","url":"https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25","added":"2026-12-18","posted":"2026-10-13"}]};
     const CAT = { Business: 'Business', Analytics: 'Analytics', Event_Planning: 'Events & Community', HR: 'HR' };
     const TYPE = { Internship: 'Internship', Working_Student: 'Working Student' };
     const PALETTE = [
@@ -481,9 +484,25 @@
       ['#ebf3f4', '#245863'],
     ];
 
-    let cat = 'ALL', type = 'ALL', lang = 'ALL', q = '';
+    let cat = 'ALL', city = 'ALL', type = 'ALL', lang = 'ALL', q = '';
+    const CITY_ORDER = ['Hamburg', 'Berlin', 'Munich', 'Frankfurt', 'Cologne', 'Düsseldorf', 'Stuttgart', 'Remote', 'Other'];
+    const CITY_LABEL = { Other: 'Other Germany' };
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const cleanTitle = (s) => String(s || '').replace(/\s*-\s*Inklusiver Job\s*$/i, '').trim();
+    const jobCities = (j) => {
+      if (Array.isArray(j.cities) && j.cities.length) return j.cities;
+      const s = String(j.location || '');
+      const t = [];
+      if (/\bhamburg\b/i.test(s)) t.push('Hamburg');
+      if (/\bberlin\b/i.test(s)) t.push('Berlin');
+      if (/\b(munich|münchen|muenchen)\b/i.test(s)) t.push('Munich');
+      if (/\bfrankfurt\b/i.test(s)) t.push('Frankfurt');
+      if (/\b(cologne|köln)\b/i.test(s)) t.push('Cologne');
+      if (/\b(düsseldorf|duesseldorf)\b/i.test(s)) t.push('Düsseldorf');
+      if (/\bstuttgart\b/i.test(s)) t.push('Stuttgart');
+      if (/\b(remote|homeoffice|home[- ]office)\b/i.test(s)) t.push('Remote');
+      return t.length ? t : ['Other'];
+    };
 
     function avatarStyle(company) {
       let h = 0;
@@ -515,9 +534,29 @@
       return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     }
 
+    function initHeaderAndCities() {
+      if (DATA.companies_tracked) {
+        const el = document.getElementById('eyebrow-text');
+        if (el) el.textContent = `Live · Updated daily at 08:30 CET · ${DATA.companies_tracked} Germany companies tracked`;
+      }
+      const counts = {};
+      DATA.jobs.forEach(j => jobCities(j).forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+      const sel = document.getElementById('city-filter');
+      sel.innerHTML = `<option value="ALL">All cities (${DATA.jobs.length})</option>` +
+        CITY_ORDER.filter(c => counts[c] > 0 || c === 'Hamburg' || c === 'Berlin' || c === 'Munich' || c === 'Frankfurt' || c === 'Remote')
+          .map(c => `<option value="${c}">${CITY_LABEL[c] || c} (${counts[c] || 0})</option>`).join('');
+      const urlCity = new URLSearchParams(location.search).get('city');
+      if (urlCity && [...sel.options].some(o => o.value.toLowerCase() === urlCity.toLowerCase())) {
+        const match = [...sel.options].find(o => o.value.toLowerCase() === urlCity.toLowerCase());
+        city = match.value;
+        sel.value = city;
+      }
+    }
+
     function updateCounts() {
-      const counts = { ALL: DATA.jobs.length, Business: 0, Analytics: 0, Event_Planning: 0, HR: 0 };
-      DATA.jobs.forEach(j => { if (counts[j.category] !== undefined) counts[j.category]++; });
+      const base = DATA.jobs.filter(j => city === 'ALL' || jobCities(j).includes(city));
+      const counts = { ALL: base.length, Business: 0, Analytics: 0, Event_Planning: 0, HR: 0 };
+      base.forEach(j => { if (counts[j.category] !== undefined) counts[j.category]++; });
       Object.entries(counts).forEach(([k, v]) => {
         const el = document.getElementById('cnt-' + k);
         if (el) el.textContent = v;
@@ -528,6 +567,7 @@
       const term = q.trim().toLowerCase();
       const rows = DATA.jobs.filter(j =>
         (cat === 'ALL' || j.category === cat) &&
+        (city === 'ALL' || jobCities(j).includes(city)) &&
         (type === 'ALL' || j.role_type === type) &&
         (lang === 'ALL' || j.german === lang) &&
         (!term || `${j.company} ${j.title} ${j.location} ${j.summary}`.toLowerCase().includes(term))
@@ -552,7 +592,7 @@
               ${esc(cleanTitle(j.title))}${isNew(j.added) ? '<span class="pill-new">New</span>' : ''}
             </div>
             <div class="card-meta">
-              <strong>${esc(j.company)}</strong> · ${esc(j.location || 'Hamburg')} · ${esc(TYPE[j.role_type] || j.role_type)}
+              <strong>${esc(j.company)}</strong> · ${esc(j.location || 'Germany')} · ${esc(TYPE[j.role_type] || j.role_type)}
             </div>
             ${j.summary ? `<div class="card-summary">${esc(j.summary)}</div>` : ''}
             <div class="card-tags">
@@ -576,10 +616,20 @@
       cat = btn.dataset.cat;
       render();
     });
+    document.getElementById('city-filter').addEventListener('change', (e) => {
+      city = e.target.value;
+      const url = new URL(location.href);
+      if (city === 'ALL') url.searchParams.delete('city');
+      else url.searchParams.set('city', city);
+      history.replaceState(null, '', url);
+      updateCounts();
+      render();
+    });
     document.getElementById('type-filter').addEventListener('change', (e) => { type = e.target.value; render(); });
     document.getElementById('lang-filter').addEventListener('change', (e) => { lang = e.target.value; render(); });
     document.getElementById('search').addEventListener('input', (e) => { q = e.target.value; render(); });
 
+    initHeaderAndCities();
     updateCounts();
     render();
   </script>

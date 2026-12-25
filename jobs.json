@@ -1,6 +1,7 @@
 {
-  "updated": "2026-12-25 13:12",
+  "updated": "2026-12-25 13:43",
   "count": 14,
+  "companies_tracked": 159,
   "jobs": [
     {
       "id": "adzuna:6018336737",
@@ -11,6 +12,9 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support account managers with partner communication, business development projects, and assortment reporting.",
       "url": "https://www.adzuna.de/details/6018336737?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
@@ -25,6 +29,9 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Harvestehude, Hamburg",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Execute B2B outbound sales activities to build pipeline and book demos for an AI due diligence platform.",
       "url": "https://www.adzuna.de/details/6010649677?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-19",
@@ -39,6 +46,9 @@
       "role_type": "Internship",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Automate data processes and build Python scripts to support network controlling and partnership settlements.",
       "url": "https://www.adzuna.de/details/5974338890?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-19",
@@ -53,6 +63,9 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Neustadt, Hamburg",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support financial reporting, IT system improvements, and process automation for offshore wind farm operations.",
       "url": "https://www.adzuna.de/details/5972229133?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-19",
@@ -67,6 +80,10 @@
       "role_type": "Working_Student",
       "german": "No_German",
       "location": "Hamburg, de (Remote)",
+      "cities": [
+        "Hamburg",
+        "Remote"
+      ],
       "summary": "Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.",
       "url": "https://jobs.smartrecruiters.com/Eurofins/744000167918906",
       "added": "2026-12-18",
@@ -81,6 +98,9 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Finkenwerder, Hamburg",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.",
       "url": "https://www.adzuna.de/details/6009982513?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -95,6 +115,9 @@
       "role_type": "Working_Student",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Analyze business pain points and support AI transformation initiatives within the corporate venture team.",
       "url": "https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -109,6 +132,9 @@
       "role_type": "Working_Student",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support global eCommerce reporting, data validation, and ad-hoc analysis for international sales teams.",
       "url": "https://www.adzuna.de/details/6008693206?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -123,6 +149,9 @@
       "role_type": "Working_Student",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.",
       "url": "https://www.adzuna.de/details/6006951120?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -137,6 +166,9 @@
       "role_type": "Working_Student",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Manage LinkedIn, create content, and edit short videos for the company's external communication channels.",
       "url": "https://www.adzuna.de/details/6006953716?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -151,6 +183,9 @@
       "role_type": "Internship",
       "german": "No_German",
       "location": "Hamburg, Deutschland",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support finance operations and automate processes for a B2B cloud infrastructure company.",
       "url": "https://www.adzuna.de/details/6002765255?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -165,6 +200,9 @@
       "role_type": "Working_Student",
       "german": "German_Plus",
       "location": "HafenCity, Hamburg",
+      "cities": [
+        "Hamburg"
+      ],
       "summary": "Support founders with strategy, marketing, and operations for a time-critical logistics SaaS platform.",
       "url": "https://www.adzuna.de/details/5980171149?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
@@ -179,6 +217,10 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Berlin Office  (Remote)",
+      "cities": [
+        "Berlin",
+        "Remote"
+      ],
       "summary": "Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.",
       "url": "https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018",
       "added": "2026-12-18",
@@ -193,6 +235,10 @@
       "role_type": "Internship",
       "german": "German_Plus",
       "location": "Hamburg (hybrid); Hamburg (hybrid) (Remote)",
+      "cities": [
+        "Hamburg",
+        "Remote"
+      ],
       "summary": "Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.",
       "url": "https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25",
       "added": "2026-12-18",
