@@ -6,22 +6,70 @@
   <title>Germany English Internships — jobs.penghaus.com</title>
   <meta name="description" content="Daily-updated English-speaking internships and working student roles across Germany (Hamburg, Berlin, Munich, Frankfurt, Leipzig, Dresden, Chemnitz & Remote). No German required." />
   <link rel="canonical" href="https://jobs.penghaus.com/" />
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('penghaus_jobs_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #faf9f6;
+      --bg: #f8f7f3;
+      --bg-glass: rgba(248, 247, 243, 0.88);
       --card: #ffffff;
+      --card-hover: #fcfbf9;
+      --subtle-bg: #f1efe9;
+      --chip-bg: #f0eee7;
       --ink: #161614;
-      --muted: #595852;
-      --subtle: #828078;
-      --border: #e6e3dc;
-      --border-hover: #c9c4b8;
+      --ink-2: #3a3934;
+      --muted: #626058;
+      --subtle: #8a877d;
+      --border: #e5e2d9;
+      --border-hover: #c9c4b7;
       --accent: #9f2d20;
-      --accent-soft: #f7eae8;
-      --green: #235c3a;
-      --green-soft: #e9f3ec;
-      --chip-bg: #f2f0ea;
+      --accent-soft: #faeae7;
+      --green: #1e603a;
+      --green-soft: #e6f3eb;
+      --green-border: #c3e2cf;
+      --blue: #1d4e7a;
+      --blue-soft: #e8f1f9;
+      --amber: #8a560d;
+      --amber-soft: #fbf1de;
+      --shadow-sm: 0 1px 2px rgba(22, 22, 20, 0.04);
+      --shadow-md: 0 8px 24px rgba(22, 22, 20, 0.06);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
+    html[data-theme="dark"] {
+      --bg: #131311;
+      --bg-glass: rgba(19, 19, 17, 0.88);
+      --card: #1b1b18;
+      --card-hover: #21211d;
+      --subtle-bg: #23221e;
+      --chip-bg: #272622;
+      --ink: #efede7;
+      --ink-2: #ccc9c0;
+      --muted: #9a978d;
+      --subtle: #726f67;
+      --border: #2e2d28;
+      --border-hover: #46443c;
+      --accent: #e56d5e;
+      --accent-soft: rgba(229, 109, 94, 0.16);
+      --green: #72d398;
+      --green-soft: rgba(114, 211, 152, 0.14);
+      --green-border: rgba(114, 211, 152, 0.3);
+      --blue: #82baf2;
+      --blue-soft: rgba(130, 186, 242, 0.14);
+      --amber: #ebb963;
+      --amber-soft: rgba(235, 185, 99, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -33,13 +81,24 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+
+    button, input, select { font-family: inherit; }
+
     .wrap {
-      max-width: 900px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
+      padding: 32px 24px 80px;
     }
 
-    /* Eyebrow status */
+    /* Top utility row */
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -49,36 +108,24 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 12px;
     }
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #2f855a;
-      box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.16);
+      box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.18);
       flex-shrink: 0;
     }
-
-    /* Header */
-    header {
-      margin-bottom: 24px;
-    }
-    .top-row {
+    .top-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .top-row .eyebrow {
-      margin-bottom: 0;
+      gap: 8px;
     }
     .board-switch {
       display: inline-flex;
       align-items: center;
-      background: var(--chip-bg);
+      background: var(--subtle-bg);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
@@ -89,149 +136,356 @@
       font-size: 12px;
       font-weight: 550;
       color: var(--muted);
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.12s;
+      transition: all 0.14s;
     }
-    .board-switch a:hover {
-      color: var(--ink);
-    }
+    .board-switch a:hover { color: var(--ink); }
     .board-switch a.active {
       background: var(--card);
       color: var(--ink);
       font-weight: 650;
-      box-shadow: 0 1px 2px rgba(22, 22, 20, 0.06);
+      box-shadow: var(--shadow-sm);
     }
     .board-switch .sw-cnt {
       font-family: var(--mono);
       font-size: 10.5px;
       color: var(--subtle);
     }
-    .board-switch a.active .sw-cnt {
-      color: var(--accent);
+    .board-switch a.active .sw-cnt { color: var(--accent); }
+
+    .icon-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      transition: all 0.14s;
+    }
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-hover);
+    }
+
+    /* Compact Hero + Side-by-side Newsletter */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      flex: 1 1 380px;
+      min-width: 0;
     }
     .brand h1 {
       margin: 0;
-      font-size: 28px;
-      font-weight: 700;
+      font-size: 27px;
+      font-weight: 720;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
     }
     .brand p {
       margin: 6px 0 0;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 540px;
     }
-
-    /* Subscribe banner card */
-    .sub-card {
-      margin-top: 18px;
+    .sub-box {
+      flex: 0 1 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 18px;
+      border-radius: 11px;
+      padding: 10px 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 1px 3px rgba(22, 22, 20, 0.03);
+      gap: 10px 12px;
+      box-shadow: var(--shadow-sm);
     }
     .sub-copy {
-      flex: 1;
-      min-width: 240px;
+      line-height: 1.3;
     }
     .sub-copy strong {
       display: block;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 650;
       color: var(--ink);
     }
     .sub-copy span {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--muted);
     }
     .sub-form {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
-      flex-shrink: 0;
     }
     .sub-form input {
-      padding: 8px 12px;
+      padding: 6px 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--bg);
-      font-size: 13.5px;
-      width: 210px;
+      font-size: 12.5px;
+      width: 175px;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.14s, background 0.14s;
     }
     .sub-form input:focus {
       border-color: var(--ink);
-      background: #fff;
+      background: var(--card);
     }
     .sub-form button {
-      padding: 8px 15px;
+      padding: 6px 12px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--ink);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 550;
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: opacity 0.14s, background 0.14s;
+      white-space: nowrap;
     }
     .sub-form button:hover {
       background: var(--accent);
+      color: #fff;
     }
 
-    /* Filter bar */
-    .bar {
+    /* Sticky Tier-1 Search & Primary Toggles */
+    .sticky-console {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 0 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .console-row1 {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      margin-bottom: 16px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .tabs {
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 190px;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      color: var(--subtle);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 54px 7px 31px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--subtle);
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      border: 0;
+      background: var(--subtle-bg);
+      color: var(--muted);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover { color: var(--ink); }
+
+    /* Segmented level/type pills */
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 520;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 640;
+      box-shadow: var(--shadow-sm);
+    }
+    .seg-btn .cnt {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--subtle);
+    }
+    .seg-btn.active .cnt { color: var(--accent); }
+
+    /* Quick toggle pills */
+    .toggle-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 540;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .toggle-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--ink);
+    }
+    .toggle-pill .cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .toggle-pill.on-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+      font-weight: 640;
+    }
+    .toggle-pill.on-green .cnt { color: var(--green); }
+    .toggle-pill.on-blue {
+      background: var(--blue-soft);
+      border-color: rgba(29, 78, 122, 0.28);
+      color: var(--blue);
+      font-weight: 640;
+    }
+    .toggle-pill.on-blue .cnt { color: var(--blue); }
+    .toggle-pill.on-amber {
+      background: var(--amber-soft);
+      border-color: rgba(138, 86, 13, 0.3);
+      color: var(--amber);
+      font-weight: 640;
+    }
+    .toggle-pill.on-amber .cnt { color: var(--amber); }
+
+    /* Non-sticky Tier-2 Category + City facets */
+    .facets-panel {
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .facet-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .facet-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      width: 58px;
+      flex-shrink: 0;
+    }
+    .pills-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
     }
     .tab {
       background: transparent;
       border: 1px solid transparent;
       border-radius: 999px;
-      padding: 5px 9px;
+      padding: 4px 10px;
       font-size: 12.5px;
       color: var(--muted);
       cursor: pointer;
-      font-weight: 500;
+      font-weight: 520;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: all 0.12s;
+      white-space: nowrap;
     }
     .tab:hover {
       color: var(--ink);
       background: var(--chip-bg);
     }
+    .tab.zero { opacity: 0.42; }
     .tab.active {
       color: var(--ink);
       background: var(--card);
       border-color: var(--border);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(22, 22, 20, 0.04);
+      font-weight: 650;
+      opacity: 1;
+      box-shadow: var(--shadow-sm);
     }
     .tab .cnt {
       font-family: var(--mono);
@@ -240,112 +494,275 @@
     }
     .tab.active .cnt {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 650;
+    }
+    .more-city-select {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      outline: none;
+    }
+    .more-city-select.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 640;
     }
 
-    .right-filters {
+    /* Results & View Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 0 12px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toolbar-left strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 0;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .active-chip:hover { opacity: 0.85; }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .reset-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toolbar-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    select, .search {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      padding: 5px 9px;
-      font-size: 12.5px;
-      color: var(--ink);
-      outline: none;
+    .mini-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
     }
-    .search { width: 135px; }
-    select:focus, .search:focus { border-color: var(--ink); }
+    .mini-check:hover {
+      background: var(--chip-bg);
+      color: var(--ink);
+    }
+    .mini-check input {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+    .mini-select {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--ink);
+      padding: 4px 8px;
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+    }
 
-    /* Job card list */
+    /* Section time dividers */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .section-divider:first-child { margin-top: 4px; }
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-divider .sec-cnt {
+      color: var(--muted);
+      background: var(--subtle-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+
+    /* Cards List */
     .list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .card {
+      position: relative;
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      text-decoration: none;
       color: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+      transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
     }
     .card:hover {
       border-color: var(--border-hover);
-      box-shadow: 0 6px 20px rgba(22, 22, 20, 0.05);
-      transform: translateY(-1px);
+      background: var(--card-hover);
+      box-shadow: var(--shadow-md);
+    }
+    .card.viewed .card-title-link {
+      color: var(--muted);
     }
 
-    /* Company monogram */
     .mono-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 720;
       letter-spacing: -0.02em;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
+      cursor: pointer;
+      transition: transform 0.12s;
     }
+    .mono-avatar:hover { transform: scale(1.04); }
 
     .card-body {
       flex: 1;
       min-width: 0;
     }
-    .card-top {
+    .card-title-row {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
     }
-    .card-title {
+    .card-title-link {
       font-size: 15.5px;
-      font-weight: 650;
+      font-weight: 660;
       letter-spacing: -0.015em;
-      line-height: 1.35;
+      line-height: 1.34;
       color: var(--ink);
+      text-decoration: none;
     }
-    .card:hover .card-title {
+    .card-title-link:hover {
       color: var(--accent);
     }
     .pill-new {
       display: inline-block;
-      vertical-align: middle;
-      margin-left: 7px;
       padding: 1px 6px;
       border-radius: 4px;
       background: var(--accent-soft);
       color: var(--accent);
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
+    .pill-viewed {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--subtle);
+    }
+
     .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 7px;
       font-size: 13px;
       color: var(--muted);
       margin-top: 3px;
     }
-    .card-meta strong {
+    .company-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 640;
       color: var(--ink);
-      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: color 0.12s, text-decoration-color 0.12s;
     }
+    .company-btn:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .meta-dot { color: var(--subtle); }
+    .size-badge {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--subtle-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .mode-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .mode-remote {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .mode-hybrid {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
     .card-summary {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--ink-2);
       margin-top: 7px;
       line-height: 1.48;
       display: -webkit-box;
@@ -353,6 +770,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
     .card-tags {
       display: flex;
       flex-wrap: wrap;
@@ -363,21 +781,44 @@
     .chip {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 2px 8px;
       border-radius: 5px;
       font-size: 11.5px;
-      font-weight: 550;
+      font-weight: 560;
       background: var(--chip-bg);
+      color: var(--ink-2);
+      border: 1px solid transparent;
+    }
+    .chip-clickable {
+      cursor: pointer;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .chip-clickable:hover {
+      border-color: var(--border-hover);
       color: var(--ink);
+    }
+    .chip.level-entry {
+      background: var(--blue-soft);
+      color: var(--blue);
     }
     .chip.lang-no {
       background: var(--green-soft);
       color: var(--green);
     }
     .chip.lang-plus {
-      background: #f3f1ea;
+      background: transparent;
+      border-color: var(--border);
       color: var(--muted);
     }
+    .chip.src-direct {
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding-left: 4px;
+    }
+
     .card-right {
       display: flex;
       flex-direction: column;
@@ -385,22 +826,274 @@
       justify-content: space-between;
       align-self: stretch;
       flex-shrink: 0;
-      gap: 8px;
+      gap: 10px;
+      min-width: 64px;
     }
-    .date-label {
+    .star-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--subtle);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .star-btn:hover {
+      background: var(--subtle-bg);
+      color: var(--amber);
+    }
+    .star-btn.saved {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .date-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--subtle);
       font-family: var(--mono);
       font-size: 11.5px;
+      white-space: nowrap;
+      transition: color 0.12s;
+    }
+    .card:hover .date-open { color: var(--accent); }
+
+    /* Same-company fold bar */
+    .fold-bar {
+      margin: -3px 0 3px 26px;
+      padding: 7px 14px;
+      background: var(--subtle-bg);
+      border: 1px dashed var(--border-hover);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .fold-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fold-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 620;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--border-hover);
+      text-underline-offset: 3px;
+    }
+    .fold-btn:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Compact Table View */
+    .compact-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .c-row {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+    .c-row:last-child { border-bottom: 0; }
+    .c-row:hover { background: var(--card-hover); }
+    .c-row.viewed .c-title { color: var(--muted); }
+    .c-main {
+      display: grid;
+      grid-template-columns: 28px 150px 1fr auto auto 64px 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+    }
+    .c-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .c-company {
+      font-size: 13px;
+      font-weight: 620;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+      border: 0;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .c-company:hover { color: var(--accent); }
+    .c-title-cell {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .c-title {
+      font-size: 13.5px;
+      font-weight: 580;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .c-title:hover { color: var(--accent); }
+    .c-peek {
+      border: 0;
+      background: var(--subtle-bg);
       color: var(--subtle);
+      border-radius: 4px;
+      font-size: 11px;
+      padding: 1px 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .c-peek:hover { color: var(--ink); }
+    .c-loc {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .c-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
     }
-    .arrow {
-      font-size: 15px;
-      color: var(--subtle);
-      transition: color 0.15s, transform 0.15s;
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
     }
-    .card:hover .arrow {
+    .lang-dot.no-de { background: var(--green); }
+    .lang-dot.plus-de { background: var(--border-hover); }
+    .c-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .c-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .c-summary {
+      display: none;
+      padding: 0 14px 10px 198px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .c-row.expanded .c-summary { display: block; }
+
+    /* Companies Directory Grid View */
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .co-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.14s, box-shadow 0.14s, transform 0.12s;
+    }
+    .co-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .co-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .co-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .co-name {
+      font-size: 15px;
+      font-weight: 670;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .co-card:hover .co-name { color: var(--accent); }
+    .co-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .co-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
       color: var(--accent);
-      transform: translate(2px, -2px);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .co-roles {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .co-role-item {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .co-more {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 560;
+      margin-top: 2px;
     }
 
     .empty {
@@ -412,52 +1105,113 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
-    .results-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: -4px 0 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .reset-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.12s;
-    }
-    .reset-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
     .load-more-wrap {
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
     }
     .load-more-btn {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 9px 20px;
+      padding: 9px 22px;
       font-size: 13px;
-      font-weight: 550;
+      font-weight: 600;
       color: var(--ink);
       cursor: pointer;
       transition: all 0.12s;
+      box-shadow: var(--shadow-sm);
     }
     .load-more-btn:hover {
       border-color: var(--ink);
       color: var(--accent);
     }
 
-    /* Footer */
-    footer {
+    /* Humble Support & Employer Strip */
+    .support-strip {
       margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .strip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .strip-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .strip-eyebrow.free-tag {
+      color: var(--green);
+    }
+    .strip-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 660;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .strip-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .strip-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .strip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .strip-btn:hover {
+      border-color: var(--ink);
+      background: var(--card-hover);
+    }
+    .strip-btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .strip-btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .strip-note {
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    footer {
+      margin-top: 28px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
       font-size: 12.5px;
@@ -471,7 +1225,7 @@
     footer a {
       color: var(--ink);
       text-decoration: underline;
-      text-decoration-color: #c9c4b8;
+      text-decoration-color: var(--border-hover);
       text-underline-offset: 3px;
     }
     footer a:hover {
@@ -485,16 +1239,23 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 660px) {
-      .wrap { padding: 28px 16px 56px; }
+    @media (max-width: 760px) {
+      .wrap { padding: 22px 15px 60px; }
       .brand h1 { font-size: 23px; }
-      .sub-form { width: 100%; }
+      .sub-box { width: 100%; justify-content: space-between; }
+      .sub-form { flex: 1; }
       .sub-form input { flex: 1; width: auto; }
-      .card { padding: 14px; gap: 12px; }
-      .mono-avatar { width: 32px; height: 32px; font-size: 13px; }
-      .card-right { display: none; }
-      .right-filters { width: 100%; }
-      .search { flex: 1; width: auto; }
+      .facet-label { display: none; }
+      .card { padding: 13px 14px; gap: 11px; }
+      .mono-avatar { width: 34px; height: 34px; font-size: 12px; }
+      .c-main {
+        grid-template-columns: 26px 1fr auto;
+        gap: 6px 10px;
+      }
+      .c-company, .c-loc, .c-badges, .c-date { display: none; }
+      .c-summary { padding-left: 14px; }
+      .fold-bar { margin-left: 0; }
+      .support-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -504,73 +1265,154 @@
       <div class="top-row">
         <div class="eyebrow">
           <span class="live-dot"></span>
-          <span id="eyebrow-text">Live · Updated daily at 08:30 CET · Germany companies tracked</span>
+          <span id="eyebrow-text">Live · Updated daily at 08:30 CET</span>
         </div>
-        <nav class="board-switch" id="board-switch" aria-label="Job board switcher" style="display:none;">
-          <a href="/" id="nav-students">Students <span class="sw-cnt" id="sw-students-cnt"></span></a>
-          <a href="/pro/" id="nav-pro">Full-Time <span class="sw-cnt" id="sw-pro-cnt"></span></a>
-        </nav>
-      </div>
-      <div class="brand">
-        <h1 id="page-heading">Germany English Internships</h1>
-        <p id="page-subtitle">Curated internships &amp; working student roles across Germany — strictly English-speaking, no German required.</p>
+        <div class="top-actions">
+          <nav class="board-switch" id="board-switch" aria-label="Job board switcher" style="display:none;">
+            <a href="/" id="nav-students">Students <span class="sw-cnt" id="sw-students-cnt"></span></a>
+            <a href="/pro/" id="nav-pro">Full-Time <span class="sw-cnt" id="sw-pro-cnt"></span></a>
+          </nav>
+          <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">☾</button>
+        </div>
       </div>
 
-      <div class="sub-card">
-        <div class="sub-copy">
-          <strong>Daily email digest</strong>
-          <span>New English roles every morning · Free &amp; GDPR opt-in.</span>
+      <div class="hero">
+        <div class="brand">
+          <h1 id="page-heading">Germany English Internships</h1>
+          <p id="page-subtitle">Curated internships &amp; working student roles across Germany — strictly English-speaking, no German required.</p>
         </div>
-        <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="_blank">
-          <input type="email" name="email" placeholder="you@university.de" required aria-label="Email" />
-          <input type="hidden" value="1" name="embed" />
-          <button type="submit">Subscribe</button>
-        </form>
+        <div class="sub-box">
+          <div class="sub-copy">
+            <strong>Free daily job alert</strong>
+            <span>New English roles at 08:30 CET · Unsubscribe anytime</span>
+          </div>
+          <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="_blank">
+            <input type="email" name="email" placeholder="your@email.com" required aria-label="Email" />
+            <input type="hidden" value="1" name="embed" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
       </div>
     </header>
 
-    <div class="bar">
-      <div class="tabs" id="cat-tabs">
-        <button class="tab active" data-cat="ALL">All <span class="cnt" id="cnt-ALL"></span></button>
-        <button class="tab" data-cat="Business">Business <span class="cnt" id="cnt-Business"></span></button>
-        <button class="tab" data-cat="Analytics">Analytics <span class="cnt" id="cnt-Analytics"></span></button>
-        <button class="tab" data-cat="IT_Automation">IT &amp; Automation <span class="cnt" id="cnt-IT_Automation"></span></button>
-        <button class="tab" data-cat="Software_DevOps">Software &amp; DevOps <span class="cnt" id="cnt-Software_DevOps"></span></button>
-        <button class="tab" data-cat="Life_Sciences">Life Sciences <span class="cnt" id="cnt-Life_Sciences"></span></button>
-        <button class="tab" data-cat="Event_Planning">Events <span class="cnt" id="cnt-Event_Planning"></span></button>
-        <button class="tab" data-cat="HR">HR <span class="cnt" id="cnt-HR"></span></button>
-      </div>
-      <div class="right-filters">
-        <select id="city-filter" aria-label="City">
-          <option value="ALL">All cities</option>
-        </select>
-        <select id="type-filter" aria-label="Role type">
-          <option value="ALL">All types</option>
-          <option value="Internship">Internship</option>
-          <option value="Working_Student">Working Student</option>
-        </select>
-        <select id="lang-filter" aria-label="Language requirement">
-          <option value="ALL">All English</option>
-          <option value="No_German">No German only</option>
-        </select>
-        <input class="search" id="search" type="search" placeholder="Search…" aria-label="Search" />
+    <!-- Tier 1: Sticky Search + Level + Instant Toggles -->
+    <div class="sticky-console">
+      <div class="console-row1">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input class="search-input" id="search" type="search" placeholder="Search role, company, skill, city…" aria-label="Search jobs" />
+          <kbd class="search-kbd" id="search-kbd">/</kbd>
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">×</button>
+        </div>
+
+        <div class="seg-group" id="type-pills" role="group" aria-label="Role level"></div>
+
+        <button class="toggle-pill" id="toggle-lang" type="button" title="Show only jobs where German is not even listed as a plus">
+          <span>✓ No German</span>
+          <span class="cnt" id="cnt-nogerman"></span>
+        </button>
+
+        <button class="toggle-pill" id="toggle-flex" type="button" title="Show Remote or Hybrid roles">
+          <span>Remote / Hybrid</span>
+          <span class="cnt" id="cnt-flex"></span>
+        </button>
+
+        <button class="toggle-pill" id="toggle-saved" type="button" title="View your bookmarked roles (stored locally in your browser)">
+          <span id="saved-icon">☆</span>
+          <span>Saved</span>
+          <span class="cnt" id="cnt-saved">0</span>
+        </button>
       </div>
     </div>
 
-    <div class="results-bar">
-      <span id="results-summary"></span>
-      <button class="reset-btn" id="reset-filters" style="display:none;">Reset filters</button>
+    <!-- Tier 2: Category & City Visual Slices -->
+    <div class="facets-panel">
+      <div class="facet-row">
+        <span class="facet-label">Field</span>
+        <div class="pills-wrap" id="cat-tabs">
+          <button class="tab active" data-cat="ALL">All <span class="cnt" id="cnt-ALL"></span></button>
+          <button class="tab" data-cat="Business">Business <span class="cnt" id="cnt-Business"></span></button>
+          <button class="tab" data-cat="Analytics">Analytics <span class="cnt" id="cnt-Analytics"></span></button>
+          <button class="tab" data-cat="Software_DevOps">Software &amp; DevOps <span class="cnt" id="cnt-Software_DevOps"></span></button>
+          <button class="tab" data-cat="IT_Automation">IT &amp; Automation <span class="cnt" id="cnt-IT_Automation"></span></button>
+          <button class="tab" data-cat="Life_Sciences">Life Sciences <span class="cnt" id="cnt-Life_Sciences"></span></button>
+          <button class="tab" data-cat="Event_Planning">Events <span class="cnt" id="cnt-Event_Planning"></span></button>
+          <button class="tab" data-cat="HR">HR <span class="cnt" id="cnt-HR"></span></button>
+        </div>
+      </div>
+
+      <div class="facet-row">
+        <span class="facet-label">City</span>
+        <div class="pills-wrap" id="city-pills"></div>
+      </div>
     </div>
 
-    <main class="list" id="job-list"></main>
+    <!-- Toolbar: Count, Active Chips, Folding, Sort, View Mode -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span id="results-summary"></span>
+        <span id="active-chips"></span>
+        <button class="reset-btn" id="reset-filters" type="button" style="display:none;">Reset all</button>
+      </div>
+
+      <div class="toolbar-right">
+        <label class="mini-check" id="fold-wrap" title="Limit consecutive roles from the same company to 2 so big employers don't flood the page">
+          <input type="checkbox" id="fold-toggle" checked />
+          <span>Fold same company</span>
+        </label>
+
+        <select class="mini-select" id="sort-select" aria-label="Sort order">
+          <option value="newest">Newest first</option>
+          <option value="company">Company A–Z</option>
+        </select>
+
+        <div class="seg-group" id="view-switch" role="group" aria-label="View mode">
+          <button class="seg-btn active" data-view="cards" type="button">Cards</button>
+          <button class="seg-btn" data-view="compact" type="button">Compact</button>
+          <button class="seg-btn" data-view="companies" type="button">Companies</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="job-list"></main>
     <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
-      <button class="load-more-btn" id="load-more-btn"></button>
+      <button class="load-more-btn" id="load-more-btn" type="button"></button>
     </div>
+
+    <section class="support-strip" aria-label="Support and hiring">
+      <div class="strip-card">
+        <div>
+          <div class="strip-eyebrow free-tag">100% Free · No Ads</div>
+          <h2 class="strip-title">Keep this board independent</h2>
+          <p class="strip-desc">Built as a solo side project. If it saved you hours of filtering out German-only JDs — or helped you land an interview — you can chip in €3 to help cover hosting &amp; AI token costs.</p>
+        </div>
+        <div class="strip-actions">
+          <a class="strip-btn strip-btn-primary" href="https://ko-fi.com/lylapeng" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi</a>
+          <span class="strip-note">Optional · always free for job seekers</span>
+        </div>
+      </div>
+
+      <div class="strip-card">
+        <div>
+          <div class="strip-eyebrow">For Hiring Teams</div>
+          <h2 class="strip-title">Hiring English-speaking talent in Germany?</h2>
+          <p class="strip-desc">Reach international students and English-speaking candidates actively applying across Germany. Feature a role or sponsor the daily digest — helping keep the board free.</p>
+        </div>
+        <div class="strip-actions">
+          <a class="strip-btn" href="mailto:hello@penghaus.com?subject=Feature%20an%20English%20role%20on%20jobs.penghaus.com&amp;body=Hi%20Runhua%2C%0A%0AWe%E2%80%99d%20like%20to%20feature%20an%20English-speaking%20role%20on%20jobs.penghaus.com.%0A%0A-%20Company%3A%20%0A-%20Role%20%26%20Link%3A%20%0A-%20Location%20%2F%20Remote%3A%20%0A">Feature a role →</a>
+          <span class="strip-note">hello@penghaus.com</span>
+        </div>
+      </div>
+    </section>
 
     <footer>
       <span id="meta-line"></span>
       <span class="footer-links">
         <span>Automated daily with n8n + local AI by <a href="https://portfolio.penghaus.com" target="_blank" rel="noopener">Runhua Peng</a></span>
+        <span>·</span>
+        <a href="https://ko-fi.com/lylapeng" target="_blank" rel="noopener noreferrer">Support</a>
+        <span>·</span>
+        <a href="mailto:hello@penghaus.com?subject=Feature%20an%20English%20role%20on%20jobs.penghaus.com">For employers</a>
         <span>·</span>
         <a href="https://linkedin.com/in/runhua-peng" target="_blank" rel="noopener">LinkedIn</a>
         <span>·</span>
@@ -582,40 +1424,109 @@
   <script>
     const DATA = {"mode":"students","updated":"2026-12-25 22:34","count":83,"other_count":455,"companies_tracked":179,"jobs":[{"id":"adzuna:6020595657","company":"baesh social UG","size":"Startup_SME","title":"Content & Community Marketing Intern: Mandatory Internship - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Create social media content and manage community engagement for a Gen-Z event platform.","url":"https://www.adzuna.de/details/6020595657?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:growth-associate-intern-all-genders-munich-340220","company":"Lio","size":"SME","title":"Growth Associate Intern (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Execute outbound and inbound sales outreach to enterprise procurement leaders to generate qualified leads.","url":"https://www.arbeitnow.com/jobs/companies/lio/growth-associate-intern-all-genders-munich-340220","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:founders-associate-internship-ceo-office-all-genders-munich-460909","company":"Lio","size":"SME","title":"Founders Associate Internship - CEO Office (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Assist the CEO with strategic projects, go-to-market initiatives, and internal process optimization.","url":"https://www.arbeitnow.com/jobs/companies/lio/founders-associate-internship-ceo-office-all-genders-munich-460909","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:founders-associate-internship-coo-office-all-genders-munich-246957","company":"Lio","size":"SME","title":"Founders Associate Internship - COO Office (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Assist the COO with high-impact operational projects, process optimization, and cross-functional strategic initiatives.","url":"https://www.arbeitnow.com/jobs/companies/lio/founders-associate-internship-coo-office-all-genders-munich-246957","added":"2026-12-25","posted":"2026-12-25"},{"id":"adzuna:6020972952","company":"Henkel","size":"Large","title":"Internship Procurement Strategy & CoE","category":"IT_Automation","role_type":"Internship","german":"German_Plus","location":"Benrath, Düsseldorf","cities":["Düsseldorf"],"summary":"Support digital procurement transformation by optimizing AI tools, improving data quality, and mapping business processes.","url":"https://www.adzuna.de/details/6020972952?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:working-student-it-service-management-governance-regensburg-152371","company":"SGB-SMIT Group","size":"SME","title":"Working student IT Service Management & Governance (m/f/d)","category":"IT_Automation","role_type":"Working_Student","german":"No_German","location":"Regensburg, Bayern, Germany","cities":["Other"],"summary":"Support IT service processes, monitor KPIs, and maintain the ServiceNow platform and CMDB.","url":"https://www.arbeitnow.com/jobs/companies/sgb-smit-group/working-student-it-service-management-governance-regensburg-152371","added":"2026-12-25","posted":"2026-12-24"},{"id":"adzuna:6020091471","company":"Pergolux","size":"Startup_SME","title":"Content Marketing Intern France","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Create and localize French social media content, manage community engagement, and support influencer campaigns for an outdoor living brand.","url":"https://www.adzuna.de/details/6020091471?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-24"},{"id":"adzuna:6018336737","company":"ABOUT YOU SE & Co. KG","size":"Mid_Size","title":"Intern Account Management (all genders)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support account managers with partner communication, business development projects, and assortment reporting.","url":"https://www.adzuna.de/details/6018336737?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6018554228","company":"social sweethearts GmbH","size":"Startup_SME","title":"Working Student - Operations (m/f/d)","category":"Analytics","role_type":"Working_Student","german":"German_Plus","location":"Köln, Nordrhein-Westfalen","cities":["Cologne"],"summary":"Test AI tools, analyze web data, and maintain dashboards to automate operational reporting workflows.","url":"https://www.adzuna.de/details/6018554228?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6017979823","company":"John Deere","size":"Large","title":"Intern Sales & Marketing (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Walldorf, Rhein-Neckar-Kreis","cities":["Other"],"summary":"Support international dealer marketing plans, track campaign progress, and develop lead generation strategies for John Deere.","url":"https://www.adzuna.de/details/6017979823?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"arbeitnow:working-student-data-engineering-mlops-munich-363574","company":"TYTAN Technologies GmbH","size":"SME","title":"Working Student – Data Engineering & MLOps (m/f/d)","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Munich, Bayern, Germany","cities":["Munich"],"summary":"Build and test data pipelines, Python tools, and MLOps workflows for autonomous defense systems.","url":"https://www.arbeitnow.com/jobs/companies/tytan-technologies-gmbh/working-student-data-engineering-mlops-munich-363574","added":"2026-12-25","posted":"2026-12-23"},{"id":"arbeitnow:trade-marketing-intern-berlin-43004","company":"Yepoda","size":"SME","title":"Trade Marketing Intern (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Support retail campaigns, manage point-of-sale orders, and analyze in-store sales performance for a beauty brand.","url":"https://www.arbeitnow.com/jobs/companies/yepoda/trade-marketing-intern-berlin-43004","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6018628511","company":"Tencent","size":"Large","title":"[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Support cloud supply chain procurement operations, including supplier research, cost analysis, and stakeholder coordination in China.","url":"https://www.adzuna.de/details/6018628511?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-23"},{"id":"greenhouse:8046316003","company":"Celonis","size":"Mid","title":"Strategy & Operations Working Student","category":"Business","role_type":"Working_Student","german":"No_German","location":"Munich, Germany","cities":["Munich"],"summary":"Support EMEA sales strategy, business planning, and performance forecasting for Celonis's GTM team.","url":"https://job-boards.greenhouse.io/celonis/jobs/8046316003?gh_jid=8046316003","added":"2026-12-25","posted":"2026-12-22"},{"id":"greenhouse:5072057101","company":"Flaconi","size":"Mid","title":"Working Student HR Analytics (all genders)","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"Berlin, Berlin, Germany","cities":["Berlin"],"summary":"Produce HR reports, monitor data workflows, and support compensation reviews using Excel and Python.","url":"https://job-boards.eu.greenhouse.io/flaconi/jobs/5072057101?gh_jid=5072057101","added":"2026-12-25","posted":"2026-12-22"},{"id":"ashby:50b938d8-a39e-4e5f-a96e-2dd18473a5d9","company":"Bunch","size":"SME","title":"Operations & Strategy Working Student - Compliance","category":"Business","role_type":"Working_Student","german":"No_German","location":"Berlin; Germany ","cities":["Berlin"],"summary":"Handle monthly regulatory reporting, verify client data, and improve compliance automation tools for fund operations.","url":"https://jobs.ashbyhq.com/bunch/50b938d8-a39e-4e5f-a96e-2dd18473a5d9","added":"2026-12-25","posted":"2026-12-22"},{"id":"greenhouse:8068499003","company":"Celonis","size":"Mid","title":"Working Student - Query Engine / Database Systems","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Munich, Germany","cities":["Munich"],"summary":"Develop and optimize the C++ and Java query engine for a high-performance distributed analytical database.","url":"https://job-boards.greenhouse.io/celonis/jobs/8068499003?gh_jid=8068499003","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017243116","company":"INVERTO GmbH","size":"Mid_Size","title":"Working Student IT Service Desk (f/m/d)","category":"IT_Automation","role_type":"Working_Student","german":"German_Plus","location":"Köln, Nordrhein-Westfalen","cities":["Cologne"],"summary":"Support IT service desk operations and assist with internal IT issues for a global consultancy.","url":"https://www.adzuna.de/land/ad/6017243116?se=Enpcx5wA8hGZYdK6z4Ms1g&utm_medium=api&utm_source=5bf3717a&v=B59D21490CF919EBED3830C84A2CF40CC61003D4","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017444501","company":"Transparent Hiring","size":"Startup_SME","title":"Digital Marketing Intern (Russian speaking) - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support marketing and content initiatives for a relocation agency in a fast-paced environment.","url":"https://www.adzuna.de/details/6017444501?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017199112","company":"Usercentrics","size":"Startup_SME","title":"Working Student, Brand and Communications","category":"Event_Planning","role_type":"Working_Student","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Support PR, brand marketing, and internal communications by drafting content, managing media lists, and tracking campaign performance.","url":"https://www.adzuna.de/details/6017199112?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-22"},{"id":"smartrecruiters:744000168219159","company":"Delivery Hero","size":"Large","title":"Intern, Product Operations (Vendor)","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin, de","cities":["Berlin"],"summary":"Coordinate global product launches, track adoption metrics, and manage cross-functional stakeholder communication for vendor tools.","url":"https://jobs.smartrecruiters.com/DeliveryHero/744000168219159","added":"2026-12-25","posted":"2026-12-21"},{"id":"adzuna:6016213460","company":"CEPA Study Abroad/ Terra Education Europe GmbH","size":"Startup_SME","title":"Marketing Intern - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support marketing efforts for a study abroad organization with a focus on community and student engagement.","url":"https://www.adzuna.de/details/6016213460?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-21"},{"id":"adzuna:6012084966","company":"Flybaby GmbH","size":"Startup_SME","title":"Influencer Marketing & Brand- Working Student - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Manage influencer partnerships and brand presence across online and offline channels.","url":"https://www.adzuna.de/details/6012084966?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-20"},{"id":"adzuna:6012653210","company":"Emma","size":"Mid_Size","title":"Marketing Intern - (French Speaker)","category":"Business","role_type":"Internship","german":"No_German","location":"Frankfurt am Main, Hessen","cities":["Frankfurt"],"summary":"Design and optimize marketing copy, manage project plans, and analyze channel performance for the French market.","url":"https://www.adzuna.de/details/6012653210?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-20"},{"id":"adzuna:6010939911","company":"Amazon","size":"Large","title":"Sourcing Recruiter Intern DEU2027","category":"HR","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Source and screen candidates for open roles while managing applicant tracking systems and meeting hiring metrics.","url":"https://www.adzuna.de/details/6010939911?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-19"},{"id":"adzuna:6009185169","company":"Ucaneo Biotech GmbH","size":"Startup_SME","title":"Business Intern / Working Student","category":"Business","role_type":"Internship","german":"No_German","location":"Marzahn, Berlin","cities":["Berlin"],"summary":"Assist with business operations, financial reporting, market research, and administrative tasks in a biotech startup.","url":"https://www.adzuna.de/details/6009185169?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-18"},{"id":"adzuna:6010115049","company":"Manugy GmbH","size":"Startup_SME","title":"Working Student Software","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Altstadt-Nord, Köln","cities":["Cologne"],"summary":"Develop machine control software and UIs using Python and C# for battery cell manufacturing equipment.","url":"https://www.adzuna.de/details/6010115049?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-18"},{"id":"adzuna:6008301905","company":"35 COINS","size":"Startup_SME","title":"Internship Social Media & Content Creation","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Create Instagram and TikTok content, assist with photography and video editing, and support social media strategy for a jewelry brand.","url":"https://www.adzuna.de/details/6008301905?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-17"},{"id":"adzuna:6008669768","company":"Zalando","size":"Large","title":"Working Student Marketing - Video & Motion Design (all genders)","category":"Event_Planning","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support the marketing team by creating video concepts, editing clips, and designing motion graphics for social media and events.","url":"https://www.adzuna.de/details/6008669768?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-17"},{"id":"smartrecruiters:744000167425159","company":"Vattenfall","size":"Large","title":"Working Student (f/m/d) in our Business Excellence team","category":"Business","role_type":"Working_Student","german":"No_German","location":"Berlin, de","cities":["Berlin"],"summary":"Support digital transformation, maintain performance dashboards, and manage workflows for the onshore wind business unit.","url":"https://jobs.smartrecruiters.com/Vattenfall/744000167425159","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6006966790","company":"in a nutshell","size":"Startup_SME","title":"Working Student eCommerce (all genders)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"München, München (Kreis)","cities":["Munich"],"summary":"Manage the kurzgesagt online shop, update product pages, and support digital marketing campaigns across EU and US stores.","url":"https://www.adzuna.de/details/6006966790?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6006994820","company":"Iberdrola","size":"Large","title":"Accounting & Reporting Working Student France","category":"Analytics","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support French statutory accounting, monthly closings, and financial reporting for renewable energy entities.","url":"https://www.adzuna.de/details/6006994820?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6005607179","company":"RWE","size":"Large","title":"Working Student HR & Management Support Functions Controlling d/f/m","category":"HR","role_type":"Working_Student","german":"No_German","location":"Frillendorf, Essen","cities":["Other"],"summary":"Support HR planning, reporting, and financial controlling for the renewable energy business unit.","url":"https://www.adzuna.de/details/6005607179?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-16"},{"id":"ashby:3e2ed6f0-067b-441a-91ba-9305de91b506","company":"Enpal","size":"Mid","title":"Venture Engineering Intern (f/m/x)","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Develop full-stack features using React, TypeScript, and Supabase for Enpal's AI-powered energy platform.","url":"https://jobs.ashbyhq.com/enpal/3e2ed6f0-067b-441a-91ba-9305de91b506","added":"2026-12-25","posted":"2026-12-15"},{"id":"adzuna:6004732907","company":"C & A","size":"Large","title":"Working Student (m/f/d) Digital HR Document Management Solutions","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"Düsseldorf, Nordrhein-Westfalen","cities":["Düsseldorf"],"summary":"Standardize and test HR document templates within the digital HR system for C&A Europe.","url":"https://www.adzuna.de/details/6004732907?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-15"},{"id":"adzuna:6003728263","company":"Miralot","size":"Startup_SME","title":"Working Student Content & Community","category":"Event_Planning","role_type":"Working_Student","german":"No_German","location":"Wedding, Berlin","cities":["Berlin"],"summary":"Manage social media channels and engage with filmmaker communities on Discord and WhatsApp to grow brand awareness.","url":"https://www.adzuna.de/details/6003728263?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-14"},{"id":"adzuna:6002297955","company":"Amazon","size":"Large","title":"Business Developer Intern - 2027 - 6 months","category":"Business","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.","url":"https://www.adzuna.de/details/6002297955?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-13"},{"id":"adzuna:6000835613","company":"Amazon EU SARL ","size":"Large","title":"Business Developer Intern - 2027 - 6 months","category":"Business","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.","url":"https://www.adzuna.de/details/6000835613?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000422864","company":"Inverto, a BCG company","size":"Mid_Size","title":"Intern Marketing - Content, Campaigns & Communication (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Create B2B content and support digital marketing campaigns for procurement and supply chain topics.","url":"https://www.adzuna.de/details/6000422864?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000423602","company":"RWE","size":"Large","title":"Business Development Analyst Intern, Flexible Generation, Summer 2027","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Support commercial tracking, customer engagement, and business development for RWE's US flexible generation assets.","url":"https://www.adzuna.de/details/6000423602?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000690663","company":"revel8","size":"Startup_SME","title":"Marketing Intern – Motion Design & Video (all genders)","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Altstadt-Lehel, München","cities":["Munich"],"summary":"Create motion graphics and edit videos for marketing campaigns and social media content.","url":"https://www.adzuna.de/details/6000690663?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:5999987737","company":"Bettermile","size":"Startup_SME","title":"Working Student HR Admin (d/f/m)","category":"HR","role_type":"Working_Student","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Manage onboarding, offboarding, payroll data, and HR compliance processes for a tech startup.","url":"https://www.adzuna.de/details/5999987737?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-11"},{"id":"adzuna:5999981751","company":"Inverto","size":"Mid_Size","title":"BST [CGN] Marketing - Intern Marketing PA & CoE (12/26)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Create B2B content, support digital campaigns, and track marketing performance for a global supply chain consultancy.","url":"https://www.adzuna.de/details/5999981751?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-11"},{"id":"adzuna:5997125747","company":"Sephora","size":"Large","title":"Digital Marketing Intern","category":"Business","role_type":"Internship","german":"No_German","location":"Düsseldorf, Nordrhein-Westfalen","cities":["Düsseldorf"],"summary":"Support the selection, implementation, and KPI-based optimization of online marketing campaigns and digital media trends.","url":"https://www.adzuna.de/details/5997125747?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-10"},{"id":"adzuna:5994938770","company":"Scalable GmbH","size":"Startup_SME","title":"Internship Talent Acquisition (m/f/x)","category":"HR","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Coordinate interviews, manage candidates, publish job ads, maintain ATS, and support university marketing events.","url":"https://www.adzuna.de/details/5994938770?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-08"},{"id":"adzuna:5992187341","company":"Textron","size":"Large","title":"Thesis Student / Intern - Data Analytics & AI (m/f/x)","category":"Analytics","role_type":"Internship","german":"No_German","location":"Nordrhein-Westfalen, Deutschland","cities":["Other"],"summary":"Develop data analysis approaches and AI applications to support engineering and program management decisions.","url":"https://www.adzuna.de/details/5992187341?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-06"},{"id":"adzuna:5992549498","company":"Kautex","size":"Large","title":"Thesis Student / Intern – Data Analytics & AI (m/f/x)","category":"Analytics","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Develop data analytics and AI solutions to optimize engineering and program management decisions for automotive products.","url":"https://www.adzuna.de/details/5992549498?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-06"},{"id":"adzuna:5991341770","company":"Henkel","size":"Large","title":"Internship Marketing Fabric Finishers EU","category":"Business","role_type":"Internship","german":"German_Plus","location":"Benrath, Düsseldorf","cities":["Düsseldorf"],"summary":"Develop consumer profiles, new concepts, and packaging ideas for fabric finishers while collaborating with international teams.","url":"https://www.adzuna.de/details/5991341770?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-05"},{"id":"adzuna:5991356070","company":"InterNations","size":"Mid_Size","title":"Online Marketing Intern - SEO","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Research expat needs, create SEO-optimized content using AI, and manage WordPress to drive organic traffic.","url":"https://www.adzuna.de/details/5991356070?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-05"},{"id":"greenhouse:8145776002","company":"Databricks","size":"Large","title":"Product Management Intern (2027) - Berlin","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"Manage end-to-end feature development for the Databricks platform, collaborating with engineering and design teams.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002","added":"2026-12-25","posted":"2026-12-04"},{"id":"greenhouse:8145800002","company":"Databricks","size":"Large","title":"Product Manager, New Grad (2027) - Berlin","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"New graduate will build and manage end-to-end features for the Databricks data and AI platform.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=8145800002","added":"2026-12-25","posted":"2026-12-04"},{"id":"greenhouse:6866531002","company":"Databricks","size":"Large","title":"Software Engineering Intern (2027 Start) - Berlin","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"Build features for the Databricks platform through design, coding, and feedback with a dedicated mentor.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5989060548","company":"Lufthansa Technik AG","size":"Large","title":"Internship System Engineering for Business Jets","category":"Software_DevOps","role_type":"Internship","german":"German_Plus","location":"Alsterdorf, Hamburg","cities":["Hamburg"],"summary":"Intern configuring, testing, and automating software systems for business jet cabin management.","url":"https://www.adzuna.de/details/5989060548?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5989200343","company":"SAS","size":"Large","title":"AI and Analytics Intern-Telco/Utilities - CareerStart@SAS 2027","category":"Analytics","role_type":"Internship","german":"No_German","location":"Frankfurt am Main, Hessen","cities":["Frankfurt"],"summary":"Develop and deliver AI and analytics demos and proofs of concept for telco and utility clients.","url":"https://www.adzuna.de/details/5989200343?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5988275776","company":"Constellr","size":"Startup_SME","title":"Working Student - Tech Project Management","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support cross-functional tech project planning, tracking, and reporting for a space-tech scale-up in Munich.","url":"https://www.adzuna.de/details/5988275776?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-03"},{"id":"adzuna:5986483736","company":"Canadian Solar","size":"Large","title":"Working Student, HR & Finance, CFO Office, Energy Storage, Europe (m/f/d) (f/m/d)","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"München, München (Kreis)","cities":["Munich"],"summary":"Support CFO office with finance reporting, budgeting, HR administration, and recruiting coordination.","url":"https://www.adzuna.de/details/5986483736?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-02"},{"id":"adzuna:5986240679","company":"JD.com","size":"Large","title":"JD Young Human Resources Internship","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Support HR operations, hiring, employee engagement, and process improvement within a global e-commerce ecosystem.","url":"https://www.adzuna.de/details/5986240679?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-02"},{"id":"adzuna:5984648696","company":"Inverto, a BCG company","size":"Mid_Size","title":"Working Student Digital Marketing (f/m/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Manage LinkedIn and Google Ads campaigns while building AI-powered reporting dashboards for the digital marketing team.","url":"https://www.adzuna.de/details/5984648696?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-01"},{"id":"adzuna:5984988606","company":"constellr","size":"Startup_SME","title":"Working Student - Business Project Management","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support cross-functional project planning, tracking, and internal communications for a space tech scale-up.","url":"https://www.adzuna.de/details/5984988606?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-12-01"},{"id":"adzuna:5982736973","company":"InterNations","size":"Mid_Size","title":"Online Marketing Intern — Facebook & Display","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Create and optimize Facebook and Display ad campaigns while analyzing performance data to drive member acquisition.","url":"https://www.adzuna.de/details/5982736973?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-29"},{"id":"adzuna:5980918325","company":"Peec AI","size":"Startup_SME","title":"Visiting Analytics Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Build a data foundation and analytics platform by integrating business data and creating dashboards for decision-making.","url":"https://www.adzuna.de/details/5980918325?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5980941214","company":"PUMA","size":"Large","title":"Internship Marketing Content Production","category":"Business","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support video and photo shoots, manage product logistics, and coordinate seasonal asset calendars for sports and motorsport campaigns.","url":"https://www.adzuna.de/details/5980941214?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5980913597","company":"LuxExperience","size":"Mid_Size","title":"Intern Business & Web Analytics (f/m/d) @MYTHERESA","category":"Analytics","role_type":"Internship","german":"No_German","location":"Aschheim, München (Kreis)","cities":["Munich"],"summary":"Create web shop and app performance reports, dashboards, and KPI analyses using SQL, GA4, and Power BI.","url":"https://www.adzuna.de/details/5980913597?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5979693584","company":"Bears with Benefits","size":"Startup_SME","title":"Intern Affiliate Marketing – Italy (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Altstadt-Lehel, München","cities":["Munich"],"summary":"Manage end-to-end affiliate partnerships, including partner onboarding, campaign tracking, and performance reporting for the Italian market.","url":"https://www.adzuna.de/details/5979693584?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-26"},{"id":"adzuna:5979953765","company":"LiveEO GmbH","size":"Startup_SME","title":"Field Marketing Intern (f/m/x)","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Kreuzberg, Berlin","cities":["Berlin"],"summary":"Coordinate global trade shows, manage vendor logistics, and support on-site event execution for a satellite analytics startup.","url":"https://www.adzuna.de/details/5979953765?utm_medium=api&utm_source=5bf3717a","added":"2026-12-25","posted":"2026-11-26"},{"id":"personio:2893892","company":"1KOMMA5°","size":"Mid","title":"Working Student Software Engineer - App Growth (m/f/d)","category":"Software_DevOps","role_type":"Working_Student","german":"No_German","location":"Remote","cities":["Remote"],"summary":"Develop Flutter app features and backend pipelines to optimize user growth and conversion.","url":"https://1komma5grad.jobs.personio.de/job/2893892","added":"2026-12-25","posted":"2026-11-18"},{"id":"personio:2880710","company":"Westwing","size":"Mid","title":"Intern Pricing & Retail Performance (all genders)","category":"Analytics","role_type":"Internship","german":"German_Plus","location":"Munich Office","cities":["Munich"],"summary":"Support pricing strategy, competitive benchmarking, and KPI monitoring for European retail markets.","url":"https://westwing.jobs.personio.de/job/2880710","added":"2026-12-25","posted":"2026-11-09"},{"id":"ashby:e8f17427-9dbf-49ae-9401-bcd0f3e13f4a","company":"Taktile","size":"SME","title":"Software Engineer Internship for HPI Students","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"HPI students build backend or frontend features for an AI-driven financial decision platform over 6 months.","url":"https://jobs.ashbyhq.com/taktile/e8f17427-9dbf-49ae-9401-bcd0f3e13f4a","added":"2026-12-25","posted":"2026-10-14"},{"id":"ashby:1aa588aa-e05a-42e0-91e7-5da8f4fa2d87","company":"Bunch","size":"SME","title":"Customer Success Internship (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (Hybrid)","cities":["Hamburg"],"summary":"Support customer success operations, manage investor communications, and drive process improvements for a FinTech startup.","url":"https://jobs.ashbyhq.com/bunch/1aa588aa-e05a-42e0-91e7-5da8f4fa2d87","added":"2026-12-25","posted":"2026-10-09"},{"id":"ashby:bce11078-1da2-4826-a70e-7eccfd702dd1","company":"Taktile","size":"SME","title":"Software Engineer Intern","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Iasi Office; Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"Intern builds backend services in Python/FastAPI or frontend components in React/TypeScript for an AI-native financial platform.","url":"https://jobs.ashbyhq.com/taktile/bce11078-1da2-4826-a70e-7eccfd702dd1","added":"2026-12-25","posted":"2026-10-07"},{"id":"ashby:ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8","company":"Snowflake","size":"Large","title":"Software Engineer Intern - Berlin (2027)","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"DE-Berlin-Trion Building","cities":["Berlin"],"summary":"Build enterprise-grade cloud software and distributed systems using C++ and Java.","url":"https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8","added":"2026-12-25","posted":"2026-09-29"},{"id":"ashby:fbf471a9-8c89-4db0-a531-c6ac94ec82aa","company":"Parloa","size":"SME","title":"Founder's Associate Intern","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Execute cross-functional strategic projects, conduct research, and support daily operations within the CEO Office.","url":"https://jobs.ashbyhq.com/parloa/fbf471a9-8c89-4db0-a531-c6ac94ec82aa","added":"2026-12-25","posted":"2024-07-03"},{"id":"radancy:46789232128","company":"Webfleet","size":"Large","title":"Internship - Embedded Software Engineer","category":"Software_DevOps","role_type":"Internship","german":"German_Plus","location":"Leipzig, Germany","cities":["Leipzig"],"summary":"Develop embedded firmware in C/C++ and Python test automation for telematics IoT devices.","url":"https://careers.webfleet.com/en/job/leipzig/internship-embedded-software-engineer/3261/46789232128","added":"2026-12-25","posted":"2026-12-25"},{"id":"adzuna:5974338890","company":"Hapag-Lloyd","size":"Large","title":"Intern (m/f/d) Network Controlling Data Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Automate data processes and build Python scripts to support network controlling and partnership settlements.","url":"https://www.adzuna.de/details/5974338890?utm_medium=api&utm_source=5bf3717a","added":"2026-12-19","posted":"2026-11-21"},{"id":"smartrecruiters:744000167918906","company":"Eurofins","size":"Large","title":"Working Student (m/f/d) Data Management & International Project Support","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, de (Remote)","cities":["Hamburg","Remote"],"summary":"Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.","url":"https://jobs.smartrecruiters.com/Eurofins/744000167918906","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6009982513","company":"Airbus","size":"Large","title":"Intern (d/f/m) - Aftermarket Procurement for Aerostructure","category":"Business","role_type":"Internship","german":"German_Plus","location":"Finkenwerder, Hamburg","cities":["Hamburg"],"summary":"Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.","url":"https://www.adzuna.de/details/6009982513?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6008648668","company":"REHAU New Ventures","size":"Mid_Size","title":"Working Student \"Venture Clienting and AI Transformation\" (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Analyze business pain points and support AI transformation initiatives within the corporate venture team.","url":"https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-17"},{"id":"adzuna:6006951120","company":"Eventim Media House","size":"Mid_Size","title":"Working Student Search & Display Marketing (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.","url":"https://www.adzuna.de/details/6006951120?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6006953716","company":"Impossible Founders","size":"Startup_SME","title":"Working Student Marketing (all genders)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Manage LinkedIn, create content, and edit short videos for the company's external communication channels.","url":"https://www.adzuna.de/details/6006953716?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6002765255","company":"Impossible Cloud","size":"Startup_SME","title":"Strategic Finance Intern - Finance Operations & Automation","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support finance operations and automate processes for a B2B cloud infrastructure company.","url":"https://www.adzuna.de/details/6002765255?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-12-13"},{"id":"adzuna:5980171149","company":"PRIOjet GmbH","size":"Startup_SME","title":"Working Student Corporate and Business Development (m/f/d)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"HafenCity, Hamburg","cities":["Hamburg"],"summary":"Support founders with strategy, marketing, and operations for a time-critical logistics SaaS platform.","url":"https://www.adzuna.de/details/5980171149?utm_medium=api&utm_source=5bf3717a","added":"2026-12-18","posted":"2026-11-27"},{"id":"ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company":"Taktile","size":"SME","title":"People Ops Intern","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.","url":"https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018","added":"2026-12-18","posted":"2026-11-04"},{"id":"ashby:287c0239-776d-4f48-b41d-fc88cd11bd25","company":"Plancraft","size":"SME","title":"Intern GTM AI Growth Development (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (hybrid); Hamburg (hybrid)","cities":["Hamburg"],"summary":"Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.","url":"https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25","added":"2026-12-18","posted":"2026-10-13"}]};
     const IS_PRO = DATA.mode === 'pro';
+
     const CAT = {
       Business: 'Business',
       Analytics: 'Analytics',
-      IT_Automation: 'IT & Automation',
       Software_DevOps: 'Software & DevOps',
+      IT_Automation: 'IT & Automation',
       Life_Sciences: 'Life Sciences',
-      Event_Planning: 'Events & Community',
+      Event_Planning: 'Events',
       HR: 'HR',
     };
-    const TYPE = {
+    const TYPE_LABEL = {
       Internship: 'Internship',
       Working_Student: 'Working Student',
-      Junior: 'Junior / Graduate',
+      Junior: 'Junior / Grad',
       Mid: 'Mid-Level',
       Senior_Lead: 'Senior / Lead+',
       Mid_Senior: 'Mid / Senior',
     };
-    const PALETTE = [
-      ['#eef2f6', '#2b4560'],
-      ['#f7ede9', '#8f3326'],
-      ['#edf4ef', '#26593b'],
-      ['#f5f0e6', '#7a5822'],
-      ['#f1eef6', '#4c3a73'],
-      ['#ebf3f4', '#245863'],
+    const SIZE_LABEL = {
+      Startup_SME: 'Startup / SME',
+      SME: 'Startup / SME',
+      Mid: 'Mid-size',
+      Mid_Size: 'Mid-size',
+      Large: 'Enterprise',
+    };
+    const PALETTE_LIGHT = [
+      ['#e9eff6', '#244261'],
+      ['#f7e9e5', '#8f3124'],
+      ['#e7f2eb', '#225939'],
+      ['#f5efe2', '#7a561e'],
+      ['#efeaf6', '#4d3975'],
+      ['#e6f2f4', '#215763'],
+      ['#f4ebe8', '#6b3b31'],
+      ['#ecefe8', '#3f5433'],
+    ];
+    const PALETTE_DARK = [
+      ['#202c3a', '#95bee6'],
+      ['#36221e', '#eba093'],
+      ['#1d3125', '#8fd8ab'],
+      ['#332a1b', '#e5c17e'],
+      ['#2a2338', '#bfa9ea'],
+      ['#1c2f34', '#89ccd9'],
+      ['#312522', '#dcb0a6'],
+      ['#252c21', '#b1c99f'],
     ];
 
-    const PAGE_SIZE = 40;
-    let cat = 'ALL', city = 'ALL', type = 'ALL', lang = 'ALL', q = '', visibleLimit = PAGE_SIZE;
-    const CITY_ORDER = ['Hamburg', 'Berlin', 'Munich', 'Frankfurt', 'Leipzig', 'Dresden', 'Chemnitz', 'Cologne', 'Düsseldorf', 'Stuttgart', 'Remote', 'Other'];
-    const CITY_LABEL = { Other: 'Other Germany' };
+    const SUBURB_MAP = {
+      Munich: ['parsdorf', 'garching', 'unterföhring', 'unterschleißheim', 'ottobrunn', 'martinsried', 'planegg', 'gilching', 'ismaning', 'gräfelfing', 'taufkirchen', 'aschheim', 'haar', 'oberhaching', 'neubiberg', 'weßling', 'wessling'],
+      Frankfurt: ['eschborn', 'bad homburg', 'offenbach', 'neu-isenburg', 'kronberg', 'sulzbach'],
+      Cologne: ['bonn', 'leverkusen', 'hürth'],
+      'Düsseldorf': ['neuss', 'ratingen', 'erkrath'],
+      Stuttgart: ['böblingen', 'sindelfingen', 'esslingen', 'ludwigsburg', 'leinfelden'],
+      Berlin: ['potsdam', 'schönefeld'],
+      Hamburg: ['norderstedt', 'ahrensburg'],
+    };
+
+    const CITY_ORDER = ['Berlin', 'Munich', 'Hamburg', 'Remote', 'Frankfurt', 'Cologne', 'Düsseldorf', 'Stuttgart', 'Leipzig', 'Dresden', 'Chemnitz', 'Other'];
+    const PRIMARY_CITIES = ['Berlin', 'Munich', 'Hamburg', 'Remote'];
+    const CITY_LABEL = { Other: 'Other cities' };
     const TYPE_ORDER = IS_PRO ? ['Junior', 'Mid', 'Senior_Lead'] : ['Internship', 'Working_Student'];
+    const ENTRY_TYPES = new Set(['Internship', 'Working_Student', 'Junior']);
+
+    // LocalStorage state (bookmarks, viewed jobs, view preference)
+    const LS_SAVED = 'penghaus_saved_jobs_v1';
+    const LS_VIEWED = 'penghaus_viewed_jobs_v1';
+    const loadSet = (key) => {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
+      catch (e) { return new Set(); }
+    };
+    const persistSet = (key, set) => {
+      try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
+    };
+    const savedIds = loadSet(LS_SAVED);
+    const viewedIds = loadSet(LS_VIEWED);
+    const expandedCompanies = new Set();
+
+    const PAGE_SIZE = 50;
+    let cat = 'ALL';
+    let city = 'ALL';
+    let type = 'ALL';
+    let onlyNoGerman = false;
+    let onlyFlex = false;
+    let onlySaved = false;
+    let companyFilter = '';
+    let q = '';
+    let sortBy = 'newest';
+    let viewMode = 'cards'; // 'cards' | 'compact' | 'companies'
+    let foldCompanies = true;
+    let visibleLimit = PAGE_SIZE;
+
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const cleanTitle = (s) => String(s || '').replace(/\s*-\s*Inklusiver Job\s*$/i, '').trim();
-    const jobCities = (j) => {
+
+    // Pre-clean & enrich jobs once on startup for ultra-fast filtering
+    function cleanTitle(raw) {
+      let s = String(raw || '');
+      s = s.replace(/\s*[\(\[\{]\s*(?:m\/f\/d|f\/m\/d|m\/w\/d|w\/m\/d|f\/m\/x|m\/f\/x|d\/f\/m|x\/f\/m|w\/d\/m|all\s+genders|any\s+gender|gender\s+neutral|gn|div)\s*[\)\]\}]/gi, '');
+      s = s.replace(/\s*(?:[-–—|/]\s*)?\b(?:m\/f\/d|f\/m\/d|m\/w\/d|w\/m\/d|f\/m\/x|m\/f\/x|d\/f\/m)\b/gi, '');
+      s = s.replace(/\s*[-–—|:]\s*(?:Inklusiver\s+Job|In\s+\d+\s+Minuten\s+erfolgreich\s+bewerben|Jetzt\s+bewerben).*$/i, '');
+      s = s.replace(/\s{2,}/g, ' ').replace(/^[\s\-–—|:]+|[\s\-–—|:]+$/g, '');
+      return s || String(raw || '').trim();
+    }
+
+    function detectCities(j) {
       if (Array.isArray(j.cities) && j.cities.length) return j.cities;
       const s = String(j.location || '');
       const t = [];
@@ -631,78 +1542,188 @@
       if (/\bstuttgart\b/i.test(s)) t.push('Stuttgart');
       if (/\b(remote|homeoffice|home[- ]office)\b/i.test(s)) t.push('Remote');
       return t.length ? t : ['Other'];
-    };
+    }
+
+    function parseLocation(loc, cities) {
+      const raw = String(loc || 'Germany').trim();
+      let mode = '';
+      if (/\bhybrid\b/i.test(raw)) mode = 'Hybrid';
+      else if (/\b(remote|homeoffice|home[- ]office|home[- ]based)\b/i.test(raw) || cities.includes('Remote')) mode = 'Remote';
+
+      const realCities = cities.filter(c => c !== 'Other' && c !== 'Remote');
+      let suburb = '';
+      const low = raw.toLowerCase();
+      for (const subs of Object.values(SUBURB_MAP)) {
+        for (const sub of subs) {
+          if (new RegExp('\\b' + sub.replace('-', '\\-') + '\\b', 'i').test(low)) {
+            suburb = sub.replace(/\b\w/g, ch => ch.toUpperCase());
+            break;
+          }
+        }
+        if (suburb) break;
+      }
+
+      let label = 'Germany';
+      if (realCities.length) {
+        label = realCities.slice(0, 2).join(' · ') + (realCities.length > 2 ? ` +${realCities.length - 2}` : '');
+        if (suburb && realCities.length === 1 && suburb.toLowerCase() !== realCities[0].toLowerCase()) {
+          label = `${realCities[0]} (${suburb})`;
+        }
+      } else if (cities.includes('Remote')) {
+        label = 'Germany';
+      } else {
+        const cleaned = raw
+          .replace(/\(.*?\)/g, '')
+          .replace(/\b(deutschland|germany|de|bayern|bavaria|nordrhein-westfalen|hessen|baden-württemberg|sachsen|niedersachsen)\b/gi, '');
+        const parts = cleaned.split(/[,;/|]+/).map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2 && !/kreis/i.test(parts[parts.length - 1])) {
+          label = parts[parts.length - 1];
+        } else if (parts.length) {
+          label = parts[0];
+        }
+      }
+      return { label, mode };
+    }
+
+    function isDirectSource(url) {
+      return !/\b(adzuna\.de|arbeitnow\.com)\b/i.test(String(url || ''));
+    }
+
+    const REF_DATE_STR = (DATA.updated || '').slice(0, 10);
+    const REF_MS = REF_DATE_STR ? new Date(REF_DATE_STR + 'T00:00:00Z').getTime() : Date.now();
+
+    const JOBS = (DATA.jobs || []).map((j, idx) => {
+      const cities = detectCities(j);
+      const locInfo = parseLocation(j.location, cities);
+      const effDate = (j.posted || j.added || '').slice(0, 10);
+      const ageDays = effDate ? Math.max(0, Math.round((REF_MS - new Date(effDate + 'T00:00:00Z').getTime()) / 86400000)) : 99;
+      const cleanedTitle = cleanTitle(j.title);
+      return {
+        ...j,
+        _idx: idx,
+        _title: cleanedTitle,
+        _cities: cities,
+        _locLabel: locInfo.label,
+        _workMode: locInfo.mode,
+        _isFlex: Boolean(locInfo.mode) || cities.includes('Remote'),
+        _effDate: effDate,
+        _ageDays: ageDays,
+        _isNew: ageDays <= 3,
+        _sizeLabel: SIZE_LABEL[j.size] || '',
+        _direct: isDirectSource(j.url),
+        _searchBlob: `${j.company} ${cleanedTitle} ${j.location} ${locInfo.label} ${j.summary || ''} ${CAT[j.category] || ''}`.toLowerCase(),
+      };
+    });
 
     function filterJobs(exclude) {
       const term = q.trim().toLowerCase();
-      return DATA.jobs.filter(j =>
+      return JOBS.filter(j =>
         (exclude === 'cat' || cat === 'ALL' || j.category === cat) &&
-        (exclude === 'city' || city === 'ALL' || jobCities(j).includes(city)) &&
+        (exclude === 'city' || city === 'ALL' || j._cities.includes(city)) &&
         (exclude === 'type' || type === 'ALL' || j.role_type === type) &&
-        (exclude === 'lang' || lang === 'ALL' || j.german === lang) &&
-        (!term || `${j.company} ${j.title} ${j.location} ${j.summary}`.toLowerCase().includes(term))
+        (exclude === 'lang' || !onlyNoGerman || j.german === 'No_German') &&
+        (exclude === 'flex' || !onlyFlex || j._isFlex) &&
+        (exclude === 'saved' || !onlySaved || savedIds.has(j.id)) &&
+        (exclude === 'company' || !companyFilter || j.company === companyFilter) &&
+        (!term || j._searchBlob.includes(term))
       );
+    }
+
+    function sortJobs(rows) {
+      const copy = rows.slice();
+      if (sortBy === 'company') {
+        copy.sort((a, b) => String(a.company || '').localeCompare(String(b.company || '')) || (a._ageDays - b._ageDays));
+      } else {
+        copy.sort((a, b) => String(b._effDate).localeCompare(String(a._effDate)) || (a._idx - b._idx));
+      }
+      return copy;
     }
 
     function avatarStyle(company) {
       let h = 0;
       const str = String(company || 'H');
       for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-      const [bg, fg] = PALETTE[h % PALETTE.length];
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const pal = isDark ? PALETTE_DARK : PALETTE_LIGHT;
+      const [bg, fg] = pal[h % pal.length];
       return `background:${bg};color:${fg};`;
     }
 
     function initials(company) {
-      const words = String(company || '?').trim().split(/\s+/);
-      return (words[0][0] || '?').toUpperCase();
+      const clean = String(company || '?').replace(/[^a-zA-Z0-9äöüÄÖÜ\s]/g, ' ').trim();
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (!words.length) return '?';
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      const w = words[0];
+      const caps = w.slice(1).match(/[A-Z0-9]/);
+      if (caps) return (w[0] + caps[0]).toUpperCase();
+      return w.slice(0, 2).toUpperCase();
     }
 
-    function isNew(d) {
-      if (!d) return false;
-      const ref = DATA.updated ? new Date(DATA.updated.slice(0, 10) + 'T00:00:00Z') : new Date();
-      return (ref - new Date(d + 'T00:00:00Z')) / 86400000 <= 2;
-    }
-
-    function relDate(d) {
-      if (!d) return '';
-      const ref = DATA.updated ? new Date(DATA.updated.slice(0, 10) + 'T00:00:00Z') : new Date();
-      const diff = Math.round((ref - new Date(d + 'T00:00:00Z')) / 86400000);
-      if (diff <= 0) return 'Today';
-      if (diff === 1) return '1d ago';
-      if (diff <= 14) return `${diff}d ago`;
-      const dt = new Date(d + 'T00:00:00Z');
+    function relDate(j) {
+      if (!j._effDate) return '';
+      if (j._ageDays <= 0) return 'Today';
+      if (j._ageDays === 1) return '1d ago';
+      if (j._ageDays <= 13) return `${j._ageDays}d ago`;
+      const dt = new Date(j._effDate + 'T00:00:00Z');
       return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     }
 
+    function timeBucket(j) {
+      if (j._ageDays <= 3) return { key: 'fresh', label: 'New · Last 3 Days' };
+      if (j._ageDays <= 7) return { key: 'week', label: 'Earlier This Week' };
+      if (j._ageDays <= 14) return { key: 'twoweeks', label: 'Last 2 Weeks' };
+      return { key: 'older', label: 'Earlier' };
+    }
+
+    function updateThemeBtn() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const btn = document.getElementById('theme-toggle');
+      btn.textContent = isDark ? '☀' : '☾';
+      btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
     function initHeaderAndParams() {
+      updateThemeBtn();
       if (DATA.companies_tracked) {
-        const el = document.getElementById('eyebrow-text');
-        if (el) el.textContent = `Live · Updated daily at 08:30 CET · ${DATA.companies_tracked} Germany companies tracked`;
+        document.getElementById('eyebrow-text').textContent =
+          `Live · Updated daily at 08:30 CET · ${DATA.companies_tracked} Germany companies tracked`;
       }
+      const swWrap = document.getElementById('board-switch');
       const navStudents = document.getElementById('nav-students');
       const navPro = document.getElementById('nav-pro');
       const swS = document.getElementById('sw-students-cnt');
       const swP = document.getElementById('sw-pro-cnt');
+
+      if (DATA.pro_public) {
+        swWrap.style.display = '';
+      }
+      const isFile = location.protocol === 'file:';
       if (IS_PRO) {
+        if (isFile) {
+          navStudents.setAttribute('href', '../../site/index.html');
+          navPro.setAttribute('href', './index.html');
+        }
         navPro.classList.add('active');
-        swP.textContent = DATA.count ?? DATA.jobs.length;
+        swP.textContent = DATA.count ?? JOBS.length;
         swS.textContent = DATA.other_count ?? '';
         document.getElementById('page-heading').textContent = 'Germany English Full-Time Jobs';
-        document.getElementById('page-subtitle').textContent = 'Curated Junior, Mid-Level & Senior full-time roles across Germany — strictly English-speaking, no German required.';
-        document.getElementById('json-link').setAttribute('href', '/pro/jobs.json');
-        document.getElementById('type-filter').setAttribute('aria-label', 'Seniority level');
+        document.getElementById('page-subtitle').textContent =
+          'Curated Junior, Mid-Level & Senior full-time roles across Germany — strictly English-speaking, no German required.';
+        document.getElementById('json-link').setAttribute('href', isFile ? './jobs.json' : '/pro/jobs.json');
       } else {
+        if (isFile) {
+          navStudents.setAttribute('href', './index.html');
+          navPro.setAttribute('href', './pro/index.html');
+        }
         navStudents.classList.add('active');
-        swS.textContent = DATA.count ?? DATA.jobs.length;
+        swS.textContent = DATA.count ?? JOBS.length;
         swP.textContent = DATA.other_count ?? '';
       }
 
       const params = new URLSearchParams(location.search);
       const urlCat = params.get('cat');
-      if (urlCat && CAT[urlCat]) {
-        cat = urlCat;
-        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
-      }
+      if (urlCat && CAT[urlCat]) cat = urlCat;
       const urlCity = params.get('city');
       if (urlCity) {
         const match = CITY_ORDER.find(c => c.toLowerCase() === urlCity.toLowerCase());
@@ -713,114 +1734,406 @@
         const match = TYPE_ORDER.find(t => t.toLowerCase() === urlLevel.toLowerCase());
         if (match) type = match;
       }
-    }
-
-    function syncFacets() {
-      // 1. Category tab counts (apply city + type + lang + search)
-      const catBase = filterJobs('cat');
-      const catCounts = {
-        ALL: catBase.length,
-        Business: 0,
-        Analytics: 0,
-        IT_Automation: 0,
-        Software_DevOps: 0,
-        Life_Sciences: 0,
-        Event_Planning: 0,
-        HR: 0,
-      };
-      catBase.forEach(j => { if (catCounts[j.category] !== undefined) catCounts[j.category]++; });
-      Object.entries(catCounts).forEach(([k, v]) => {
-        const el = document.getElementById('cnt-' + k);
-        if (el) el.textContent = v;
-      });
-
-      // 2. City dropdown counts (apply cat + type + lang + search)
-      const cityBase = filterJobs('city');
-      const cityCounts = {};
-      cityBase.forEach(j => jobCities(j).forEach(c => { cityCounts[c] = (cityCounts[c] || 0) + 1; }));
-      const citySel = document.getElementById('city-filter');
-      const visibleCities = CITY_ORDER.filter(c => (cityCounts[c] || 0) > 0 || c === city);
-      citySel.innerHTML = `<option value="ALL">All cities (${cityBase.length})</option>` +
-        visibleCities.map(c => `<option value="${c}">${CITY_LABEL[c] || c} (${cityCounts[c] || 0})</option>`).join('');
-      citySel.value = city;
-
-      // 3. Level / Type dropdown counts (apply cat + city + lang + search)
-      const typeBase = filterJobs('type');
-      const typeCounts = {};
-      typeBase.forEach(j => { typeCounts[j.role_type] = (typeCounts[j.role_type] || 0) + 1; });
-      const typeSel = document.getElementById('type-filter');
-      const allLabel = IS_PRO ? 'All levels' : 'All types';
-      typeSel.innerHTML = `<option value="ALL">${allLabel} (${typeBase.length})</option>` +
-        TYPE_ORDER.map(t => `<option value="${t}">${TYPE[t]} (${typeCounts[t] || 0})</option>`).join('');
-      typeSel.value = type;
-
-      // 4. Language dropdown counts (apply cat + city + type + search)
-      const langBase = filterJobs('lang');
-      const noGermanCnt = langBase.filter(j => j.german === 'No_German').length;
-      const langSel = document.getElementById('lang-filter');
-      langSel.innerHTML = `<option value="ALL">All English (${langBase.length})</option>` +
-        `<option value="No_German">No German only (${noGermanCnt})</option>`;
-      langSel.value = lang;
+      const urlCo = params.get('company');
+      if (urlCo) companyFilter = urlCo;
+      if (params.get('nogerman') === '1') onlyNoGerman = true;
+      if (params.get('flex') === '1') onlyFlex = true;
     }
 
     function syncUrl() {
+      if (location.protocol === 'file:') return;
       const url = new URL(location.href);
-      if (cat === 'ALL') url.searchParams.delete('cat'); else url.searchParams.set('cat', cat);
-      if (city === 'ALL') url.searchParams.delete('city'); else url.searchParams.set('city', city);
-      const paramKey = IS_PRO ? 'level' : 'type';
-      if (type === 'ALL') url.searchParams.delete(paramKey); else url.searchParams.set(paramKey, type);
+      const setOrDel = (k, v) => { if (!v || v === 'ALL') url.searchParams.delete(k); else url.searchParams.set(k, v); };
+      setOrDel('cat', cat);
+      setOrDel('city', city);
+      setOrDel(IS_PRO ? 'level' : 'type', type);
+      setOrDel('company', companyFilter);
+      setOrDel('nogerman', onlyNoGerman ? '1' : '');
+      setOrDel('flex', onlyFlex ? '1' : '');
       history.replaceState(null, '', url);
+    }
+
+    function syncFacets() {
+      // 1. Role Type / Seniority segmented pills
+      const typeBase = filterJobs('type');
+      const typeCounts = {};
+      typeBase.forEach(j => { typeCounts[j.role_type] = (typeCounts[j.role_type] || 0) + 1; });
+      const allTypeLabel = IS_PRO ? 'All levels' : 'All types';
+      document.getElementById('type-pills').innerHTML =
+        `<button class="seg-btn ${type === 'ALL' ? 'active' : ''}" data-type="ALL" type="button">${allTypeLabel} <span class="cnt">${typeBase.length}</span></button>` +
+        TYPE_ORDER.map(t =>
+          `<button class="seg-btn ${type === t ? 'active' : ''}" data-type="${t}" type="button">${esc(TYPE_LABEL[t])} <span class="cnt">${typeCounts[t] || 0}</span></button>`
+        ).join('');
+
+      // 2. Quick toggles (No German, Remote/Hybrid, Saved)
+      const langBase = filterJobs('lang');
+      const noDeCnt = langBase.filter(j => j.german === 'No_German').length;
+      document.getElementById('cnt-nogerman').textContent = noDeCnt;
+      document.getElementById('toggle-lang').classList.toggle('on-green', onlyNoGerman);
+
+      const flexBase = filterJobs('flex');
+      const flexCnt = flexBase.filter(j => j._isFlex).length;
+      document.getElementById('cnt-flex').textContent = flexCnt;
+      document.getElementById('toggle-flex').classList.toggle('on-blue', onlyFlex);
+
+      const validSavedCnt = JOBS.filter(j => savedIds.has(j.id)).length;
+      document.getElementById('cnt-saved').textContent = validSavedCnt;
+      document.getElementById('saved-icon').textContent = (onlySaved || validSavedCnt > 0) ? '★' : '☆';
+      document.getElementById('toggle-saved').classList.toggle('on-amber', onlySaved);
+
+      // 3. Category tabs
+      const catBase = filterJobs('cat');
+      const catCounts = { ALL: catBase.length };
+      Object.keys(CAT).forEach(k => { catCounts[k] = 0; });
+      catBase.forEach(j => { if (catCounts[j.category] !== undefined) catCounts[j.category]++; });
+      document.querySelectorAll('#cat-tabs .tab').forEach(btn => {
+        const k = btn.dataset.cat;
+        const n = catCounts[k] || 0;
+        btn.classList.toggle('active', cat === k);
+        btn.classList.toggle('zero', k !== 'ALL' && n === 0 && cat !== k);
+        const cntEl = document.getElementById('cnt-' + k);
+        if (cntEl) cntEl.textContent = n;
+      });
+
+      // 4. City quick pills + overflow dropdown
+      const cityBase = filterJobs('city');
+      const cityCounts = {};
+      cityBase.forEach(j => j._cities.forEach(c => { cityCounts[c] = (cityCounts[c] || 0) + 1; }));
+
+      // Pick primary cities + up to 2 secondary cities with jobs
+      const dynamicSecondary = CITY_ORDER
+        .filter(c => !PRIMARY_CITIES.includes(c) && c !== 'Other' && (cityCounts[c] || 0) > 0)
+        .sort((a, b) => (cityCounts[b] || 0) - (cityCounts[a] || 0));
+      const pillCities = [...PRIMARY_CITIES, ...dynamicSecondary.slice(0, 2)];
+      const overflowCities = CITY_ORDER.filter(c => !pillCities.includes(c) && ((cityCounts[c] || 0) > 0 || city === c));
+      const overflowActive = overflowCities.includes(city);
+
+      let cityHtml = `<button class="tab ${city === 'ALL' ? 'active' : ''}" data-city="ALL" type="button">All Germany <span class="cnt">${cityBase.length}</span></button>`;
+      cityHtml += pillCities.map(c => {
+        const n = cityCounts[c] || 0;
+        return `<button class="tab ${city === c ? 'active' : ''} ${n === 0 && city !== c ? 'zero' : ''}" data-city="${esc(c)}" type="button">${esc(CITY_LABEL[c] || c)} <span class="cnt">${n}</span></button>`;
+      }).join('');
+
+      if (overflowCities.length) {
+        cityHtml += `<select class="more-city-select ${overflowActive ? 'active' : ''}" id="more-city-select" aria-label="More German cities">` +
+          `<option value="">More cities…</option>` +
+          overflowCities.map(c => `<option value="${esc(c)}" ${city === c ? 'selected' : ''}>${esc(CITY_LABEL[c] || c)} (${cityCounts[c] || 0})</option>`).join('') +
+          `</select>`;
+      }
+      document.getElementById('city-pills').innerHTML = cityHtml;
+    }
+
+    function applyCompanyFolding(sortedRows) {
+      // Disable folding if user unchecked it, filtered to one company, or actively searching a specific query
+      const shouldFold = foldCompanies && !companyFilter && !onlySaved;
+      if (!shouldFold) {
+        return sortedRows.map(j => ({ kind: 'job', job: j }));
+      }
+      const counts = {};
+      const items = [];
+      const hiddenByCompany = {};
+      for (const j of sortedRows) {
+        const co = j.company || 'Unknown';
+        counts[co] = (counts[co] || 0) + 1;
+        if (expandedCompanies.has(co) || counts[co] <= 2) {
+          items.push({ kind: 'job', job: j, coCount: counts[co] });
+        } else {
+          hiddenByCompany[co] = (hiddenByCompany[co] || 0) + 1;
+        }
+      }
+      // Attach fold banner right after the 2nd visible card of each folded company
+      const result = [];
+      const seenSecond = {};
+      for (const it of items) {
+        result.push(it);
+        const co = it.job.company || 'Unknown';
+        if (hiddenByCompany[co] && !expandedCompanies.has(co)) {
+          seenSecond[co] = (seenSecond[co] || 0) + 1;
+          if (seenSecond[co] === 2) {
+            result.push({
+              kind: 'fold',
+              company: co,
+              hiddenCount: hiddenByCompany[co],
+              totalCount: counts[co],
+              bucketJob: it.job,
+            });
+          }
+        }
+      }
+      // Also offer collapse bar for expanded companies with > 2 jobs
+      if (expandedCompanies.size) {
+        const lastIdxByCo = {};
+        result.forEach((it, idx) => {
+          if (it.kind === 'job' && expandedCompanies.has(it.job.company) && counts[it.job.company] > 2) {
+            lastIdxByCo[it.job.company] = idx;
+          }
+        });
+        const insertions = Object.entries(lastIdxByCo).sort((a, b) => b[1] - a[1]);
+        for (const [co, idx] of insertions) {
+          result.splice(idx + 1, 0, {
+            kind: 'collapse',
+            company: co,
+            totalCount: counts[co],
+            bucketJob: result[idx].job,
+          });
+        }
+      }
+      return result;
+    }
+
+    function renderCardItem(j) {
+      const isSaved = savedIds.has(j.id);
+      const isViewed = viewedIds.has(j.id);
+      const isEntry = ENTRY_TYPES.has(j.role_type);
+      const langChip = j.german === 'No_German'
+        ? '<span class="chip lang-no">✓ No German required</span>'
+        : '<span class="chip lang-plus">English · German a plus</span>';
+      const modeBadge = j._workMode === 'Remote'
+        ? '<span class="mode-badge mode-remote">Remote</span>'
+        : (j._workMode === 'Hybrid' ? '<span class="mode-badge mode-hybrid">Hybrid</span>' : '');
+      const sizeBadge = j._sizeLabel ? `<span class="size-badge">${esc(j._sizeLabel)}</span>` : '';
+
+      return `
+      <article class="card ${isViewed ? 'viewed' : ''}" data-job-id="${esc(j.id)}">
+        <div class="mono-avatar" style="${avatarStyle(j.company)}" data-filter-company="${esc(j.company)}" title="Filter roles at ${esc(j.company)}">${esc(initials(j.company))}</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <a class="card-title-link" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">${esc(j._title)}</a>
+            ${j._isNew ? '<span class="pill-new">New</span>' : ''}
+            ${isViewed ? '<span class="pill-viewed">Viewed</span>' : ''}
+          </div>
+          <div class="card-meta">
+            <button class="company-btn" type="button" data-filter-company="${esc(j.company)}" title="Show all open roles at ${esc(j.company)}">${esc(j.company)}</button>
+            ${sizeBadge}
+            <span class="meta-dot">·</span>
+            <span>${esc(j._locLabel)}</span>
+            ${modeBadge}
+          </div>
+          ${j.summary ? `<div class="card-summary">${esc(j.summary)}</div>` : ''}
+          <div class="card-tags">
+            <span class="chip ${isEntry ? 'level-entry' : ''} chip-clickable" data-filter-type="${esc(j.role_type)}">${esc(TYPE_LABEL[j.role_type] || j.role_type)}</span>
+            ${langChip}
+            <span class="chip chip-clickable" data-filter-cat="${esc(j.category)}">${esc(CAT[j.category] || j.category)}</span>
+            ${j._direct ? '<span class="chip src-direct" title="Direct company career page / ATS">Direct ATS</span>' : ''}
+          </div>
+        </div>
+        <div class="card-right">
+          <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="${isSaved ? 'Remove from Saved' : 'Bookmark role'}" aria-label="Bookmark role">${isSaved ? '★' : '☆'}</button>
+          <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">
+            <span>${esc(relDate(j))}</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>`;
+    }
+
+    function renderCompactRow(j) {
+      const isSaved = savedIds.has(j.id);
+      const isViewed = viewedIds.has(j.id);
+      const isEntry = ENTRY_TYPES.has(j.role_type);
+      const modeBadge = j._workMode === 'Remote'
+        ? '<span class="mode-badge mode-remote">Remote</span>'
+        : (j._workMode === 'Hybrid' ? '<span class="mode-badge mode-hybrid">Hybrid</span>' : '');
+      const dotTitle = j.german === 'No_German' ? 'Strictly no German required' : 'English working language · German a plus';
+
+      return `
+      <div class="c-row ${isViewed ? 'viewed' : ''}" data-job-id="${esc(j.id)}">
+        <div class="c-main">
+          <div class="c-avatar" style="${avatarStyle(j.company)}" data-filter-company="${esc(j.company)}" title="${esc(j.company)}">${esc(initials(j.company))}</div>
+          <button class="c-company" type="button" data-filter-company="${esc(j.company)}" title="Filter by ${esc(j.company)}">${esc(j.company)}</button>
+          <div class="c-title-cell">
+            <a class="c-title" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">${esc(j._title)}</a>
+            ${j._isNew ? '<span class="pill-new">New</span>' : ''}
+            ${j.summary ? '<button class="c-peek" type="button" data-peek="1" title="Toggle summary">···</button>' : ''}
+          </div>
+          <div class="c-loc">
+            <span>${esc(j._locLabel)}</span>
+            ${modeBadge}
+          </div>
+          <div class="c-badges">
+            <span class="chip ${isEntry ? 'level-entry' : ''}">${esc(TYPE_LABEL[j.role_type] || j.role_type)}</span>
+            <span class="lang-dot ${j.german === 'No_German' ? 'no-de' : 'plus-de'}" title="${dotTitle}"></span>
+          </div>
+          <div class="c-date">${esc(relDate(j))}</div>
+          <div class="c-actions">
+            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="Bookmark role">${isSaved ? '★' : '☆'}</button>
+            <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}" title="Open role">↗</a>
+          </div>
+        </div>
+        ${j.summary ? `<div class="c-summary">${esc(j.summary)}</div>` : ''}
+      </div>`;
+    }
+
+    function renderCompaniesDirectory(rows) {
+      const map = new Map();
+      for (const j of rows) {
+        const co = j.company || 'Unknown';
+        if (!map.has(co)) {
+          map.set(co, { company: co, sizeLabel: j._sizeLabel, jobs: [], cities: new Set(), cats: new Set(), noDe: 0 });
+        }
+        const entry = map.get(co);
+        entry.jobs.push(j);
+        if (!entry.sizeLabel && j._sizeLabel) entry.sizeLabel = j._sizeLabel;
+        j._cities.forEach(c => { if (c !== 'Other') entry.cities.add(c); });
+        if (CAT[j.category]) entry.cats.add(CAT[j.category]);
+        if (j.german === 'No_German') entry.noDe++;
+      }
+      const companies = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.company.localeCompare(b.company));
+      const shown = companies.slice(0, visibleLimit);
+
+      const html = `<div class="company-grid">` + shown.map(co => {
+        const cityList = [...co.cities].slice(0, 3).join(' · ') || 'Germany';
+        const sampleRoles = co.jobs.slice(0, 2).map(r => `<div class="co-role-item">• ${esc(r._title)}</div>`).join('');
+        const extra = co.jobs.length > 2 ? `<div class="co-more">+ ${co.jobs.length - 2} more open roles →</div>` : `<div class="co-more">View roles →</div>`;
+        return `
+        <div class="co-card" data-select-company="${esc(co.company)}">
+          <div class="co-top">
+            <div class="mono-avatar" style="${avatarStyle(co.company)}">${esc(initials(co.company))}</div>
+            <div class="co-info">
+              <div class="co-name">${esc(co.company)}</div>
+              <div class="co-sub">
+                <span>${esc(cityList)}</span>
+                ${co.sizeLabel ? `<span class="meta-dot">·</span><span>${esc(co.sizeLabel)}</span>` : ''}
+              </div>
+            </div>
+            <span class="co-count">${co.jobs.length}</span>
+          </div>
+          <div class="co-roles">
+            ${sampleRoles}
+            ${extra}
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+
+      return { html, totalItems: companies.length, shownItems: shown.length };
+    }
+
+    function renderActiveChips() {
+      const chips = [];
+      if (companyFilter) chips.push(`<button class="active-chip" type="button" data-clear="company">${esc(companyFilter)} ×</button>`);
+      if (cat !== 'ALL') chips.push(`<button class="active-chip" type="button" data-clear="cat">${esc(CAT[cat])} ×</button>`);
+      if (city !== 'ALL') chips.push(`<button class="active-chip" type="button" data-clear="city">${esc(CITY_LABEL[city] || city)} ×</button>`);
+      if (type !== 'ALL') chips.push(`<button class="active-chip" type="button" data-clear="type">${esc(TYPE_LABEL[type])} ×</button>`);
+      if (onlyNoGerman) chips.push(`<button class="active-chip" type="button" data-clear="lang">No German ×</button>`);
+      if (onlyFlex) chips.push(`<button class="active-chip" type="button" data-clear="flex">Remote/Hybrid ×</button>`);
+      if (onlySaved) chips.push(`<button class="active-chip" type="button" data-clear="saved">Saved ★ ×</button>`);
+      document.getElementById('active-chips').innerHTML = chips.join(' ');
+
+      const hasAny = chips.length > 0 || q.trim() !== '';
+      document.getElementById('reset-filters').style.display = hasAny ? '' : 'none';
     }
 
     function render() {
       syncFacets();
-      const rows = filterJobs(null);
-      const hasFilters = cat !== 'ALL' || city !== 'ALL' || type !== 'ALL' || lang !== 'ALL' || q.trim() !== '';
-      document.getElementById('reset-filters').style.display = hasFilters ? '' : 'none';
+      renderActiveChips();
 
-      const shown = rows.slice(0, visibleLimit);
-      const summaryEl = document.getElementById('results-summary');
-      summaryEl.textContent = rows.length > shown.length
-        ? `Showing ${shown.length} of ${rows.length} matching roles`
-        : `${rows.length} open ${rows.length === 1 ? 'role' : 'roles'}`;
+      const searchClear = document.getElementById('search-clear');
+      const searchKbd = document.getElementById('search-kbd');
+      if (q.length > 0) {
+        searchClear.style.display = 'inline-flex';
+        searchKbd.style.display = 'none';
+      } else {
+        searchClear.style.display = 'none';
+        searchKbd.style.display = '';
+      }
 
-      document.getElementById('meta-line').textContent = `${rows.length} open ${rows.length === 1 ? 'role' : 'roles'} · updated ${DATA.updated || '—'} CET`;
+      document.getElementById('fold-wrap').style.display = viewMode === 'companies' ? 'none' : '';
+
+      const filtered = sortJobs(filterJobs(null));
+      const uniqueCos = new Set(filtered.map(j => j.company)).size;
+
+      document.getElementById('results-summary').innerHTML =
+        `<strong>${filtered.length}</strong> ${filtered.length === 1 ? 'role' : 'roles'} across <strong>${uniqueCos}</strong> ${uniqueCos === 1 ? 'company' : 'companies'}`;
+      document.getElementById('meta-line').textContent =
+        `${JOBS.length} total open English roles · updated ${DATA.updated || '—'} CET`;
+
       const el = document.getElementById('job-list');
       const moreWrap = document.getElementById('load-more-wrap');
-      if (!rows.length) {
-        el.innerHTML = `<div class="empty">No matching English roles found. Try clearing a filter or subscribe above for daily alerts.</div>`;
+
+      if (!filtered.length) {
+        const msg = onlySaved
+          ? 'You have no bookmarked roles matching these filters yet. Click ☆ on any role to save it here.'
+          : 'No matching English roles found. Try clearing a filter above.';
+        el.innerHTML = `<div class="empty">${msg}</div>`;
         moreWrap.style.display = 'none';
         return;
       }
 
-      el.innerHTML = shown.map(j => {
-        const langChip = j.german === 'No_German'
-          ? '<span class="chip lang-no">No German required</span>'
-          : '<span class="chip lang-plus">English · German a plus</span>';
-        return `
-        <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="mono-avatar" style="${avatarStyle(j.company)}">${esc(initials(j.company))}</div>
-          <div class="card-body">
-            <div class="card-title">
-              ${esc(cleanTitle(j.title))}${isNew(j.added) ? '<span class="pill-new">New</span>' : ''}
-            </div>
-            <div class="card-meta">
-              <strong>${esc(j.company)}</strong> · ${esc(j.location || 'Germany')} · ${esc(TYPE[j.role_type] || j.role_type)}
-            </div>
-            ${j.summary ? `<div class="card-summary">${esc(j.summary)}</div>` : ''}
-            <div class="card-tags">
-              ${langChip}
-              <span class="chip">${esc(CAT[j.category] || j.category)}</span>
-            </div>
-          </div>
-          <div class="card-right">
-            <span class="date-label">${esc(relDate(j.posted || j.added))}</span>
-            <span class="arrow">↗</span>
-          </div>
-        </a>`;
-      }).join('');
+      if (viewMode === 'companies') {
+        const { html, totalItems, shownItems } = renderCompaniesDirectory(filtered);
+        el.innerHTML = html;
+        const rem = totalItems - shownItems;
+        moreWrap.style.display = rem > 0 ? '' : 'none';
+        if (rem > 0) document.getElementById('load-more-btn').textContent = `Show more companies (${rem} remaining)`;
+        return;
+      }
 
-      const remaining = rows.length - shown.length;
+      const displayStream = applyCompanyFolding(filtered);
+      const shownStream = displayStream.slice(0, visibleLimit);
+
+      if (viewMode === 'compact') {
+        el.innerHTML = `<div class="compact-list">` + shownStream.map(item => {
+          if (item.kind === 'fold') {
+            return `<div class="c-row"><div class="fold-bar" style="margin:0;border:0;border-radius:0;">
+              <span><strong>${esc(item.company)}</strong> has ${item.hiddenCount} more matching ${item.hiddenCount === 1 ? 'role' : 'roles'}</span>
+              <span class="fold-actions">
+                <button class="fold-btn" type="button" data-expand-co="${esc(item.company)}">Expand +${item.hiddenCount}</button>
+                <button class="fold-btn" type="button" data-filter-company="${esc(item.company)}">Filter ${esc(item.company)} →</button>
+              </span>
+            </div></div>`;
+          }
+          if (item.kind === 'collapse') {
+            return `<div class="c-row"><div class="fold-bar" style="margin:0;border:0;border-radius:0;">
+              <span>Showing all ${item.totalCount} roles at <strong>${esc(item.company)}</strong></span>
+              <button class="fold-btn" type="button" data-collapse-co="${esc(item.company)}">Collapse ↑</button>
+            </div></div>`;
+          }
+          return renderCompactRow(item.job);
+        }).join('') + `</div>`;
+      } else {
+        // Cards view with time bucket dividers when sorted by newest
+        let html = '';
+        let currentBucket = '';
+        const bucketCounts = {};
+        if (sortBy === 'newest') {
+          filtered.forEach(j => {
+            const b = timeBucket(j).key;
+            bucketCounts[b] = (bucketCounts[b] || 0) + 1;
+          });
+        }
+
+        const chunks = [];
+        for (const item of shownStream) {
+          const refJob = item.job || item.bucketJob;
+          if (sortBy === 'newest' && refJob) {
+            const b = timeBucket(refJob);
+            if (b.key !== currentBucket) {
+              currentBucket = b.key;
+              chunks.push(`<div class="section-divider"><span>${esc(b.label)}</span><span class="sec-cnt">${bucketCounts[b.key] || ''}</span></div>`);
+            }
+          }
+          if (item.kind === 'fold') {
+            chunks.push(`<div class="fold-bar">
+              <span><strong>${esc(item.company)}</strong> has ${item.hiddenCount} more open English ${item.hiddenCount === 1 ? 'role' : 'roles'}</span>
+              <span class="fold-actions">
+                <button class="fold-btn" type="button" data-expand-co="${esc(item.company)}">Show +${item.hiddenCount} inline</button>
+                <button class="fold-btn" type="button" data-filter-company="${esc(item.company)}">Filter only ${esc(item.company)} →</button>
+              </span>
+            </div>`);
+          } else if (item.kind === 'collapse') {
+            chunks.push(`<div class="fold-bar">
+              <span>Showing all ${item.totalCount} roles at <strong>${esc(item.company)}</strong></span>
+              <button class="fold-btn" type="button" data-collapse-co="${esc(item.company)}">Collapse back to 2 ↑</button>
+            </div>`);
+          } else {
+            chunks.push(renderCardItem(item.job));
+          }
+        }
+        html = `<div class="list">${chunks.join('')}</div>`;
+        el.innerHTML = html;
+      }
+
+      const remaining = displayStream.length - shownStream.length;
       if (remaining > 0) {
         moreWrap.style.display = '';
         document.getElementById('load-more-btn').textContent = `Show more (${remaining} remaining)`;
@@ -829,45 +2142,232 @@
       }
     }
 
-    document.getElementById('cat-tabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab');
-      if (!btn) return;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      cat = btn.dataset.cat;
-      visibleLimit = PAGE_SIZE;
-      syncUrl();
+    // Event Listeners
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('penghaus_jobs_theme', next); } catch (e) {}
+      updateThemeBtn();
       render();
     });
-    document.getElementById('city-filter').addEventListener('change', (e) => {
-      city = e.target.value;
-      visibleLimit = PAGE_SIZE;
-      syncUrl();
-      render();
-    });
-    document.getElementById('type-filter').addEventListener('change', (e) => {
-      type = e.target.value;
-      visibleLimit = PAGE_SIZE;
-      syncUrl();
-      render();
-    });
-    document.getElementById('lang-filter').addEventListener('change', (e) => {
-      lang = e.target.value;
-      visibleLimit = PAGE_SIZE;
-      render();
-    });
+
     document.getElementById('search').addEventListener('input', (e) => {
       q = e.target.value;
       visibleLimit = PAGE_SIZE;
       render();
     });
-    document.getElementById('reset-filters').addEventListener('click', () => {
-      cat = 'ALL'; city = 'ALL'; type = 'ALL'; lang = 'ALL'; q = ''; visibleLimit = PAGE_SIZE;
-      document.getElementById('search').value = '';
-      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'ALL'));
+
+    document.getElementById('search-clear').addEventListener('click', () => {
+      q = '';
+      const inp = document.getElementById('search');
+      inp.value = '';
+      inp.focus();
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        document.getElementById('search').focus();
+      } else if (e.key === 'Escape' && document.activeElement === document.getElementById('search')) {
+        if (q) {
+          q = '';
+          document.getElementById('search').value = '';
+          render();
+        }
+        document.getElementById('search').blur();
+      }
+    });
+
+    document.getElementById('type-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-type]');
+      if (!btn) return;
+      type = btn.dataset.type;
+      visibleLimit = PAGE_SIZE;
       syncUrl();
       render();
     });
+
+    document.getElementById('toggle-lang').addEventListener('click', () => {
+      onlyNoGerman = !onlyNoGerman;
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('toggle-flex').addEventListener('click', () => {
+      onlyFlex = !onlyFlex;
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('toggle-saved').addEventListener('click', () => {
+      onlySaved = !onlySaved;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('cat-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      cat = btn.dataset.cat;
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('city-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-city]');
+      if (!btn) return;
+      city = btn.dataset.city;
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('city-pills').addEventListener('change', (e) => {
+      if (e.target.id === 'more-city-select' && e.target.value) {
+        city = e.target.value;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+      }
+    });
+
+    document.getElementById('active-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-clear]');
+      if (!btn) return;
+      const k = btn.dataset.clear;
+      if (k === 'company') companyFilter = '';
+      else if (k === 'cat') cat = 'ALL';
+      else if (k === 'city') city = 'ALL';
+      else if (k === 'type') type = 'ALL';
+      else if (k === 'lang') onlyNoGerman = false;
+      else if (k === 'flex') onlyFlex = false;
+      else if (k === 'saved') onlySaved = false;
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      cat = 'ALL'; city = 'ALL'; type = 'ALL';
+      onlyNoGerman = false; onlyFlex = false; onlySaved = false;
+      companyFilter = ''; q = '';
+      expandedCompanies.clear();
+      document.getElementById('search').value = '';
+      visibleLimit = PAGE_SIZE;
+      syncUrl();
+      render();
+    });
+
+    document.getElementById('fold-toggle').addEventListener('change', (e) => {
+      foldCompanies = e.target.checked;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('view-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-view]');
+      if (!btn) return;
+      viewMode = btn.dataset.view;
+      document.querySelectorAll('#view-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('job-list').addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-save-job]');
+      if (saveBtn) {
+        e.preventDefault();
+        const id = saveBtn.dataset.saveJob;
+        if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+        persistSet(LS_SAVED, savedIds);
+        render();
+        return;
+      }
+
+      const openLink = e.target.closest('[data-open-job]');
+      if (openLink) {
+        const id = openLink.dataset.openJob;
+        viewedIds.add(id);
+        persistSet(LS_VIEWED, viewedIds);
+        const row = openLink.closest('[data-job-id]');
+        if (row) row.classList.add('viewed');
+        return;
+      }
+
+      const coBtn = e.target.closest('[data-filter-company]');
+      if (coBtn) {
+        e.preventDefault();
+        companyFilter = companyFilter === coBtn.dataset.filterCompany ? '' : coBtn.dataset.filterCompany;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+
+      const selectCo = e.target.closest('[data-select-company]');
+      if (selectCo) {
+        companyFilter = selectCo.dataset.selectCompany;
+        viewMode = 'cards';
+        document.querySelectorAll('#view-switch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'cards'));
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const catChip = e.target.closest('[data-filter-cat]');
+      if (catChip) {
+        cat = cat === catChip.dataset.filterCat ? 'ALL' : catChip.dataset.filterCat;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+
+      const typeChip = e.target.closest('[data-filter-type]');
+      if (typeChip) {
+        type = type === typeChip.dataset.filterType ? 'ALL' : typeChip.dataset.filterType;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+
+      const expandBtn = e.target.closest('[data-expand-co]');
+      if (expandBtn) {
+        expandedCompanies.add(expandBtn.dataset.expandCo);
+        render();
+        return;
+      }
+
+      const collapseBtn = e.target.closest('[data-collapse-co]');
+      if (collapseBtn) {
+        expandedCompanies.delete(collapseBtn.dataset.collapseCo);
+        render();
+        return;
+      }
+
+      const peekBtn = e.target.closest('[data-peek]');
+      if (peekBtn) {
+        const row = peekBtn.closest('.c-row');
+        if (row) row.classList.toggle('expanded');
+      }
+    });
+
     document.getElementById('load-more-btn').addEventListener('click', () => {
       visibleLimit += PAGE_SIZE;
       render();
