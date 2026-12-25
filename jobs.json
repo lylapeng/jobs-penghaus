@@ -1,7 +1,7 @@
 {
   "mode": "students",
-  "updated": "2026-12-25 19:47",
-  "count": 67,
+  "updated": "2026-12-25 20:16",
+  "count": 62,
   "other_count": 0,
   "companies_tracked": 168,
   "jobs": [
@@ -72,23 +72,6 @@
       "url": "https://www.adzuna.de/details/6020595657?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-25"
-    },
-    {
-      "id": "adzuna:6020037499",
-      "company": "Emma",
-      "size": "Mid_Size",
-      "title": "Performance Marketing Intern",
-      "category": "Analytics",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Frankfurt am Main, Hessen",
-      "cities": [
-        "Frankfurt"
-      ],
-      "summary": "Manage and optimize paid search campaigns on Google Ads and Bing to hit revenue targets.",
-      "url": "https://www.adzuna.de/details/6020037499?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-24"
     },
     {
       "id": "adzuna:6020091471",
@@ -550,23 +533,6 @@
       "posted": "2026-12-11"
     },
     {
-      "id": "adzuna:5998206965",
-      "company": "Rolls-Royce",
-      "size": "Large",
-      "title": "Working Student - Marketing Strategy (f/m/d)",
-      "category": "Business",
-      "role_type": "Working_Student",
-      "german": "No_German",
-      "location": "Deutschland",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Create marketing materials, maintain market dashboards, and support demand forecasting for Business Aviation.",
-      "url": "https://www.adzuna.de/details/5998206965?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-10"
-    },
-    {
       "id": "adzuna:5997125747",
       "company": "Sephora",
       "size": "Large",
@@ -925,23 +891,6 @@
       "posted": "2024-07-03"
     },
     {
-      "id": "adzuna:6010649677",
-      "company": "Plausity",
-      "size": "Startup_SME",
-      "title": "Growth Associate Internship (m/w/d) – Hamburg",
-      "category": "Business",
-      "role_type": "Internship",
-      "german": "German_Plus",
-      "location": "Harvestehude, Hamburg",
-      "cities": [
-        "Hamburg"
-      ],
-      "summary": "Execute B2B outbound sales activities to build pipeline and book demos for an AI due diligence platform.",
-      "url": "https://www.adzuna.de/details/6010649677?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-19",
-      "posted": "2026-12-19"
-    },
-    {
       "id": "adzuna:5974338890",
       "company": "Hapag-Lloyd",
       "size": "Large",
@@ -957,23 +906,6 @@
       "url": "https://www.adzuna.de/details/5974338890?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-19",
       "posted": "2026-11-21"
-    },
-    {
-      "id": "adzuna:5972229133",
-      "company": "RWE",
-      "size": "Large",
-      "title": "Internship Finance Management & Controlling Offshore Wind Operations d/f/m",
-      "category": "Analytics",
-      "role_type": "Internship",
-      "german": "German_Plus",
-      "location": "Neustadt, Hamburg",
-      "cities": [
-        "Hamburg"
-      ],
-      "summary": "Support financial reporting, IT system improvements, and process automation for offshore wind farm operations.",
-      "url": "https://www.adzuna.de/details/5972229133?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-19",
-      "posted": "2026-11-20"
     },
     {
       "id": "smartrecruiters:744000167918906",
@@ -1024,23 +956,6 @@
       ],
       "summary": "Analyze business pain points and support AI transformation initiatives within the corporate venture team.",
       "url": "https://www.adzuna.de/details/6008648668?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-18",
-      "posted": "2026-12-17"
-    },
-    {
-      "id": "adzuna:6008693206",
-      "company": "Beiersdorf AG",
-      "size": "Large",
-      "title": "Working Student Global Sales eCommerce (all genders)",
-      "category": "Analytics",
-      "role_type": "Working_Student",
-      "german": "No_German",
-      "location": "Hamburg, Deutschland",
-      "cities": [
-        "Hamburg"
-      ],
-      "summary": "Support global eCommerce reporting, data validation, and ad-hoc analysis for international sales teams.",
-      "url": "https://www.adzuna.de/details/6008693206?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-18",
       "posted": "2026-12-17"
     },
