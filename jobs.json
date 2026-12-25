@@ -1,8 +1,8 @@
 {
   "mode": "students",
-  "updated": "2026-12-25 20:16",
-  "count": 62,
-  "other_count": 0,
+  "updated": "2026-12-25 20:31",
+  "count": 65,
+  "other_count": 136,
   "companies_tracked": 168,
   "jobs": [
     {
@@ -244,6 +244,23 @@
       "posted": "2026-12-22"
     },
     {
+      "id": "greenhouse:8068499003",
+      "company": "Celonis",
+      "size": "Mid",
+      "title": "Working Student - Query Engine / Database Systems",
+      "category": "Software_DevOps",
+      "role_type": "Working_Student",
+      "german": "German_Plus",
+      "location": "Munich, Germany",
+      "cities": [
+        "Munich"
+      ],
+      "summary": "Develop and optimize the C++ and Java query engine for a high-performance distributed analytical database.",
+      "url": "https://job-boards.greenhouse.io/celonis/jobs/8068499003?gh_jid=8068499003",
+      "added": "2026-12-25",
+      "posted": "2026-12-22"
+    },
+    {
       "id": "smartrecruiters:744000168219159",
       "company": "Delivery Hero",
       "size": "Large",
@@ -410,6 +427,23 @@
       ],
       "summary": "Standardize and test HR document templates within the digital HR system for C&A Europe.",
       "url": "https://www.adzuna.de/details/6004732907?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-15"
+    },
+    {
+      "id": "ashby:3e2ed6f0-067b-441a-91ba-9305de91b506",
+      "company": "Enpal",
+      "size": "Mid",
+      "title": "Venture Engineering Intern (f/m/x)",
+      "category": "Software_DevOps",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Berlin",
+      "cities": [
+        "Berlin"
+      ],
+      "summary": "Develop full-stack features using React, TypeScript, and Supabase for Enpal's AI-powered energy platform.",
+      "url": "https://jobs.ashbyhq.com/enpal/3e2ed6f0-067b-441a-91ba-9305de91b506",
       "added": "2026-12-25",
       "posted": "2026-12-15"
     },
@@ -837,6 +871,23 @@
       "url": "https://www.adzuna.de/details/5979953765?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-11-26"
+    },
+    {
+      "id": "personio:2893892",
+      "company": "1KOMMA5°",
+      "size": "Mid",
+      "title": "Working Student Software Engineer - App Growth (m/f/d)",
+      "category": "Software_DevOps",
+      "role_type": "Working_Student",
+      "german": "No_German",
+      "location": "Remote",
+      "cities": [
+        "Remote"
+      ],
+      "summary": "Develop Flutter app features and backend pipelines to optimize user growth and conversion.",
+      "url": "https://1komma5grad.jobs.personio.de/job/2893892",
+      "added": "2026-12-25",
+      "posted": "2026-11-18"
     },
     {
       "id": "personio:2880710",
