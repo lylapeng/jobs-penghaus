@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Germany English Full-Time Jobs (Junior & Pro) — jobs.penghaus.com</title>
+  <meta name="description" content="Daily-updated English-speaking Junior, Mid-Level, and Senior full-time roles across Germany across Business, Analytics, IT & Automation, Software & DevOps, Life Sciences, Events, and HR. No German required." />
+  <link rel="canonical" href="https://jobs.penghaus.com/pro/" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --ink: #161614;
+      --muted: #595852;
+      --subtle: #828078;
+      --border: #e6e3dc;
+      --border-hover: #c9c4b8;
+      --accent: #9f2d20;
+      --accent-soft: #f7eae8;
+      --green: #235c3a;
+      --green-soft: #e9f3ec;
+      --chip-bg: #f2f0ea;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    /* Eyebrow status */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2f855a;
+      box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.16);
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 24px;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .top-row .eyebrow {
+      margin-bottom: 0;
+    }
+    .board-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .board-switch a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+    .board-switch a:hover {
+      color: var(--ink);
+    }
+    .board-switch a.active {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 650;
+      box-shadow: 0 1px 2px rgba(22, 22, 20, 0.06);
+    }
+    .board-switch .sw-cnt {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--subtle);
+    }
+    .board-switch a.active .sw-cnt {
+      color: var(--accent);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* Subscribe banner card */
+    .sub-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 1px 3px rgba(22, 22, 20, 0.03);
+    }
+    .sub-copy {
+      flex: 1;
+      min-width: 240px;
+    }
+    .sub-copy strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sub-copy span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sub-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .sub-form input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 13.5px;
+      width: 210px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sub-form input:focus {
+      border-color: var(--ink);
+      background: #fff;
+    }
+    .sub-form button {
+      padding: 8px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .sub-form button:hover {
+      background: var(--accent);
+    }
+
+    /* Filter bar */
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
+    }
+    .tab:hover {
+      color: var(--ink);
+      background: var(--chip-bg);
+    }
+    .tab.active {
+      color: var(--ink);
+      background: var(--card);
+      border-color: var(--border);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(22, 22, 20, 0.04);
+    }
+    .tab .cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .tab.active .cnt {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .right-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, .search {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      padding: 5px 9px;
+      font-size: 12.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search { width: 135px; }
+    select:focus, .search:focus { border-color: var(--ink); }
+
+    /* Job card list */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    }
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 6px 20px rgba(22, 22, 20, 0.05);
+      transform: translateY(-1px);
+    }
+
+    /* Company monogram */
+    .mono-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+    .pill-new {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 7px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .card-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .card-summary {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 7px;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 550;
+      background: var(--chip-bg);
+      color: var(--ink);
+    }
+    .chip.lang-no {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .chip.lang-plus {
+      background: #f3f1ea;
+      color: var(--muted);
+    }
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      align-self: stretch;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .date-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .arrow {
+      font-size: 15px;
+      color: var(--subtle);
+      transition: color 0.15s, transform 0.15s;
+    }
+    .card:hover .arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .empty {
+      padding: 56px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: #c9c4b8;
+      text-underline-offset: 3px;
+    }
+    footer a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 660px) {
+      .wrap { padding: 28px 16px 56px; }
+      .brand h1 { font-size: 23px; }
+      .sub-form { width: 100%; }
+      .sub-form input { flex: 1; width: auto; }
+      .card { padding: 14px; gap: 12px; }
+      .mono-avatar { width: 32px; height: 32px; font-size: 13px; }
+      .card-right { display: none; }
+      .right-filters { width: 100%; }
+      .search { flex: 1; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top-row">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span id="eyebrow-text">Live · Updated daily at 08:30 CET · Germany companies tracked</span>
+        </div>
+        <nav class="board-switch" aria-label="Job board switcher">
+          <a href="/" id="nav-students">Students <span class="sw-cnt" id="sw-students-cnt"></span></a>
+          <a href="/pro/" id="nav-pro">Full-Time <span class="sw-cnt" id="sw-pro-cnt"></span></a>
+        </nav>
+      </div>
+      <div class="brand">
+        <h1 id="page-heading">Germany English Internships</h1>
+        <p id="page-subtitle">Curated internships &amp; working student roles across Germany — strictly English-speaking, no German required.</p>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-copy">
+          <strong>Daily email digest</strong>
+          <span>New English roles every morning · Free &amp; GDPR opt-in.</span>
+        </div>
+        <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="_blank">
+          <input type="email" name="email" placeholder="you@university.de" required aria-label="Email" />
+          <input type="hidden" value="1" name="embed" />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="bar">
+      <div class="tabs" id="cat-tabs">
+        <button class="tab active" data-cat="ALL">All <span class="cnt" id="cnt-ALL"></span></button>
+        <button class="tab" data-cat="Business">Business <span class="cnt" id="cnt-Business"></span></button>
+        <button class="tab" data-cat="Analytics">Analytics <span class="cnt" id="cnt-Analytics"></span></button>
+        <button class="tab" data-cat="IT_Automation">IT &amp; Automation <span class="cnt" id="cnt-IT_Automation"></span></button>
+        <button class="tab" data-cat="Software_DevOps">Software &amp; DevOps <span class="cnt" id="cnt-Software_DevOps"></span></button>
+        <button class="tab" data-cat="Life_Sciences">Life Sciences <span class="cnt" id="cnt-Life_Sciences"></span></button>
+        <button class="tab" data-cat="Event_Planning">Events <span class="cnt" id="cnt-Event_Planning"></span></button>
+        <button class="tab" data-cat="HR">HR <span class="cnt" id="cnt-HR"></span></button>
+      </div>
+      <div class="right-filters">
+        <select id="city-filter" aria-label="City">
+          <option value="ALL">All cities</option>
+        </select>
+        <select id="type-filter" aria-label="Role type">
+          <option value="ALL">All types</option>
+          <option value="Internship">Internship</option>
+          <option value="Working_Student">Working Student</option>
+        </select>
+        <select id="lang-filter" aria-label="Language requirement">
+          <option value="ALL">All English</option>
+          <option value="No_German">No German only</option>
+        </select>
+        <input class="search" id="search" type="search" placeholder="Search…" aria-label="Search" />
+      </div>
+    </div>
+
+    <main class="list" id="job-list"></main>
+
+    <footer>
+      <span id="meta-line"></span>
+      <span class="footer-links">
+        <span>Automated daily with n8n + local AI by <a href="https://portfolio.penghaus.com" target="_blank" rel="noopener">Runhua Peng</a></span>
+        <span>·</span>
+        <a href="https://linkedin.com/in/runhua-peng" target="_blank" rel="noopener">LinkedIn</a>
+        <span>·</span>
+        <a href="/jobs.json" id="json-link">JSON</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"mode":"pro","updated":"2026-12-25 19:47","count":0,"other_count":67,"companies_tracked":168,"jobs":[]};
+    const IS_PRO = DATA.mode === 'pro';
+    const CAT = {
+      Business: 'Business',
+      Analytics: 'Analytics',
+      IT_Automation: 'IT & Automation',
+      Software_DevOps: 'Software & DevOps',
+      Life_Sciences: 'Life Sciences',
+      Event_Planning: 'Events & Community',
+      HR: 'HR',
+    };
+    const TYPE = {
+      Internship: 'Internship',
+      Working_Student: 'Working Student',
+      Junior: 'Junior / Graduate',
+      Mid_Senior: 'Mid / Senior',
+    };
+    const PALETTE = [
+      ['#eef2f6', '#2b4560'],
+      ['#f7ede9', '#8f3326'],
+      ['#edf4ef', '#26593b'],
+      ['#f5f0e6', '#7a5822'],
+      ['#f1eef6', '#4c3a73'],
+      ['#ebf3f4', '#245863'],
+    ];
+
+    let cat = 'ALL', city = 'ALL', type = 'ALL', lang = 'ALL', q = '';
+    const CITY_ORDER = ['Hamburg', 'Berlin', 'Munich', 'Frankfurt', 'Leipzig', 'Dresden', 'Chemnitz', 'Cologne', 'Düsseldorf', 'Stuttgart', 'Remote', 'Other'];
+    const DEFAULT_CITIES = new Set(['Hamburg', 'Berlin', 'Munich', 'Frankfurt', 'Leipzig', 'Dresden', 'Chemnitz', 'Remote']);
+    const CITY_LABEL = { Other: 'Other Germany' };
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const cleanTitle = (s) => String(s || '').replace(/\s*-\s*Inklusiver Job\s*$/i, '').trim();
+    const jobCities = (j) => {
+      if (Array.isArray(j.cities) && j.cities.length) return j.cities;
+      const s = String(j.location || '');
+      const t = [];
+      if (/\bhamburg\b/i.test(s)) t.push('Hamburg');
+      if (/\bberlin\b/i.test(s)) t.push('Berlin');
+      if (/\b(munich|münchen|muenchen)\b/i.test(s)) t.push('Munich');
+      if (/\bfrankfurt\b/i.test(s)) t.push('Frankfurt');
+      if (/\bleipzig\b/i.test(s)) t.push('Leipzig');
+      if (/\bdresden\b/i.test(s)) t.push('Dresden');
+      if (/\bchemnitz\b/i.test(s)) t.push('Chemnitz');
+      if (/\b(cologne|köln)\b/i.test(s)) t.push('Cologne');
+      if (/\b(düsseldorf|duesseldorf)\b/i.test(s)) t.push('Düsseldorf');
+      if (/\bstuttgart\b/i.test(s)) t.push('Stuttgart');
+      if (/\b(remote|homeoffice|home[- ]office)\b/i.test(s)) t.push('Remote');
+      return t.length ? t : ['Other'];
+    };
+
+    function avatarStyle(company) {
+      let h = 0;
+      const str = String(company || 'H');
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      const [bg, fg] = PALETTE[h % PALETTE.length];
+      return `background:${bg};color:${fg};`;
+    }
+
+    function initials(company) {
+      const words = String(company || '?').trim().split(/\s+/);
+      return (words[0][0] || '?').toUpperCase();
+    }
+
+    function isNew(d) {
+      if (!d) return false;
+      const ref = DATA.updated ? new Date(DATA.updated.slice(0, 10) + 'T00:00:00Z') : new Date();
+      return (ref - new Date(d + 'T00:00:00Z')) / 86400000 <= 2;
+    }
+
+    function relDate(d) {
+      if (!d) return '';
+      const ref = DATA.updated ? new Date(DATA.updated.slice(0, 10) + 'T00:00:00Z') : new Date();
+      const diff = Math.round((ref - new Date(d + 'T00:00:00Z')) / 86400000);
+      if (diff <= 0) return 'Today';
+      if (diff === 1) return '1d ago';
+      if (diff <= 14) return `${diff}d ago`;
+      const dt = new Date(d + 'T00:00:00Z');
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
+
+    function initHeaderAndCities() {
+      if (DATA.companies_tracked) {
+        const el = document.getElementById('eyebrow-text');
+        if (el) el.textContent = `Live · Updated daily at 08:30 CET · ${DATA.companies_tracked} Germany companies tracked`;
+      }
+      const navStudents = document.getElementById('nav-students');
+      const navPro = document.getElementById('nav-pro');
+      const swS = document.getElementById('sw-students-cnt');
+      const swP = document.getElementById('sw-pro-cnt');
+      if (IS_PRO) {
+        navPro.classList.add('active');
+        swP.textContent = DATA.count ?? DATA.jobs.length;
+        swS.textContent = DATA.other_count ?? '';
+        document.getElementById('page-heading').textContent = 'Germany English Full-Time Jobs';
+        document.getElementById('page-subtitle').textContent = 'Curated Junior, Mid-Level & Senior full-time roles across Germany — strictly English-speaking, no German required.';
+        document.getElementById('json-link').setAttribute('href', '/pro/jobs.json');
+        const typeSel = document.getElementById('type-filter');
+        typeSel.setAttribute('aria-label', 'Seniority level');
+        typeSel.innerHTML = `
+          <option value="ALL">All levels</option>
+          <option value="Junior">Junior &amp; Graduate</option>
+          <option value="Mid_Senior">Mid &amp; Senior</option>
+        `;
+      } else {
+        navStudents.classList.add('active');
+        swS.textContent = DATA.count ?? DATA.jobs.length;
+        swP.textContent = DATA.other_count ?? '';
+      }
+
+      const counts = {};
+      DATA.jobs.forEach(j => jobCities(j).forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+      const sel = document.getElementById('city-filter');
+      sel.innerHTML = `<option value="ALL">All cities (${DATA.jobs.length})</option>` +
+        CITY_ORDER.filter(c => counts[c] > 0 || DEFAULT_CITIES.has(c))
+          .map(c => `<option value="${c}">${CITY_LABEL[c] || c} (${counts[c] || 0})</option>`).join('');
+
+      const params = new URLSearchParams(location.search);
+      const urlCity = params.get('city');
+      if (urlCity && [...sel.options].some(o => o.value.toLowerCase() === urlCity.toLowerCase())) {
+        const match = [...sel.options].find(o => o.value.toLowerCase() === urlCity.toLowerCase());
+        city = match.value;
+        sel.value = city;
+      }
+      const urlLevel = params.get('level') || params.get('type');
+      const typeSel = document.getElementById('type-filter');
+      if (urlLevel && [...typeSel.options].some(o => o.value.toLowerCase() === urlLevel.toLowerCase())) {
+        const match = [...typeSel.options].find(o => o.value.toLowerCase() === urlLevel.toLowerCase());
+        type = match.value;
+        typeSel.value = type;
+      }
+    }
+
+    function updateCounts() {
+      const base = DATA.jobs.filter(j =>
+        (city === 'ALL' || jobCities(j).includes(city)) &&
+        (type === 'ALL' || j.role_type === type)
+      );
+      const counts = {
+        ALL: base.length,
+        Business: 0,
+        Analytics: 0,
+        IT_Automation: 0,
+        Software_DevOps: 0,
+        Life_Sciences: 0,
+        Event_Planning: 0,
+        HR: 0,
+      };
+      base.forEach(j => { if (counts[j.category] !== undefined) counts[j.category]++; });
+      Object.entries(counts).forEach(([k, v]) => {
+        const el = document.getElementById('cnt-' + k);
+        if (el) el.textContent = v;
+      });
+    }
+
+    function render() {
+      const term = q.trim().toLowerCase();
+      const rows = DATA.jobs.filter(j =>
+        (cat === 'ALL' || j.category === cat) &&
+        (city === 'ALL' || jobCities(j).includes(city)) &&
+        (type === 'ALL' || j.role_type === type) &&
+        (lang === 'ALL' || j.german === lang) &&
+        (!term || `${j.company} ${j.title} ${j.location} ${j.summary}`.toLowerCase().includes(term))
+      );
+
+      document.getElementById('meta-line').textContent = `${rows.length} open ${rows.length === 1 ? 'role' : 'roles'} · updated ${DATA.updated || '—'} CET`;
+      const el = document.getElementById('job-list');
+      if (!rows.length) {
+        el.innerHTML = `<div class="empty">No matching English roles found. Try clearing a filter or subscribe above for daily alerts.</div>`;
+        return;
+      }
+
+      el.innerHTML = rows.map(j => {
+        const langChip = j.german === 'No_German'
+          ? '<span class="chip lang-no">No German required</span>'
+          : '<span class="chip lang-plus">English · German a plus</span>';
+        return `
+        <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="mono-avatar" style="${avatarStyle(j.company)}">${esc(initials(j.company))}</div>
+          <div class="card-body">
+            <div class="card-title">
+              ${esc(cleanTitle(j.title))}${isNew(j.added) ? '<span class="pill-new">New</span>' : ''}
+            </div>
+            <div class="card-meta">
+              <strong>${esc(j.company)}</strong> · ${esc(j.location || 'Germany')} · ${esc(TYPE[j.role_type] || j.role_type)}
+            </div>
+            ${j.summary ? `<div class="card-summary">${esc(j.summary)}</div>` : ''}
+            <div class="card-tags">
+              ${langChip}
+              <span class="chip">${esc(CAT[j.category] || j.category)}</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="date-label">${esc(relDate(j.posted || j.added))}</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    document.getElementById('cat-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      cat = btn.dataset.cat;
+      render();
+    });
+    document.getElementById('city-filter').addEventListener('change', (e) => {
+      city = e.target.value;
+      const url = new URL(location.href);
+      if (city === 'ALL') url.searchParams.delete('city');
+      else url.searchParams.set('city', city);
+      history.replaceState(null, '', url);
+      updateCounts();
+      render();
+    });
+    document.getElementById('type-filter').addEventListener('change', (e) => {
+      type = e.target.value;
+      const url = new URL(location.href);
+      const paramKey = IS_PRO ? 'level' : 'type';
+      if (type === 'ALL') url.searchParams.delete(paramKey);
+      else url.searchParams.set(paramKey, type);
+      history.replaceState(null, '', url);
+      updateCounts();
+      render();
+    });
+    document.getElementById('lang-filter').addEventListener('change', (e) => { lang = e.target.value; render(); });
+    document.getElementById('search').addEventListener('input', (e) => { q = e.target.value; render(); });
+
+    initHeaderAndCities();
+    updateCounts();
+    render();
+  </script>
+</body>
+</html>
