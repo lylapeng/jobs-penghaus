@@ -840,27 +840,42 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    .co-link-inline {
+    .co-icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      width: 100%;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 580;
-      color: var(--ink-2);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--muted);
       background: var(--subtle-bg);
       border: 1px solid var(--border);
       text-decoration: none;
-      white-space: nowrap;
       transition: border-color 0.12s, color 0.12s, background 0.12s;
     }
-    .co-link-inline:hover {
+    .co-icon-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
+    }
+    .co-icon-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+    .c-src-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      color: var(--subtle);
+      opacity: 0.55;
+    }
+    .c-src-direct svg {
+      width: 13px;
+      height: 13px;
+      display: block;
     }
 
     .card-right {
@@ -954,7 +969,7 @@
     }
     .c-head {
       display: grid;
-      grid-template-columns: 26px 130px minmax(0, 1fr) 118px 122px 72px 48px 52px;
+      grid-template-columns: 26px 124px minmax(0, 1fr) 112px 118px 30px 46px 52px;
       align-items: center;
       gap: 8px;
       padding: 7px 14px;
@@ -978,7 +993,7 @@
     .c-row.viewed .c-title { color: var(--muted); }
     .c-main {
       display: grid;
-      grid-template-columns: 26px 130px minmax(0, 1fr) 118px 122px 72px 48px 52px;
+      grid-template-columns: 26px 124px minmax(0, 1fr) 112px 118px 30px 46px 52px;
       align-items: center;
       gap: 8px;
       padding: 9px 14px;
@@ -1062,12 +1077,6 @@
       align-items: center;
       justify-content: center;
     }
-    .c-src-direct {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--subtle);
-      white-space: nowrap;
-    }
     .lang-dot {
       width: 7px;
       height: 7px;
@@ -1092,7 +1101,7 @@
     }
     .c-summary {
       display: none;
-      padding: 0 14px 10px 186px;
+      padding: 0 14px 10px 180px;
       font-size: 12.5px;
       color: var(--muted);
     }
@@ -1322,10 +1331,10 @@
 
     @media (max-width: 900px) {
       .c-head, .c-main {
-        grid-template-columns: 26px 124px minmax(0, 1fr) 120px 72px 52px;
+        grid-template-columns: 26px 120px minmax(0, 1fr) 118px 30px 52px;
       }
       .c-head-loc, .c-head-date, .c-loc, .c-date { display: none; }
-      .c-summary { padding-left: 172px; }
+      .c-summary { padding-left: 176px; }
     }
 
     @media (max-width: 760px) {
@@ -2064,8 +2073,10 @@
           </div>
           <div class="c-source">
             ${j._direct
-              ? '<span class="c-src-direct" title="Direct company career page / ATS">Direct</span>'
-              : (j._coUrl ? `<a class="co-link-inline" href="${esc(j._coUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(j.company)} (${esc(j._coLabel)})">${j._coIsCareers ? 'Careers' : 'Website'} ↗</a>` : '')}
+              ? '<span class="c-src-direct" title="Direct company career page / ATS" aria-label="Direct ATS"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5 6.5 11.5 3 8"/></svg></span>'
+              : (j._coUrl ? `<a class="co-icon-btn" href="${esc(j._coUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(j.company)} (${esc(j._coLabel)})" aria-label="Open ${esc(j.company)} (${esc(j._coLabel)})">${j._coIsCareers
+                ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.5 5V3.7A1.2 1.2 0 0 1 6.7 2.5h2.6a1.2 1.2 0 0 1 1.2 1.2V5"/></svg>'
+                : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.8"/><path d="M2.4 8h11.2M8 2.2a8.2 8.2 0 0 1 0 11.6M8 2.2a8.2 8.2 0 0 0 0 11.6"/></svg>'}</a>` : '')}
           </div>
           <div class="c-date">${esc(relDate(j))}</div>
           <div class="c-actions">
@@ -2191,7 +2202,7 @@
           <span>Role</span>
           <span class="c-head-loc">Location</span>
           <span>Type</span>
-          <span class="c-head-source">Source</span>
+          <span class="c-head-source"></span>
           <span class="c-head-date">Posted</span>
           <span></span>
         </div>`;
