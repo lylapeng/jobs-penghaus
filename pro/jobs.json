@@ -1,8 +1,8 @@
 {
   "mode": "pro",
-  "updated": "2026-12-25 22:11",
-  "count": 446,
-  "other_count": 82,
+  "updated": "2026-12-25 22:13",
+  "count": 442,
+  "other_count": 81,
   "companies_tracked": 168,
   "jobs": [
     {
@@ -157,23 +157,6 @@
       ],
       "summary": "Design and build secure backend services, APIs, and admin tools for an enterprise AI governance platform.",
       "url": "https://www.arbeitnow.com/jobs/companies/cohere/senior-software-engineer-north-foundation-berlin-345171",
-      "added": "2026-12-25",
-      "posted": "2026-12-25"
-    },
-    {
-      "id": "arbeitnow:senior-developer-battery-electrochemistry-all-genders-alzenau-bavaria-171472",
-      "company": "Engcmbluenergyag",
-      "size": "SME",
-      "title": "(Senior) Developer – Battery Electrochemistry   (all genders)",
-      "category": "Life_Sciences",
-      "role_type": "Mid_Senior",
-      "german": "German_Plus",
-      "location": "Alzenau, Bavaria",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Develop and validate battery electrolyte formulations and electrochemical performance parameters for SolidFlow battery systems.",
-      "url": "https://www.arbeitnow.com/jobs/companies/engcmbluenergyag/senior-developer-battery-electrochemistry-all-genders-alzenau-bavaria-171472",
       "added": "2026-12-25",
       "posted": "2026-12-25"
     },
@@ -4184,23 +4167,6 @@
       "posted": "2026-12-07"
     },
     {
-      "id": "greenhouse:5026460101",
-      "company": "Helsing",
-      "size": "Mid",
-      "title": "Test Engineer - Environmental",
-      "category": "Life_Sciences",
-      "role_type": "Mid_Senior",
-      "german": "No_German",
-      "location": "Munich",
-      "cities": [
-        "Munich"
-      ],
-      "summary": "Design and execute environmental stress tests for defense drone hardware to validate survivability under real-world conditions.",
-      "url": "https://helsing.ai/jobs/5026460101?gh_jid=5026460101",
-      "added": "2026-12-25",
-      "posted": "2026-12-07"
-    },
-    {
       "id": "greenhouse:5026473101",
       "company": "Helsing",
       "size": "Mid",
@@ -4781,23 +4747,6 @@
       "posted": "2026-11-27"
     },
     {
-      "id": "ashby:bf518eec-74ea-4a72-bfe1-90847404e5bc",
-      "company": "KoRo",
-      "size": "SME",
-      "title": "Food Developer (f/m/d)",
-      "category": "Life_Sciences",
-      "role_type": "Mid_Senior",
-      "german": "German_Plus",
-      "location": "KoRo HQ Berlin (Hybrid)",
-      "cities": [
-        "Berlin"
-      ],
-      "summary": "Develops end-to-end food recipes, manages sensory testing, and optimizes costs for FMCG product launches.",
-      "url": "https://jobs.ashbyhq.com/koro/bf518eec-74ea-4a72-bfe1-90847404e5bc",
-      "added": "2026-12-25",
-      "posted": "2026-11-27"
-    },
-    {
       "id": "recruitee:2699112",
       "company": "Spread Group",
       "size": "Mid",
@@ -5082,7 +5031,7 @@
       "company": "Doctolib",
       "size": "Large",
       "title": "Senior Software Engineer FullStack Kotlin / React - Berlin (f/m/d)",
-      "category": "Life_Sciences",
+      "category": "Software_DevOps",
       "role_type": "Mid_Senior",
       "german": "German_Plus",
       "location": "Berlin (Hybrid)",
@@ -5847,23 +5796,6 @@
       ],
       "summary": "Plan and execute trade shows, customer events, and VIP visits while managing budgets and stakeholder communications.",
       "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/5001435101",
-      "added": "2026-12-25",
-      "posted": "2026-11-03"
-    },
-    {
-      "id": "greenhouse:4701668101",
-      "company": "Isar Aerospace",
-      "size": "Mid",
-      "title": "Senior Launch Operations Engineer (m/f/d)",
-      "category": "Life_Sciences",
-      "role_type": "Mid_Senior",
-      "german": "No_German",
-      "location": "Parsdorf, Bavaria, Germany",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Coordinate end-to-end launch campaigns and manage global operational readiness for space missions.",
-      "url": "https://job-boards.eu.greenhouse.io/isaraerospace/jobs/4701668101",
       "added": "2026-12-25",
       "posted": "2026-11-03"
     },
