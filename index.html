@@ -818,6 +818,30 @@
       font-size: 10.5px;
       padding-left: 4px;
     }
+    .co-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 620;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border-hover);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .co-link-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .co-link-compact {
+      padding: 1px 7px;
+      font-size: 11px;
+    }
 
     .card-right {
       display: flex;
@@ -917,7 +941,7 @@
     .c-row.viewed .c-title { color: var(--muted); }
     .c-main {
       display: grid;
-      grid-template-columns: 28px 150px 1fr auto auto 64px 58px;
+      grid-template-columns: 28px 150px 1fr auto auto 64px auto;
       align-items: center;
       gap: 10px;
       padding: 9px 14px;
@@ -1283,12 +1307,13 @@
         </div>
         <div class="sub-box">
           <div class="sub-copy">
-            <strong>Free daily job alert</strong>
-            <span>New English roles at 08:30 CET · Unsubscribe anytime</span>
+            <strong>Free twice-weekly digest</strong>
+            <span>Tue &amp; Fri at 08:30 CET · Unsubscribe anytime</span>
           </div>
           <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="_blank">
             <input type="email" name="email" placeholder="your@email.com" required aria-label="Email" />
             <input type="hidden" value="1" name="embed" />
+            <input type="hidden" value="students" name="tag" id="sub-tag" />
             <button type="submit">Subscribe</button>
           </form>
         </div>
@@ -1585,8 +1610,15 @@
       return { label, mode };
     }
 
-    function isDirectSource(url) {
-      return !/\b(adzuna\.de|arbeitnow\.com)\b/i.test(String(url || ''));
+    function isDirectSource(url, company) {
+      const u = String(url || '');
+      if (!u) return false;
+      if (/\bjobgether\.com\b/i.test(u) && !/jobgether/i.test(String(company || ''))) return false;
+      return !/\b(adzuna\.|arbeitnow\.|arbeitsagentur\.de|stepstone\.|indeed\.|monster\.|xing\.com|jobware\.|stellenanzeigen\.de|meinestadt\.de|jobvector\.|academics\.de|praktikum\.info|karriere\.at|jobs\.ch|jobup\.ch|persy\.jobs|interamt\.de)\b/i.test(u);
+    }
+
+    function isCareersLink(url) {
+      return /(?:\/\/(?:careers?|jobs|karriere|werkenbij)\.|personio\.|greenhouse\.io|ashbyhq\.com|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|recruitee\.com|join\.com\/companies|teamtailor\.com|workable\.com|pinpointhq\.com|bamboohr\.com|avature\.net|amazon\.jobs|\/(?:careers?|karriere|jobs?|stellenangebote|stellen|vacatures|vacancies|werken-bij|open-positions|join-us)(?:\/|$|\?|\.html))/i.test(String(url || ''));
     }
 
     const REF_DATE_STR = (DATA.updated || '').slice(0, 10);
@@ -1598,6 +1630,9 @@
       const effDate = (j.posted || j.added || '').slice(0, 10);
       const ageDays = effDate ? Math.max(0, Math.round((REF_MS - new Date(effDate + 'T00:00:00Z').getTime()) / 86400000)) : 99;
       const cleanedTitle = cleanTitle(j.title);
+      const direct = isDirectSource(j.url, j.company);
+      const coUrl = String(j.company_url || '').trim();
+      const coIsCareers = coUrl ? isCareersLink(coUrl) : false;
       return {
         ...j,
         _idx: idx,
@@ -1610,7 +1645,10 @@
         _ageDays: ageDays,
         _isNew: ageDays <= 3,
         _sizeLabel: SIZE_LABEL[j.size] || '',
-        _direct: isDirectSource(j.url),
+        _direct: direct,
+        _coUrl: coUrl,
+        _coIsCareers: coIsCareers,
+        _coLabel: coIsCareers ? 'Company Careers' : 'Company Website',
         _searchBlob: `${j.company} ${cleanedTitle} ${j.location} ${locInfo.label} ${j.summary || ''} ${CAT[j.category] || ''}`.toLowerCase(),
       };
     });
@@ -1711,6 +1749,8 @@
         document.getElementById('page-subtitle').textContent =
           'Curated Junior, Mid-Level & Senior full-time roles across Germany — strictly English-speaking, no German required.';
         document.getElementById('json-link').setAttribute('href', isFile ? './jobs.json' : '/pro/jobs.json');
+        const subTag = document.getElementById('sub-tag');
+        if (subTag) subTag.value = 'fulltime';
       } else {
         if (isFile) {
           navStudents.setAttribute('href', './index.html');
@@ -1914,7 +1954,9 @@
             <span class="chip ${isEntry ? 'level-entry' : ''} chip-clickable" data-filter-type="${esc(j.role_type)}">${esc(TYPE_LABEL[j.role_type] || j.role_type)}</span>
             ${langChip}
             <span class="chip chip-clickable" data-filter-cat="${esc(j.category)}">${esc(CAT[j.category] || j.category)}</span>
-            ${j._direct ? '<span class="chip src-direct" title="Direct company career page / ATS">Direct ATS</span>' : ''}
+            ${j._direct
+              ? '<span class="chip src-direct" title="Direct company career page / ATS">Direct ATS</span>'
+              : (j._coUrl ? `<a class="co-link-btn" href="${esc(j._coUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(j.company)} official website / careers page">${esc(j._coLabel)} ↗</a>` : '')}
           </div>
         </div>
         <div class="card-right">
@@ -1956,6 +1998,7 @@
           </div>
           <div class="c-date">${esc(relDate(j))}</div>
           <div class="c-actions">
+            ${!j._direct && j._coUrl ? `<a class="co-link-btn co-link-compact" href="${esc(j._coUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(j.company)} (${esc(j._coLabel)})">${j._coIsCareers ? 'Careers' : 'Website'} ↗</a>` : ''}
             <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="Bookmark role">${isSaved ? '★' : '☆'}</button>
             <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}" title="Open role">↗</a>
           </div>
