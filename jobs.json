@@ -1,10 +1,27 @@
 {
   "mode": "students",
-  "updated": "2026-12-25 22:14",
+  "updated": "2026-12-25 22:22",
   "count": 81,
-  "other_count": 442,
+  "other_count": 429,
   "companies_tracked": 168,
   "jobs": [
+    {
+      "id": "adzuna:6020595657",
+      "company": "baesh social UG",
+      "size": "Startup_SME",
+      "title": "Content & Community Marketing Intern: Mandatory Internship - In 3 Minuten erfolgreich bewerben",
+      "category": "Event_Planning",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Deutschland",
+      "cities": [
+        "Other"
+      ],
+      "summary": "Create social media content and manage community engagement for a Gen-Z event platform.",
+      "url": "https://www.adzuna.de/details/6020595657?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-25"
+    },
     {
       "id": "arbeitnow:growth-associate-intern-all-genders-munich-340220",
       "company": "Lio",
@@ -57,23 +74,6 @@
       "posted": "2026-12-25"
     },
     {
-      "id": "adzuna:6020595657",
-      "company": "baesh social UG",
-      "size": "Startup_SME",
-      "title": "Content & Community Marketing Intern: Mandatory Internship - In 3 Minuten erfolgreich bewerben",
-      "category": "Event_Planning",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Deutschland",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Create social media content and manage community engagement for a Gen-Z event platform.",
-      "url": "https://www.adzuna.de/details/6020595657?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-25"
-    },
-    {
       "id": "adzuna:6020972952",
       "company": "Henkel",
       "size": "Large",
@@ -91,23 +91,6 @@
       "posted": "2026-12-25"
     },
     {
-      "id": "adzuna:6020091471",
-      "company": "Pergolux",
-      "size": "Startup_SME",
-      "title": "Content Marketing Intern France",
-      "category": "Event_Planning",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Berlin, Deutschland",
-      "cities": [
-        "Berlin"
-      ],
-      "summary": "Create and localize French social media content, manage community engagement, and support influencer campaigns for an outdoor living brand.",
-      "url": "https://www.adzuna.de/details/6020091471?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-24"
-    },
-    {
       "id": "arbeitnow:working-student-it-service-management-governance-regensburg-152371",
       "company": "SGB-SMIT Group",
       "size": "SME",
@@ -121,6 +104,23 @@
       ],
       "summary": "Support IT service processes, monitor KPIs, and maintain the ServiceNow platform and CMDB.",
       "url": "https://www.arbeitnow.com/jobs/companies/sgb-smit-group/working-student-it-service-management-governance-regensburg-152371",
+      "added": "2026-12-25",
+      "posted": "2026-12-24"
+    },
+    {
+      "id": "adzuna:6020091471",
+      "company": "Pergolux",
+      "size": "Startup_SME",
+      "title": "Content Marketing Intern France",
+      "category": "Event_Planning",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Berlin, Deutschland",
+      "cities": [
+        "Berlin"
+      ],
+      "summary": "Create and localize French social media content, manage community engagement, and support influencer campaigns for an outdoor living brand.",
+      "url": "https://www.adzuna.de/details/6020091471?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-24"
     },
@@ -142,23 +142,6 @@
       "posted": "2026-12-23"
     },
     {
-      "id": "arbeitnow:trade-marketing-intern-berlin-43004",
-      "company": "Yepoda",
-      "size": "SME",
-      "title": "Trade Marketing Intern (m/f/d)",
-      "category": "Business",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Berlin",
-      "cities": [
-        "Berlin"
-      ],
-      "summary": "Support retail campaigns, manage point-of-sale orders, and analyze in-store sales performance for a beauty brand.",
-      "url": "https://www.arbeitnow.com/jobs/companies/yepoda/trade-marketing-intern-berlin-43004",
-      "added": "2026-12-25",
-      "posted": "2026-12-23"
-    },
-    {
       "id": "adzuna:6018554228",
       "company": "social sweethearts GmbH",
       "size": "Startup_SME",
@@ -172,23 +155,6 @@
       ],
       "summary": "Test AI tools, analyze web data, and maintain dashboards to automate operational reporting workflows.",
       "url": "https://www.adzuna.de/details/6018554228?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-23"
-    },
-    {
-      "id": "adzuna:6018628511",
-      "company": "Tencent",
-      "size": "Large",
-      "title": "[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain",
-      "category": "Business",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Deutschland",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Support cloud supply chain procurement operations, including supplier research, cost analysis, and stakeholder coordination in China.",
-      "url": "https://www.adzuna.de/details/6018628511?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-23"
     },
@@ -223,6 +189,40 @@
       ],
       "summary": "Build and test data pipelines, Python tools, and MLOps workflows for autonomous defense systems.",
       "url": "https://www.arbeitnow.com/jobs/companies/tytan-technologies-gmbh/working-student-data-engineering-mlops-munich-363574",
+      "added": "2026-12-25",
+      "posted": "2026-12-23"
+    },
+    {
+      "id": "arbeitnow:trade-marketing-intern-berlin-43004",
+      "company": "Yepoda",
+      "size": "SME",
+      "title": "Trade Marketing Intern (m/f/d)",
+      "category": "Business",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Berlin",
+      "cities": [
+        "Berlin"
+      ],
+      "summary": "Support retail campaigns, manage point-of-sale orders, and analyze in-store sales performance for a beauty brand.",
+      "url": "https://www.arbeitnow.com/jobs/companies/yepoda/trade-marketing-intern-berlin-43004",
+      "added": "2026-12-25",
+      "posted": "2026-12-23"
+    },
+    {
+      "id": "adzuna:6018628511",
+      "company": "Tencent",
+      "size": "Large",
+      "title": "[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain",
+      "category": "Business",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Deutschland",
+      "cities": [
+        "Other"
+      ],
+      "summary": "Support cloud supply chain procurement operations, including supplier research, cost analysis, and stakeholder coordination in China.",
+      "url": "https://www.adzuna.de/details/6018628511?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-23"
     },
@@ -278,23 +278,6 @@
       "posted": "2026-12-22"
     },
     {
-      "id": "adzuna:6017199112",
-      "company": "Usercentrics",
-      "size": "Startup_SME",
-      "title": "Working Student, Brand and Communications",
-      "category": "Event_Planning",
-      "role_type": "Working_Student",
-      "german": "No_German",
-      "location": "München, München (Kreis)",
-      "cities": [
-        "Munich"
-      ],
-      "summary": "Support PR, brand marketing, and internal communications by drafting content, managing media lists, and tracking campaign performance.",
-      "url": "https://www.adzuna.de/details/6017199112?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-22"
-    },
-    {
       "id": "greenhouse:8068499003",
       "company": "Celonis",
       "size": "Mid",
@@ -342,6 +325,23 @@
       ],
       "summary": "Support marketing and content initiatives for a relocation agency in a fast-paced environment.",
       "url": "https://www.adzuna.de/details/6017444501?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-22"
+    },
+    {
+      "id": "adzuna:6017199112",
+      "company": "Usercentrics",
+      "size": "Startup_SME",
+      "title": "Working Student, Brand and Communications",
+      "category": "Event_Planning",
+      "role_type": "Working_Student",
+      "german": "No_German",
+      "location": "München, München (Kreis)",
+      "cities": [
+        "Munich"
+      ],
+      "summary": "Support PR, brand marketing, and internal communications by drafting content, managing media lists, and tracking campaign performance.",
+      "url": "https://www.adzuna.de/details/6017199112?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-22"
     },
@@ -533,23 +533,6 @@
       "posted": "2026-12-16"
     },
     {
-      "id": "adzuna:6004732907",
-      "company": "C & A",
-      "size": "Large",
-      "title": "Working Student (m/f/d) Digital HR Document Management Solutions",
-      "category": "HR",
-      "role_type": "Working_Student",
-      "german": "German_Plus",
-      "location": "Düsseldorf, Nordrhein-Westfalen",
-      "cities": [
-        "Düsseldorf"
-      ],
-      "summary": "Standardize and test HR document templates within the digital HR system for C&A Europe.",
-      "url": "https://www.adzuna.de/details/6004732907?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-15"
-    },
-    {
       "id": "ashby:3e2ed6f0-067b-441a-91ba-9305de91b506",
       "company": "Enpal",
       "size": "Mid",
@@ -563,6 +546,23 @@
       ],
       "summary": "Develop full-stack features using React, TypeScript, and Supabase for Enpal's AI-powered energy platform.",
       "url": "https://jobs.ashbyhq.com/enpal/3e2ed6f0-067b-441a-91ba-9305de91b506",
+      "added": "2026-12-25",
+      "posted": "2026-12-15"
+    },
+    {
+      "id": "adzuna:6004732907",
+      "company": "C & A",
+      "size": "Large",
+      "title": "Working Student (m/f/d) Digital HR Document Management Solutions",
+      "category": "HR",
+      "role_type": "Working_Student",
+      "german": "German_Plus",
+      "location": "Düsseldorf, Nordrhein-Westfalen",
+      "cities": [
+        "Düsseldorf"
+      ],
+      "summary": "Standardize and test HR document templates within the digital HR system for C&A Europe.",
+      "url": "https://www.adzuna.de/details/6004732907?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-15"
     },
@@ -618,23 +618,6 @@
       "posted": "2026-12-12"
     },
     {
-      "id": "adzuna:6000423602",
-      "company": "RWE",
-      "size": "Large",
-      "title": "Business Development Analyst Intern, Flexible Generation, Summer 2027",
-      "category": "Business",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Deutschland",
-      "cities": [
-        "Other"
-      ],
-      "summary": "Support commercial tracking, customer engagement, and business development for RWE's US flexible generation assets.",
-      "url": "https://www.adzuna.de/details/6000423602?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-12"
-    },
-    {
       "id": "adzuna:6000422864",
       "company": "Inverto, a BCG company",
       "size": "Mid_Size",
@@ -648,6 +631,23 @@
       ],
       "summary": "Create B2B content and support digital marketing campaigns for procurement and supply chain topics.",
       "url": "https://www.adzuna.de/details/6000422864?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-12"
+    },
+    {
+      "id": "adzuna:6000423602",
+      "company": "RWE",
+      "size": "Large",
+      "title": "Business Development Analyst Intern, Flexible Generation, Summer 2027",
+      "category": "Business",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Deutschland",
+      "cities": [
+        "Other"
+      ],
+      "summary": "Support commercial tracking, customer engagement, and business development for RWE's US flexible generation assets.",
+      "url": "https://www.adzuna.de/details/6000423602?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-12"
     },
@@ -822,23 +822,6 @@
       "posted": "2026-12-04"
     },
     {
-      "id": "adzuna:5989200343",
-      "company": "SAS",
-      "size": "Large",
-      "title": "AI and Analytics Intern-Telco/Utilities - CareerStart@SAS 2027",
-      "category": "Analytics",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Frankfurt am Main, Hessen",
-      "cities": [
-        "Frankfurt"
-      ],
-      "summary": "Develop and deliver AI and analytics demos and proofs of concept for telco and utility clients.",
-      "url": "https://www.adzuna.de/details/5989200343?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-04"
-    },
-    {
       "id": "greenhouse:8145800002",
       "company": "Databricks",
       "size": "Large",
@@ -890,6 +873,23 @@
       "posted": "2026-12-04"
     },
     {
+      "id": "adzuna:5989200343",
+      "company": "SAS",
+      "size": "Large",
+      "title": "AI and Analytics Intern-Telco/Utilities - CareerStart@SAS 2027",
+      "category": "Analytics",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Frankfurt am Main, Hessen",
+      "cities": [
+        "Frankfurt"
+      ],
+      "summary": "Develop and deliver AI and analytics demos and proofs of concept for telco and utility clients.",
+      "url": "https://www.adzuna.de/details/5989200343?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-04"
+    },
+    {
       "id": "adzuna:5988275776",
       "company": "Constellr",
       "size": "Startup_SME",
@@ -905,23 +905,6 @@
       "url": "https://www.adzuna.de/details/5988275776?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-12-03"
-    },
-    {
-      "id": "adzuna:5986240679",
-      "company": "JD.com",
-      "size": "Large",
-      "title": "JD Young Human Resources Internship",
-      "category": "HR",
-      "role_type": "Internship",
-      "german": "German_Plus",
-      "location": "Berlin, Deutschland",
-      "cities": [
-        "Berlin"
-      ],
-      "summary": "Support HR operations, hiring, employee engagement, and process improvement within a global e-commerce ecosystem.",
-      "url": "https://www.adzuna.de/details/5986240679?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-12-02"
     },
     {
       "id": "adzuna:5986483736",
@@ -941,21 +924,21 @@
       "posted": "2026-12-02"
     },
     {
-      "id": "adzuna:5984988606",
-      "company": "constellr",
-      "size": "Startup_SME",
-      "title": "Working Student - Business Project Management",
-      "category": "Business",
-      "role_type": "Working_Student",
+      "id": "adzuna:5986240679",
+      "company": "JD.com",
+      "size": "Large",
+      "title": "JD Young Human Resources Internship",
+      "category": "HR",
+      "role_type": "Internship",
       "german": "German_Plus",
-      "location": "Deutschland",
+      "location": "Berlin, Deutschland",
       "cities": [
-        "Other"
+        "Berlin"
       ],
-      "summary": "Support cross-functional project planning, tracking, and internal communications for a space tech scale-up.",
-      "url": "https://www.adzuna.de/details/5984988606?utm_medium=api&utm_source=5bf3717a",
+      "summary": "Support HR operations, hiring, employee engagement, and process improvement within a global e-commerce ecosystem.",
+      "url": "https://www.adzuna.de/details/5986240679?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
-      "posted": "2026-12-01"
+      "posted": "2026-12-02"
     },
     {
       "id": "adzuna:5984648696",
@@ -975,6 +958,23 @@
       "posted": "2026-12-01"
     },
     {
+      "id": "adzuna:5984988606",
+      "company": "constellr",
+      "size": "Startup_SME",
+      "title": "Working Student - Business Project Management",
+      "category": "Business",
+      "role_type": "Working_Student",
+      "german": "German_Plus",
+      "location": "Deutschland",
+      "cities": [
+        "Other"
+      ],
+      "summary": "Support cross-functional project planning, tracking, and internal communications for a space tech scale-up.",
+      "url": "https://www.adzuna.de/details/5984988606?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-12-01"
+    },
+    {
       "id": "adzuna:5982736973",
       "company": "InterNations",
       "size": "Mid_Size",
@@ -990,6 +990,23 @@
       "url": "https://www.adzuna.de/details/5982736973?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-11-29"
+    },
+    {
+      "id": "adzuna:5980918325",
+      "company": "Peec AI",
+      "size": "Startup_SME",
+      "title": "Visiting Analytics Engineer",
+      "category": "Analytics",
+      "role_type": "Internship",
+      "german": "No_German",
+      "location": "Berlin, Deutschland",
+      "cities": [
+        "Berlin"
+      ],
+      "summary": "Build a data foundation and analytics platform by integrating business data and creating dashboards for decision-making.",
+      "url": "https://www.adzuna.de/details/5980918325?utm_medium=api&utm_source=5bf3717a",
+      "added": "2026-12-25",
+      "posted": "2026-11-27"
     },
     {
       "id": "adzuna:5980941214",
@@ -1022,23 +1039,6 @@
       ],
       "summary": "Create web shop and app performance reports, dashboards, and KPI analyses using SQL, GA4, and Power BI.",
       "url": "https://www.adzuna.de/details/5980913597?utm_medium=api&utm_source=5bf3717a",
-      "added": "2026-12-25",
-      "posted": "2026-11-27"
-    },
-    {
-      "id": "adzuna:5980918325",
-      "company": "Peec AI",
-      "size": "Startup_SME",
-      "title": "Visiting Analytics Engineer",
-      "category": "Analytics",
-      "role_type": "Internship",
-      "german": "No_German",
-      "location": "Berlin, Deutschland",
-      "cities": [
-        "Berlin"
-      ],
-      "summary": "Build a data foundation and analytics platform by integrating business data and creating dashboards for decision-making.",
-      "url": "https://www.adzuna.de/details/5980918325?utm_medium=api&utm_source=5bf3717a",
       "added": "2026-12-25",
       "posted": "2026-11-27"
     },
