@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="theme-color-meta" content="#f8f7f3" />
   <title>Germany English Internships — jobs.penghaus.com</title>
   <meta name="description" content="Daily-updated English-speaking internships and working student roles across Germany (Hamburg, Berlin, Munich, Frankfurt, Leipzig, Dresden, Chemnitz & Remote). No German required." />
   <link rel="canonical" href="https://jobs.penghaus.com/" />
@@ -12,6 +13,8 @@
         const saved = localStorage.getItem('penghaus_jobs_theme');
         if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.setAttribute('data-theme', 'dark');
+          const tc = document.getElementById('theme-color-meta');
+          if (tc) tc.setAttribute('content', '#131311');
         }
       } catch (e) {}
     })();
@@ -1329,6 +1332,315 @@
       flex-wrap: wrap;
     }
 
+    .eyebrow-short { display: none; }
+    .sub-mobile-toggle { display: none; }
+    .mobile-filter-btn { display: none; }
+    .c-mobile-meta { display: none; }
+    .saved-sync-bar {
+      margin: 0 0 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(138, 86, 13, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .saved-sync-copy {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .saved-sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .saved-sync-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+    .saved-sync-btn:hover { border-color: var(--ink); }
+    .saved-sync-btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .saved-sync-btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .card-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .share-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--subtle);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .share-btn:hover {
+      background: var(--subtle-bg);
+      color: var(--ink);
+    }
+    .share-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Mobile Bottom Sheet Filter Drawer */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      background: var(--card);
+      color: var(--ink);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+    .sheet-head {
+      padding: 10px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-hover);
+      margin-bottom: 10px;
+    }
+    .sheet-head-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 680;
+      color: var(--ink);
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--subtle-bg);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sheet-sec-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      margin-bottom: 8px;
+    }
+    .sheet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sheet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 540;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .sheet-pill .cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+    .sheet-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 640;
+    }
+    .sheet-pill.on-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+      font-weight: 640;
+    }
+    .sheet-pill.on-blue {
+      background: var(--blue-soft);
+      border-color: rgba(29, 78, 122, 0.3);
+      color: var(--blue);
+      font-weight: 640;
+    }
+    .sheet-pill.zero { opacity: 0.42; }
+    .sheet-footer {
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      flex-shrink: 0;
+    }
+    .sheet-reset {
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet-apply {
+      flex: 1;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    /* Toast & Back-to-top */
+    .toast-bar {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 560;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .back-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      transform: translateY(8px);
+    }
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
     @media (max-width: 900px) {
       .c-head, .c-main {
         grid-template-columns: 26px 120px minmax(0, 1fr) 118px 30px 52px;
@@ -1338,23 +1650,412 @@
     }
 
     @media (max-width: 760px) {
-      .wrap { padding: 22px 15px 60px; }
-      .brand h1 { font-size: 23px; }
-      .sub-box { width: 100%; justify-content: space-between; }
-      .sub-form { flex: 1; }
-      .sub-form input { flex: 1; width: auto; }
-      .facet-label { display: none; }
-      .card { padding: 13px 14px; gap: 11px; }
-      .mono-avatar { width: 34px; height: 34px; font-size: 12px; }
+      .wrap { padding: 14px 14px calc(68px + env(safe-area-inset-bottom)); }
+      .top-row {
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .eyebrow { font-size: 11px; white-space: nowrap; }
+      .eyebrow-full { display: none; }
+      .eyebrow-short { display: inline; }
+      .board-switch a {
+        padding: 5px 8px;
+        font-size: 11.5px;
+        min-height: 30px;
+        white-space: nowrap;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .hero {
+        gap: 10px;
+        padding-bottom: 12px;
+      }
+      .brand h1 { font-size: 21px; }
+      .brand p { font-size: 13px; margin-top: 4px; }
+
+      /* Single-row expandable newsletter on mobile */
+      .sub-box {
+        width: 100%;
+        padding: 0;
+        border-radius: 10px;
+        display: block;
+        overflow: hidden;
+      }
+      .sub-mobile-toggle {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        min-height: 42px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+      .sub-mobile-toggle-cta {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 640;
+        flex-shrink: 0;
+      }
+      .sub-box .sub-copy,
+      .sub-box .sub-form {
+        display: none;
+      }
+      .sub-box.expanded .sub-copy {
+        display: block;
+        padding: 8px 12px 6px;
+        border-top: 1px solid var(--border);
+      }
+      .sub-box.expanded .sub-copy strong { display: none; }
+      .sub-box.expanded .sub-form {
+        display: flex;
+        padding: 0 12px 11px;
+        gap: 7px;
+      }
+      .sub-form input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        font-size: 16px;
+        padding: 8px 11px;
+        min-height: 40px;
+      }
+      .sub-form button {
+        padding: 0 15px;
+        min-height: 40px;
+        font-size: 13px;
+      }
+
+      /* Route B: Ultra-clean single-row sticky console */
+      .sticky-console {
+        padding: 8px 0;
+        margin: 0 -14px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .console-row1 {
+        flex-wrap: nowrap;
+        gap: 7px;
+      }
+      .search-wrap {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .search-input {
+        font-size: 16px;
+        padding: 8px 32px 8px 31px;
+        min-height: 40px;
+      }
+      .search-kbd { display: none !important; }
+      .search-clear {
+        width: 26px;
+        height: 26px;
+        right: 6px;
+        font-size: 14px;
+      }
+
+      #type-pills,
+      #toggle-lang,
+      #toggle-flex,
+      .facets-panel {
+        display: none !important;
+      }
+
+      .mobile-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 40px;
+        padding: 0 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+      }
+      .mobile-filter-btn.has-active {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      .mobile-filter-badge {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+      .mobile-filter-btn.has-active .mobile-filter-badge {
+        display: inline-flex;
+      }
+
+      #toggle-saved {
+        height: 40px;
+        padding: 0 11px;
+        flex-shrink: 0;
+      }
+      #toggle-saved .saved-label { display: none; }
+
+      /* Clean mobile toolbar */
+      .toolbar {
+        padding: 10px 0 9px;
+        gap: 8px;
+      }
+      .toolbar-left {
+        font-size: 12.5px;
+        gap: 6px;
+      }
+      #fold-wrap,
+      #sort-select {
+        display: none !important;
+      }
+      .toolbar-right .seg-btn {
+        padding: 6px 10px;
+        min-height: 32px;
+        font-size: 12px;
+      }
+      .active-chip {
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 4px 9px;
+        min-height: 28px;
+      }
+      .reset-btn {
+        padding: 4px 9px;
+        min-height: 28px;
+      }
+
+      /* Full-width redesigned mobile cards */
+      .card {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        gap: 0 10px;
+        padding: 13px 14px;
+        align-items: center;
+      }
+      .mono-avatar {
+        grid-column: 1;
+        grid-row: 1;
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+        margin-top: 0;
+      }
+      .card-body { display: contents; }
+      .card-meta {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        min-width: 0;
+      }
+      .card-meta-co-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+      }
+      .card-meta-loc-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        color: var(--muted);
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-meta .meta-dot,
+      .card-meta .size-badge { display: none; }
+      .company-btn {
+        font-size: 13px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+      }
+      .card-right {
+        grid-column: 3;
+        grid-row: 1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        align-self: center;
+        min-width: 0;
+        gap: 2px;
+      }
+      .card-right .date-open {
+        order: -1;
+        margin-right: 2px;
+        font-size: 11px;
+      }
+      .card-right .date-open .date-arrow { display: none; }
+      .star-btn,
+      .share-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .star-btn { font-size: 17px; }
+      .card-title-row {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 9px;
+      }
+      .card-title-link {
+        font-size: 15px;
+        line-height: 1.34;
+      }
+      .card-summary {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .card-tags {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        margin-top: 10px;
+        gap: 5px;
+      }
+      .chip {
+        padding: 3px 8px;
+        font-size: 11.5px;
+      }
+
+      /* Redesigned 2-line aligned mobile Compact view (City always inline with Company) */
       .c-head { display: none; }
       .c-main {
-        grid-template-columns: 26px minmax(0, 1fr) auto;
-        gap: 6px 10px;
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        gap: 4px 10px;
+        padding: 10px 12px;
+        align-items: start;
+      }
+      .c-avatar {
+        width: 28px;
+        height: 28px;
+        margin-top: 2px;
       }
       .c-company, .c-loc, .c-badges, .c-source, .c-date { display: none; }
-      .c-summary { padding-left: 14px; }
-      .fold-bar { margin-left: 0; }
+      .c-title-cell {
+        grid-column: 2;
+        grid-row: 1;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 6px;
+      }
+      .c-title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 13.5px;
+        line-height: 1.32;
+      }
+      .c-peek {
+        min-width: 28px;
+        min-height: 24px;
+        padding: 2px 7px;
+      }
+      .c-mobile-meta {
+        display: flex;
+        grid-column: 2;
+        grid-row: 2;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 5px;
+        min-width: 0;
+        font-size: 11.5px;
+        color: var(--muted);
+        overflow: hidden;
+      }
+      .c-m-co {
+        font-weight: 620;
+        color: var(--ink-2);
+        min-width: 0;
+        flex: 0 1 auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .c-m-sep {
+        color: var(--subtle);
+        flex-shrink: 0;
+      }
+      .c-m-loc {
+        flex: 0 0 auto;
+        max-width: 112px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .c-m-tail {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+        margin-left: auto;
+      }
+      .c-m-age {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+      .c-actions {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+        gap: 0;
+      }
+      .c-actions .date-open { display: none; }
+      .c-summary { padding: 0 12px 10px 50px; }
+
+      .fold-bar {
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .fold-btn {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+      }
       .support-strip { grid-template-columns: 1fr; }
+      .back-to-top { display: inline-flex; }
+      footer a {
+        padding: 4px 0;
+        display: inline-block;
+      }
     }
   </style>
 </head>
@@ -1364,7 +2065,8 @@
       <div class="top-row">
         <div class="eyebrow">
           <span class="live-dot"></span>
-          <span id="eyebrow-text">Live · Updated daily at 08:30 CET</span>
+          <span class="eyebrow-full" id="eyebrow-text">Live · Updated daily at 08:30 CET</span>
+          <span class="eyebrow-short">08:30 CET</span>
         </div>
         <div class="top-actions">
           <nav class="board-switch" id="board-switch" aria-label="Job board switcher" style="display:none;">
@@ -1380,7 +2082,11 @@
           <h1 id="page-heading">Germany English Internships</h1>
           <p id="page-subtitle">Curated internships &amp; working student roles across Germany — strictly English-speaking, no German required.</p>
         </div>
-        <div class="sub-box">
+        <div class="sub-box" id="sub-box">
+          <button class="sub-mobile-toggle" id="sub-mobile-toggle" type="button" aria-expanded="false">
+            <span>✉ Free Tue &amp; Fri digest</span>
+            <span class="sub-mobile-toggle-cta" id="sub-mobile-cta">Subscribe ▾</span>
+          </button>
           <div class="sub-copy">
             <strong>Free twice-weekly digest</strong>
             <span>Tue &amp; Fri at 08:30 CET · Unsubscribe anytime</span>
@@ -1417,9 +2123,14 @@
           <span class="cnt" id="cnt-flex"></span>
         </button>
 
+        <button class="mobile-filter-btn" id="mobile-filter-btn" type="button" aria-haspopup="dialog" aria-controls="filter-sheet">
+          <span>⚙ Filters</span>
+          <span class="mobile-filter-badge" id="mobile-filter-badge">0</span>
+        </button>
+
         <button class="toggle-pill" id="toggle-saved" type="button" title="View your bookmarked roles (stored locally in your browser)">
           <span id="saved-icon">☆</span>
-          <span>Saved</span>
+          <span class="saved-label">Saved</span>
           <span class="cnt" id="cnt-saved">0</span>
         </button>
       </div>
@@ -1474,6 +2185,7 @@
       </div>
     </div>
 
+    <div id="saved-sync-bar"></div>
     <main id="job-list"></main>
     <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
       <button class="load-more-btn" id="load-more-btn" type="button"></button>
@@ -1521,8 +2233,16 @@
     </footer>
   </div>
 
+  <!-- Mobile Bottom Sheet Filter Drawer -->
+  <div class="sheet-backdrop" id="filter-sheet-backdrop" aria-hidden="true">
+    <div class="sheet-panel" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filters and sort"></div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
   <script>
-    const DATA = {"mode":"students","pro_public":true,"updated":"2026-12-26 08:35","count":78,"other_count":448,"companies_tracked":179,"jobs":[{"id":"adzuna:6020595657","company":"baesh social UG","size":"Startup_SME","title":"Content & Community Marketing Intern: Mandatory Internship - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Create social media content and manage community engagement for a Gen-Z event platform.","url":"https://join.com/companies/baesh/17017158-content-and-community-marketing-intern-mandatory-internship","company_url":"https://join.com/companies/baesh","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:growth-associate-intern-all-genders-munich-340220","company":"Lio","size":"SME","title":"Growth Associate Intern (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Execute outbound and inbound sales outreach to enterprise procurement leaders to generate qualified leads.","url":"https://jobs.ashbyhq.com/lio/02d110a7-4ffa-4234-a451-158971d1b30a","company_url":"https://jobs.ashbyhq.com/lio","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:founders-associate-internship-ceo-office-all-genders-munich-460909","company":"Lio","size":"SME","title":"Founders Associate Internship - CEO Office (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Assist the CEO with strategic projects, go-to-market initiatives, and internal process optimization.","url":"https://jobs.ashbyhq.com/lio/0878198a-6899-4a3c-9558-dedddeac14aa","company_url":"https://jobs.ashbyhq.com/lio","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:founders-associate-internship-coo-office-all-genders-munich-246957","company":"Lio","size":"SME","title":"Founders Associate Internship - COO Office (all genders)","category":"Business","role_type":"Internship","german":"No_German","location":"Munich Office","cities":["Munich"],"summary":"Assist the COO with high-impact operational projects, process optimization, and cross-functional strategic initiatives.","url":"https://jobs.ashbyhq.com/lio/d50849fb-c9e6-441f-b50a-73cdeddf03e1","company_url":"https://jobs.ashbyhq.com/lio","added":"2026-12-25","posted":"2026-12-25"},{"id":"adzuna:6020972952","company":"Henkel","size":"Large","title":"Internship Procurement Strategy & CoE","category":"IT_Automation","role_type":"Internship","german":"German_Plus","location":"Benrath, Düsseldorf","cities":["Düsseldorf"],"summary":"Support digital procurement transformation by optimizing AI tools, improving data quality, and mapping business processes.","url":"https://www.henkel.com/careers","company_url":"https://www.henkel.com/careers","added":"2026-12-25","posted":"2026-12-25"},{"id":"arbeitnow:working-student-it-service-management-governance-regensburg-152371","company":"SGB-SMIT Group","size":"SME","title":"Working student IT Service Management & Governance (m/f/d)","category":"IT_Automation","role_type":"Working_Student","german":"No_German","location":"Regensburg, Bayern, Germany","cities":["Other"],"summary":"Support IT service processes, monitor KPIs, and maintain the ServiceNow platform and CMDB.","url":"https://sgbsmitgroup.recruitee.com/o/working-student-it-service-management-governance-mfd","company_url":"https://sgbsmitgroup.recruitee.com","added":"2026-12-25","posted":"2026-12-24"},{"id":"adzuna:6020091471","company":"Pergolux","size":"Startup_SME","title":"Content Marketing Intern France","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Create and localize French social media content, manage community engagement, and support influencer campaigns for an outdoor living brand.","url":"https://jobs.ashbyhq.com/pergolux/db7c0d16-6ba0-47bf-ab47-0240a672d39f","company_url":"https://jobs.ashbyhq.com/pergolux","added":"2026-12-25","posted":"2026-12-24"},{"id":"adzuna:6018554228","company":"social sweethearts GmbH","size":"Startup_SME","title":"Working Student - Operations (m/f/d)","category":"Analytics","role_type":"Working_Student","german":"German_Plus","location":"Köln, Nordrhein-Westfalen","cities":["Cologne"],"summary":"Test AI tools, analyze web data, and maintain dashboards to automate operational reporting workflows.","url":"https://socialsweethearts.de/jobs","company_url":"https://socialsweethearts.de/jobs","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6017979823","company":"John Deere","size":"Large","title":"Intern Sales & Marketing (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Walldorf, Rhein-Neckar-Kreis","cities":["Other"],"summary":"Support international dealer marketing plans, track campaign progress, and develop lead generation strategies for John Deere.","url":"https://careers.deere.com/careers","company_url":"https://careers.deere.com/careers","added":"2026-12-25","posted":"2026-12-23"},{"id":"arbeitnow:working-student-data-engineering-mlops-munich-363574","company":"TYTAN Technologies GmbH","size":"SME","title":"Working Student – Data Engineering & MLOps (m/f/d)","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Munich, Bayern, Germany","cities":["Munich"],"summary":"Build and test data pipelines, Python tools, and MLOps workflows for autonomous defense systems.","url":"https://tytantechnologiesgmbh.recruitee.com/o/working-student-data-engineering-mlops-mfd","company_url":"https://tytantechnologiesgmbh.recruitee.com","added":"2026-12-25","posted":"2026-12-23"},{"id":"arbeitnow:trade-marketing-intern-berlin-43004","company":"Yepoda","size":"SME","title":"Trade Marketing Intern (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Support retail campaigns, manage point-of-sale orders, and analyze in-store sales performance for a beauty brand.","url":"https://jobs.ashbyhq.com/yepoda/afddd5bb-f220-4e37-914a-b79f0d172ad5","company_url":"https://jobs.ashbyhq.com/yepoda","added":"2026-12-25","posted":"2026-12-23"},{"id":"adzuna:6018628511","company":"Tencent","size":"Large","title":"[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Support cloud supply chain procurement operations, including supplier research, cost analysis, and stakeholder coordination in China.","url":"https://careers.tencent.com/en-us/home.html","company_url":"https://careers.tencent.com/en-us/home.html","added":"2026-12-25","posted":"2026-12-23"},{"id":"greenhouse:8046316003","company":"Celonis","size":"Mid","title":"Strategy & Operations Working Student","category":"Business","role_type":"Working_Student","german":"No_German","location":"Munich, Germany","cities":["Munich"],"summary":"Support EMEA sales strategy, business planning, and performance forecasting for Celonis's GTM team.","url":"https://job-boards.greenhouse.io/celonis/jobs/8046316003?gh_jid=8046316003","company_url":"","added":"2026-12-25","posted":"2026-12-22"},{"id":"greenhouse:5072057101","company":"Flaconi","size":"Mid","title":"Working Student HR Analytics (all genders)","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"Berlin, Berlin, Germany","cities":["Berlin"],"summary":"Produce HR reports, monitor data workflows, and support compensation reviews using Excel and Python.","url":"https://job-boards.eu.greenhouse.io/flaconi/jobs/5072057101?gh_jid=5072057101","company_url":"","added":"2026-12-25","posted":"2026-12-22"},{"id":"ashby:50b938d8-a39e-4e5f-a96e-2dd18473a5d9","company":"Bunch","size":"SME","title":"Operations & Strategy Working Student - Compliance","category":"Business","role_type":"Working_Student","german":"No_German","location":"Berlin; Germany ","cities":["Berlin"],"summary":"Handle monthly regulatory reporting, verify client data, and improve compliance automation tools for fund operations.","url":"https://jobs.ashbyhq.com/bunch/50b938d8-a39e-4e5f-a96e-2dd18473a5d9","company_url":"","added":"2026-12-25","posted":"2026-12-22"},{"id":"greenhouse:8068499003","company":"Celonis","size":"Mid","title":"Working Student - Query Engine / Database Systems","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Munich, Germany","cities":["Munich"],"summary":"Develop and optimize the C++ and Java query engine for a high-performance distributed analytical database.","url":"https://job-boards.greenhouse.io/celonis/jobs/8068499003?gh_jid=8068499003","company_url":"","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017243116","company":"INVERTO GmbH","size":"Mid_Size","title":"Working Student IT Service Desk (f/m/d)","category":"IT_Automation","role_type":"Working_Student","german":"German_Plus","location":"Köln, Nordrhein-Westfalen","cities":["Cologne"],"summary":"Support IT service desk operations and assist with internal IT issues for a global consultancy.","url":"https://inverto.com/en/careers/","company_url":"https://inverto.com/en/careers/","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017444501","company":"Transparent Hiring","size":"Startup_SME","title":"Digital Marketing Intern (Russian speaking) - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support marketing and content initiatives for a relocation agency in a fast-paced environment.","url":"https://join.com/companies/transparent-hiring/17017498-digital-marketing-intern-russian-speaking","company_url":"https://join.com/companies/transparent-hiring","added":"2026-12-25","posted":"2026-12-22"},{"id":"adzuna:6017199112","company":"Usercentrics","size":"Startup_SME","title":"Working Student, Brand and Communications","category":"Event_Planning","role_type":"Working_Student","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Support PR, brand marketing, and internal communications by drafting content, managing media lists, and tracking campaign performance.","url":"https://apply.workable.com/usercentrics/j/C4CD20286A/","company_url":"https://apply.workable.com/usercentrics/","added":"2026-12-25","posted":"2026-12-22"},{"id":"smartrecruiters:744000168219159","company":"Delivery Hero","size":"Large","title":"Intern, Product Operations (Vendor)","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin, de","cities":["Berlin"],"summary":"Coordinate global product launches, track adoption metrics, and manage cross-functional stakeholder communication for vendor tools.","url":"https://jobs.smartrecruiters.com/DeliveryHero/744000168219159","company_url":"","added":"2026-12-25","posted":"2026-12-21"},{"id":"adzuna:6016213460","company":"CEPA Study Abroad/ Terra Education Europe GmbH","size":"Startup_SME","title":"Marketing Intern - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support marketing efforts for a study abroad organization with a focus on community and student engagement.","url":"https://www.terraeducation.com/","company_url":"https://www.terraeducation.com/","added":"2026-12-25","posted":"2026-12-21"},{"id":"adzuna:6012084966","company":"Flybaby GmbH","size":"Startup_SME","title":"Influencer Marketing & Brand- Working Student - In 3 Minuten erfolgreich bewerben","category":"Event_Planning","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Manage influencer partnerships and brand presence across online and offline channels.","url":"https://flybabytoys.com","company_url":"https://flybabytoys.com","added":"2026-12-25","posted":"2026-12-20"},{"id":"adzuna:6012653210","company":"Emma","size":"Mid_Size","title":"Marketing Intern - (French Speaker)","category":"Business","role_type":"Internship","german":"No_German","location":"Frankfurt am Main, Hessen","cities":["Frankfurt"],"summary":"Design and optimize marketing copy, manage project plans, and analyze channel performance for the French market.","url":"https://myemma.com","company_url":"https://myemma.com","added":"2026-12-25","posted":"2026-12-20"},{"id":"adzuna:6010939911","company":"Amazon","size":"Large","title":"Sourcing Recruiter Intern DEU2027","category":"HR","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Source and screen candidates for open roles while managing applicant tracking systems and meeting hiring metrics.","url":"https://www.amazon.jobs/en/jobs/10631942/sourcing-recruiter-intern-deu2027","company_url":"https://www.amazon.jobs/en/","added":"2026-12-25","posted":"2026-12-19"},{"id":"adzuna:6009185169","company":"Ucaneo Biotech GmbH","size":"Startup_SME","title":"Business Intern / Working Student","category":"Business","role_type":"Internship","german":"No_German","location":"Marzahn, Berlin","cities":["Berlin"],"summary":"Assist with business operations, financial reporting, market research, and administrative tasks in a biotech startup.","url":"https://ucaneo.jobs.personio.de/job/1713232","company_url":"https://ucaneo.jobs.personio.de","added":"2026-12-25","posted":"2026-12-18"},{"id":"adzuna:6010115049","company":"Manugy GmbH","size":"Startup_SME","title":"Working Student Software","category":"Software_DevOps","role_type":"Working_Student","german":"German_Plus","location":"Altstadt-Nord, Köln","cities":["Cologne"],"summary":"Develop machine control software and UIs using Python and C# for battery cell manufacturing equipment.","url":"https://www.manugypse.com/en/jobs/","company_url":"https://www.manugypse.com/en/jobs/","added":"2026-12-25","posted":"2026-12-18"},{"id":"adzuna:6008301905","company":"35 COINS","size":"Startup_SME","title":"Internship Social Media & Content Creation","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Create Instagram and TikTok content, assist with photography and video editing, and support social media strategy for a jewelry brand.","url":"https://35coins.shop/","company_url":"https://35coins.shop/","added":"2026-12-25","posted":"2026-12-17"},{"id":"smartrecruiters:744000167425159","company":"Vattenfall","size":"Large","title":"Working Student (f/m/d) in our Business Excellence team","category":"Business","role_type":"Working_Student","german":"No_German","location":"Berlin, de","cities":["Berlin"],"summary":"Support digital transformation, maintain performance dashboards, and manage workflows for the onshore wind business unit.","url":"https://jobs.smartrecruiters.com/Vattenfall/744000167425159","company_url":"","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6006966790","company":"in a nutshell","size":"Startup_SME","title":"Working Student eCommerce (all genders)","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"München, München (Kreis)","cities":["Munich"],"summary":"Manage the kurzgesagt online shop, update product pages, and support digital marketing campaigns across EU and US stores.","url":"https://inanutshellstudio.com","company_url":"https://inanutshellstudio.com","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6006994820","company":"Iberdrola","size":"Large","title":"Accounting & Reporting Working Student France","category":"Analytics","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support French statutory accounting, monthly closings, and financial reporting for renewable energy entities.","url":"https://iberdrola.es","company_url":"https://iberdrola.es","added":"2026-12-25","posted":"2026-12-16"},{"id":"adzuna:6005607179","company":"RWE","size":"Large","title":"Working Student HR & Management Support Functions Controlling d/f/m","category":"HR","role_type":"Working_Student","german":"No_German","location":"Frillendorf, Essen","cities":["Other"],"summary":"Support HR planning, reporting, and financial controlling for the renewable energy business unit.","url":"https://www.rwe.com/karriere-bei-rwe/","company_url":"https://www.rwe.com/karriere-bei-rwe/","added":"2026-12-25","posted":"2026-12-16"},{"id":"ashby:3e2ed6f0-067b-441a-91ba-9305de91b506","company":"Enpal","size":"Mid","title":"Venture Engineering Intern (f/m/x)","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Develop full-stack features using React, TypeScript, and Supabase for Enpal's AI-powered energy platform.","url":"https://jobs.ashbyhq.com/enpal/3e2ed6f0-067b-441a-91ba-9305de91b506","company_url":"","added":"2026-12-25","posted":"2026-12-15"},{"id":"adzuna:6004732907","company":"C & A","size":"Large","title":"Working Student (m/f/d) Digital HR Document Management Solutions","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"Düsseldorf, Nordrhein-Westfalen","cities":["Düsseldorf"],"summary":"Standardize and test HR document templates within the digital HR system for C&A Europe.","url":"https://www.c-and-a.com/en/en/corporate/company/careers","company_url":"https://www.c-and-a.com/en/en/corporate/company/careers","added":"2026-12-25","posted":"2026-12-15"},{"id":"adzuna:6003728263","company":"Miralot","size":"Startup_SME","title":"Working Student Content & Community","category":"Event_Planning","role_type":"Working_Student","german":"No_German","location":"Wedding, Berlin","cities":["Berlin"],"summary":"Manage social media channels and engage with filmmaker communities on Discord and WhatsApp to grow brand awareness.","url":"https://miralotec.com","company_url":"https://miralotec.com","added":"2026-12-25","posted":"2026-12-14"},{"id":"adzuna:6002297955","company":"Amazon","size":"Large","title":"Business Developer Intern - 2027 - 6 months","category":"Business","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.","url":"https://www.amazon.jobs/en/jobs/10544726/business-developer-intern-2027-6-months","company_url":"https://www.amazon.jobs/en/","added":"2026-12-25","posted":"2026-12-13"},{"id":"adzuna:6000835613","company":"Amazon EU SARL ","size":"Large","title":"Business Developer Intern - 2027 - 6 months","category":"Business","role_type":"Internship","german":"No_German","location":"München, München (Kreis)","cities":["Munich"],"summary":"Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.","url":"https://www.amazon.jobs/en/jobs/10544726/business-developer-intern-2027-6-months","company_url":"https://www.amazon.jobs/en/","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000422864","company":"Inverto, a BCG company","size":"Mid_Size","title":"Intern Marketing - Content, Campaigns & Communication (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Create B2B content and support digital marketing campaigns for procurement and supply chain topics.","url":"https://inverto.com/en/careers/","company_url":"https://inverto.com/en/careers/","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000423602","company":"RWE","size":"Large","title":"Business Development Analyst Intern, Flexible Generation, Summer 2027","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Support commercial tracking, customer engagement, and business development for RWE's US flexible generation assets.","url":"https://www.rwe.com/karriere-bei-rwe/","company_url":"https://www.rwe.com/karriere-bei-rwe/","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:6000690663","company":"revel8","size":"Startup_SME","title":"Marketing Intern – Motion Design & Video (all genders)","category":"Event_Planning","role_type":"Internship","german":"No_German","location":"Altstadt-Lehel, München","cities":["Munich"],"summary":"Create motion graphics and edit videos for marketing campaigns and social media content.","url":"https://revel8.jobs.personio.de/job/2930353","company_url":"https://revel8.jobs.personio.de","added":"2026-12-25","posted":"2026-12-12"},{"id":"adzuna:5999987737","company":"Bettermile","size":"Startup_SME","title":"Working Student HR Admin (d/f/m)","category":"HR","role_type":"Working_Student","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Manage onboarding, offboarding, payroll data, and HR compliance processes for a tech startup.","url":"https://jobs.ashbyhq.com/bettermile/fbc17412-b647-4998-b7e4-d8dcf1ace000","company_url":"https://jobs.ashbyhq.com/bettermile","added":"2026-12-25","posted":"2026-12-11"},{"id":"adzuna:5999981751","company":"Inverto","size":"Mid_Size","title":"BST [CGN] Marketing - Intern Marketing PA & CoE (12/26)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Create B2B content, support digital campaigns, and track marketing performance for a global supply chain consultancy.","url":"https://inverto.com/en/careers/","company_url":"https://inverto.com/en/careers/","added":"2026-12-25","posted":"2026-12-11"},{"id":"adzuna:5994938770","company":"Scalable GmbH","size":"Startup_SME","title":"Internship Talent Acquisition (m/f/x)","category":"HR","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Coordinate interviews, manage candidates, publish job ads, maintain ATS, and support university marketing events.","url":"https://scalable.co","company_url":"https://scalable.co","added":"2026-12-25","posted":"2026-12-08"},{"id":"adzuna:5992187341","company":"Textron","size":"Large","title":"Thesis Student / Intern - Data Analytics & AI (m/f/x)","category":"Analytics","role_type":"Internship","german":"No_German","location":"Nordrhein-Westfalen, Deutschland","cities":["Other"],"summary":"Develop data analysis approaches and AI applications to support engineering and program management decisions.","url":"https://careers.textron.com/","company_url":"https://careers.textron.com/","added":"2026-12-25","posted":"2026-12-06"},{"id":"adzuna:5992549498","company":"Kautex","size":"Large","title":"Thesis Student / Intern – Data Analytics & AI (m/f/x)","category":"Analytics","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Develop data analytics and AI solutions to optimize engineering and program management decisions for automotive products.","url":"https://www.kautex-group.com/en/we-are-kautex/we-as-employer/","company_url":"https://www.kautex-group.com/en/we-are-kautex/we-as-employer/","added":"2026-12-25","posted":"2026-12-06"},{"id":"adzuna:5991341770","company":"Henkel","size":"Large","title":"Internship Marketing Fabric Finishers EU","category":"Business","role_type":"Internship","german":"German_Plus","location":"Benrath, Düsseldorf","cities":["Düsseldorf"],"summary":"Develop consumer profiles, new concepts, and packaging ideas for fabric finishers while collaborating with international teams.","url":"https://www.henkel.com/careers","company_url":"https://www.henkel.com/careers","added":"2026-12-25","posted":"2026-12-05"},{"id":"adzuna:5991356070","company":"InterNations","size":"Mid_Size","title":"Online Marketing Intern - SEO","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Research expat needs, create SEO-optimized content using AI, and manage WordPress to drive organic traffic.","url":"https://internations.jobs.personio.de/job/15083","company_url":"https://internations.jobs.personio.de","added":"2026-12-25","posted":"2026-12-05"},{"id":"greenhouse:8145776002","company":"Databricks","size":"Large","title":"Product Management Intern (2027) - Berlin","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"Manage end-to-end feature development for the Databricks platform, collaborating with engineering and design teams.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002","company_url":"","added":"2026-12-25","posted":"2026-12-04"},{"id":"greenhouse:8145800002","company":"Databricks","size":"Large","title":"Product Manager, New Grad (2027) - Berlin","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"New graduate will build and manage end-to-end features for the Databricks data and AI platform.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=8145800002","company_url":"","added":"2026-12-25","posted":"2026-12-04"},{"id":"greenhouse:6866531002","company":"Databricks","size":"Large","title":"Software Engineering Intern (2027 Start) - Berlin","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin, Germany","cities":["Berlin"],"summary":"Build features for the Databricks platform through design, coding, and feedback with a dedicated mentor.","url":"https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002","company_url":"","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5989060548","company":"Lufthansa Technik AG","size":"Large","title":"Internship System Engineering for Business Jets","category":"Software_DevOps","role_type":"Internship","german":"German_Plus","location":"Alsterdorf, Hamburg","cities":["Hamburg"],"summary":"Intern configuring, testing, and automating software systems for business jet cabin management.","url":"https://www.lufthansa-technik.com/en/career","company_url":"https://www.lufthansa-technik.com/en/career","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5989200343","company":"SAS","size":"Large","title":"AI and Analytics Intern-Telco/Utilities - CareerStart@SAS 2027","category":"Analytics","role_type":"Internship","german":"No_German","location":"Frankfurt am Main, Hessen","cities":["Frankfurt"],"summary":"Develop and deliver AI and analytics demos and proofs of concept for telco and utility clients.","url":"https://www.sas.com/en_us/careers.html","company_url":"https://www.sas.com/en_us/careers.html","added":"2026-12-25","posted":"2026-12-04"},{"id":"adzuna:5988275776","company":"Constellr","size":"Startup_SME","title":"Working Student - Tech Project Management","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support cross-functional tech project planning, tracking, and reporting for a space-tech scale-up in Munich.","url":"https://job-boards.eu.greenhouse.io/constellrgmbh/jobs/5056126101","company_url":"https://job-boards.eu.greenhouse.io/constellrgmbh","added":"2026-12-25","posted":"2026-12-03"},{"id":"adzuna:5986483736","company":"Canadian Solar","size":"Large","title":"Working Student, HR & Finance, CFO Office, Energy Storage, Europe (m/f/d) (f/m/d)","category":"HR","role_type":"Working_Student","german":"German_Plus","location":"München, München (Kreis)","cities":["Munich"],"summary":"Support CFO office with finance reporting, budgeting, HR administration, and recruiting coordination.","url":"https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar","company_url":"https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar","added":"2026-12-25","posted":"2026-12-02"},{"id":"adzuna:5986240679","company":"JD.com","size":"Large","title":"JD Young Human Resources Internship","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Support HR operations, hiring, employee engagement, and process improvement within a global e-commerce ecosystem.","url":"https://global.jd.com/careers","company_url":"https://global.jd.com/careers","added":"2026-12-25","posted":"2026-12-02"},{"id":"adzuna:5984648696","company":"Inverto, a BCG company","size":"Mid_Size","title":"Working Student Digital Marketing (f/m/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Bickendorf, Köln","cities":["Cologne"],"summary":"Manage LinkedIn and Google Ads campaigns while building AI-powered reporting dashboards for the digital marketing team.","url":"https://inverto.com/en/careers/","company_url":"https://inverto.com/en/careers/","added":"2026-12-25","posted":"2026-12-01"},{"id":"adzuna:5984988606","company":"constellr","size":"Startup_SME","title":"Working Student - Business Project Management","category":"Business","role_type":"Working_Student","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support cross-functional project planning, tracking, and internal communications for a space tech scale-up.","url":"https://job-boards.eu.greenhouse.io/constellrgmbh/jobs/5054507101","company_url":"https://job-boards.eu.greenhouse.io/constellrgmbh","added":"2026-12-25","posted":"2026-12-01"},{"id":"adzuna:5982736973","company":"InterNations","size":"Mid_Size","title":"Online Marketing Intern — Facebook & Display","category":"Business","role_type":"Internship","german":"No_German","location":"Deutschland","cities":["Other"],"summary":"Create and optimize Facebook and Display ad campaigns while analyzing performance data to drive member acquisition.","url":"https://internations.jobs.personio.de/job/16772","company_url":"https://internations.jobs.personio.de","added":"2026-12-25","posted":"2026-11-29"},{"id":"adzuna:5980918325","company":"Peec AI","size":"Startup_SME","title":"Visiting Analytics Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Berlin, Deutschland","cities":["Berlin"],"summary":"Build a data foundation and analytics platform by integrating business data and creating dashboards for decision-making.","url":"https://jobs.ashbyhq.com/peec/69de4fe6-b416-4a78-9310-252d1adbe141","company_url":"https://jobs.ashbyhq.com/peec","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5980941214","company":"PUMA","size":"Large","title":"Internship Marketing Content Production","category":"Business","role_type":"Internship","german":"German_Plus","location":"Deutschland","cities":["Other"],"summary":"Support video and photo shoots, manage product logistics, and coordinate seasonal asset calendars for sports and motorsport campaigns.","url":"https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma","company_url":"https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5980913597","company":"LuxExperience","size":"Mid_Size","title":"Intern Business & Web Analytics (f/m/d) @MYTHERESA","category":"Analytics","role_type":"Internship","german":"No_German","location":"Aschheim, München (Kreis)","cities":["Munich"],"summary":"Create web shop and app performance reports, dashboards, and KPI analyses using SQL, GA4, and Power BI.","url":"https://luxexperience.eu","company_url":"https://luxexperience.eu","added":"2026-12-25","posted":"2026-11-27"},{"id":"adzuna:5979693584","company":"Bears with Benefits","size":"Startup_SME","title":"Intern Affiliate Marketing – Italy (m/f/d)","category":"Business","role_type":"Internship","german":"No_German","location":"Altstadt-Lehel, München","cities":["Munich"],"summary":"Manage end-to-end affiliate partnerships, including partner onboarding, campaign tracking, and performance reporting for the Italian market.","url":"https://bears-with-benefits.jobs.personio.de/job/2907318","company_url":"https://bears-with-benefits.jobs.personio.de","added":"2026-12-25","posted":"2026-11-26"},{"id":"adzuna:5979953765","company":"LiveEO GmbH","size":"Startup_SME","title":"Field Marketing Intern (f/m/x)","category":"Event_Planning","role_type":"Internship","german":"German_Plus","location":"Kreuzberg, Berlin","cities":["Berlin"],"summary":"Coordinate global trade shows, manage vendor logistics, and support on-site event execution for a satellite analytics startup.","url":"https://liveeo-gmbh.jobs.personio.de/job/2649238","company_url":"https://liveeo-gmbh.jobs.personio.de","added":"2026-12-25","posted":"2026-11-26"},{"id":"personio:2893892","company":"1KOMMA5°","size":"Mid","title":"Working Student Software Engineer - App Growth (m/f/d)","category":"Software_DevOps","role_type":"Working_Student","german":"No_German","location":"Remote","cities":["Remote"],"summary":"Develop Flutter app features and backend pipelines to optimize user growth and conversion.","url":"https://1komma5grad.jobs.personio.de/job/2893892","company_url":"","added":"2026-12-25","posted":"2026-11-18"},{"id":"personio:2880710","company":"Westwing","size":"Mid","title":"Intern Pricing & Retail Performance (all genders)","category":"Analytics","role_type":"Internship","german":"German_Plus","location":"Munich Office","cities":["Munich"],"summary":"Support pricing strategy, competitive benchmarking, and KPI monitoring for European retail markets.","url":"https://westwing.jobs.personio.de/job/2880710","company_url":"","added":"2026-12-25","posted":"2026-11-09"},{"id":"ashby:e8f17427-9dbf-49ae-9401-bcd0f3e13f4a","company":"Taktile","size":"SME","title":"Software Engineer Internship for HPI Students","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"HPI students build backend or frontend features for an AI-driven financial decision platform over 6 months.","url":"https://jobs.ashbyhq.com/taktile/e8f17427-9dbf-49ae-9401-bcd0f3e13f4a","company_url":"","added":"2026-12-25","posted":"2026-10-14"},{"id":"ashby:1aa588aa-e05a-42e0-91e7-5da8f4fa2d87","company":"Bunch","size":"SME","title":"Customer Success Internship (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (Hybrid)","cities":["Hamburg"],"summary":"Support customer success operations, manage investor communications, and drive process improvements for a FinTech startup.","url":"https://jobs.ashbyhq.com/bunch/1aa588aa-e05a-42e0-91e7-5da8f4fa2d87","company_url":"","added":"2026-12-25","posted":"2026-10-09"},{"id":"ashby:bce11078-1da2-4826-a70e-7eccfd702dd1","company":"Taktile","size":"SME","title":"Software Engineer Intern","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"Iasi Office; Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"Intern builds backend services in Python/FastAPI or frontend components in React/TypeScript for an AI-native financial platform.","url":"https://jobs.ashbyhq.com/taktile/bce11078-1da2-4826-a70e-7eccfd702dd1","company_url":"","added":"2026-12-25","posted":"2026-10-07"},{"id":"ashby:ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8","company":"Snowflake","size":"Large","title":"Software Engineer Intern - Berlin (2027)","category":"Software_DevOps","role_type":"Internship","german":"No_German","location":"DE-Berlin-Trion Building","cities":["Berlin"],"summary":"Build enterprise-grade cloud software and distributed systems using C++ and Java.","url":"https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8","company_url":"","added":"2026-12-25","posted":"2026-09-29"},{"id":"ashby:fbf471a9-8c89-4db0-a531-c6ac94ec82aa","company":"Parloa","size":"SME","title":"Founder's Associate Intern","category":"Business","role_type":"Internship","german":"No_German","location":"Berlin","cities":["Berlin"],"summary":"Execute cross-functional strategic projects, conduct research, and support daily operations within the CEO Office.","url":"https://jobs.ashbyhq.com/parloa/fbf471a9-8c89-4db0-a531-c6ac94ec82aa","company_url":"","added":"2026-12-25","posted":"2024-07-03"},{"id":"radancy:46789232128","company":"Webfleet","size":"Large","title":"Internship - Embedded Software Engineer","category":"Software_DevOps","role_type":"Internship","german":"German_Plus","location":"Leipzig, Germany","cities":["Leipzig"],"summary":"Develop embedded firmware in C/C++ and Python test automation for telematics IoT devices.","url":"https://careers.webfleet.com/en/job/leipzig/internship-embedded-software-engineer/3261/46789232128","company_url":"","added":"2026-12-25","posted":"2026-12-25"},{"id":"adzuna:5974338890","company":"Hapag-Lloyd","size":"Large","title":"Intern (m/f/d) Network Controlling Data Engineer","category":"Analytics","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Automate data processes and build Python scripts to support network controlling and partnership settlements.","url":"https://hapag-lloyd.com","company_url":"https://hapag-lloyd.com","added":"2026-12-19","posted":"2026-11-21"},{"id":"smartrecruiters:744000167918906","company":"Eurofins","size":"Large","title":"Working Student (m/f/d) Data Management & International Project Support","category":"Analytics","role_type":"Working_Student","german":"No_German","location":"Hamburg, de (Remote)","cities":["Hamburg","Remote"],"summary":"Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.","url":"https://jobs.smartrecruiters.com/Eurofins/744000167918906","company_url":"","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6009982513","company":"Airbus","size":"Large","title":"Intern (d/f/m) - Aftermarket Procurement for Aerostructure","category":"Business","role_type":"Internship","german":"German_Plus","location":"Finkenwerder, Hamburg","cities":["Hamburg"],"summary":"Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.","url":"https://ag.wd3.myworkdayjobs.com/Airbus","company_url":"https://ag.wd3.myworkdayjobs.com/Airbus","added":"2026-12-18","posted":"2026-12-18"},{"id":"adzuna:6006951120","company":"Eventim Media House","size":"Mid_Size","title":"Working Student Search & Display Marketing (m/f/d)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.","url":"https://careers.eventim.de","company_url":"https://careers.eventim.de","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6006953716","company":"Impossible Founders","size":"Startup_SME","title":"Working Student Marketing (all genders)","category":"Business","role_type":"Working_Student","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Manage LinkedIn, create content, and edit short videos for the company's external communication channels.","url":"https://www.impossible-founders.com/","company_url":"https://www.impossible-founders.com/","added":"2026-12-18","posted":"2026-12-16"},{"id":"adzuna:6002765255","company":"Impossible Cloud","size":"Startup_SME","title":"Strategic Finance Intern - Finance Operations & Automation","category":"Business","role_type":"Internship","german":"No_German","location":"Hamburg, Deutschland","cities":["Hamburg"],"summary":"Support finance operations and automate processes for a B2B cloud infrastructure company.","url":"https://jobs.lever.co/impossiblecloud/e86d42ed-5f78-4ec6-9e70-2b0d63b190a7","company_url":"https://jobs.lever.co/impossiblecloud","added":"2026-12-18","posted":"2026-12-13"},{"id":"ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company":"Taktile","size":"SME","title":"People Ops Intern","category":"HR","role_type":"Internship","german":"German_Plus","location":"Berlin Office  (Hybrid)","cities":["Berlin"],"summary":"Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.","url":"https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018","company_url":"","added":"2026-12-18","posted":"2026-11-04"},{"id":"ashby:287c0239-776d-4f48-b41d-fc88cd11bd25","company":"Plancraft","size":"SME","title":"Intern GTM AI Growth Development (f/m/d)","category":"Business","role_type":"Internship","german":"German_Plus","location":"Hamburg (hybrid); Hamburg (hybrid)","cities":["Hamburg"],"summary":"Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.","url":"https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25","company_url":"","added":"2026-12-18","posted":"2026-10-13"}]};
+    const DATA = {"mode": "students", "pro_public": true, "updated": "2026-12-26 08:35", "count": 78, "other_count": 448, "companies_tracked": 179, "jobs": [{"id": "adzuna:6020595657", "company": "baesh social UG", "size": "Startup_SME", "title": "Content & Community Marketing Intern: Mandatory Internship - In 3 Minuten erfolgreich bewerben", "category": "Event_Planning", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Create social media content and manage community engagement for a Gen-Z event platform.", "url": "https://join.com/companies/baesh/17017158-content-and-community-marketing-intern-mandatory-internship", "company_url": "https://join.com/companies/baesh", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "arbeitnow:growth-associate-intern-all-genders-munich-340220", "company": "Lio", "size": "SME", "title": "Growth Associate Intern (all genders)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Munich Office", "cities": ["Munich"], "summary": "Execute outbound and inbound sales outreach to enterprise procurement leaders to generate qualified leads.", "url": "https://jobs.ashbyhq.com/lio/02d110a7-4ffa-4234-a451-158971d1b30a", "company_url": "https://jobs.ashbyhq.com/lio", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "arbeitnow:founders-associate-internship-ceo-office-all-genders-munich-460909", "company": "Lio", "size": "SME", "title": "Founders Associate Internship - CEO Office (all genders)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Munich Office", "cities": ["Munich"], "summary": "Assist the CEO with strategic projects, go-to-market initiatives, and internal process optimization.", "url": "https://jobs.ashbyhq.com/lio/0878198a-6899-4a3c-9558-dedddeac14aa", "company_url": "https://jobs.ashbyhq.com/lio", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "arbeitnow:founders-associate-internship-coo-office-all-genders-munich-246957", "company": "Lio", "size": "SME", "title": "Founders Associate Internship - COO Office (all genders)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Munich Office", "cities": ["Munich"], "summary": "Assist the COO with high-impact operational projects, process optimization, and cross-functional strategic initiatives.", "url": "https://jobs.ashbyhq.com/lio/d50849fb-c9e6-441f-b50a-73cdeddf03e1", "company_url": "https://jobs.ashbyhq.com/lio", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "adzuna:6020972952", "company": "Henkel", "size": "Large", "title": "Internship Procurement Strategy & CoE", "category": "IT_Automation", "role_type": "Internship", "german": "German_Plus", "location": "Benrath, Düsseldorf", "cities": ["Düsseldorf"], "summary": "Support digital procurement transformation by optimizing AI tools, improving data quality, and mapping business processes.", "url": "https://www.henkel.com/careers", "company_url": "https://www.henkel.com/careers", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "arbeitnow:working-student-it-service-management-governance-regensburg-152371", "company": "SGB-SMIT Group", "size": "SME", "title": "Working student IT Service Management & Governance (m/f/d)", "category": "IT_Automation", "role_type": "Working_Student", "german": "No_German", "location": "Regensburg, Bayern, Germany", "cities": ["Other"], "summary": "Support IT service processes, monitor KPIs, and maintain the ServiceNow platform and CMDB.", "url": "https://sgbsmitgroup.recruitee.com/o/working-student-it-service-management-governance-mfd", "company_url": "https://sgbsmitgroup.recruitee.com", "added": "2026-12-25", "posted": "2026-12-24"}, {"id": "adzuna:6020091471", "company": "Pergolux", "size": "Startup_SME", "title": "Content Marketing Intern France", "category": "Event_Planning", "role_type": "Internship", "german": "No_German", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Create and localize French social media content, manage community engagement, and support influencer campaigns for an outdoor living brand.", "url": "https://jobs.ashbyhq.com/pergolux/db7c0d16-6ba0-47bf-ab47-0240a672d39f", "company_url": "https://jobs.ashbyhq.com/pergolux", "added": "2026-12-25", "posted": "2026-12-24"}, {"id": "adzuna:6018554228", "company": "social sweethearts GmbH", "size": "Startup_SME", "title": "Working Student - Operations (m/f/d)", "category": "Analytics", "role_type": "Working_Student", "german": "German_Plus", "location": "Köln, Nordrhein-Westfalen", "cities": ["Cologne"], "summary": "Test AI tools, analyze web data, and maintain dashboards to automate operational reporting workflows.", "url": "https://socialsweethearts.de/jobs", "company_url": "https://socialsweethearts.de/jobs", "added": "2026-12-25", "posted": "2026-12-23"}, {"id": "adzuna:6017979823", "company": "John Deere", "size": "Large", "title": "Intern Sales & Marketing (m/f/d)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Walldorf, Rhein-Neckar-Kreis", "cities": ["Other"], "summary": "Support international dealer marketing plans, track campaign progress, and develop lead generation strategies for John Deere.", "url": "https://careers.deere.com/careers", "company_url": "https://careers.deere.com/careers", "added": "2026-12-25", "posted": "2026-12-23"}, {"id": "arbeitnow:working-student-data-engineering-mlops-munich-363574", "company": "TYTAN Technologies GmbH", "size": "SME", "title": "Working Student – Data Engineering & MLOps (m/f/d)", "category": "Software_DevOps", "role_type": "Working_Student", "german": "German_Plus", "location": "Munich, Bayern, Germany", "cities": ["Munich"], "summary": "Build and test data pipelines, Python tools, and MLOps workflows for autonomous defense systems.", "url": "https://tytantechnologiesgmbh.recruitee.com/o/working-student-data-engineering-mlops-mfd", "company_url": "https://tytantechnologiesgmbh.recruitee.com", "added": "2026-12-25", "posted": "2026-12-23"}, {"id": "arbeitnow:trade-marketing-intern-berlin-43004", "company": "Yepoda", "size": "SME", "title": "Trade Marketing Intern (m/f/d)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Berlin", "cities": ["Berlin"], "summary": "Support retail campaigns, manage point-of-sale orders, and analyze in-store sales performance for a beauty brand.", "url": "https://jobs.ashbyhq.com/yepoda/afddd5bb-f220-4e37-914a-b79f0d172ad5", "company_url": "https://jobs.ashbyhq.com/yepoda", "added": "2026-12-25", "posted": "2026-12-23"}, {"id": "adzuna:6018628511", "company": "Tencent", "size": "Large", "title": "[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Support cloud supply chain procurement operations, including supplier research, cost analysis, and stakeholder coordination in China.", "url": "https://careers.tencent.com/en-us/home.html", "company_url": "https://careers.tencent.com/en-us/home.html", "added": "2026-12-25", "posted": "2026-12-23"}, {"id": "greenhouse:8046316003", "company": "Celonis", "size": "Mid", "title": "Strategy & Operations Working Student", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Munich, Germany", "cities": ["Munich"], "summary": "Support EMEA sales strategy, business planning, and performance forecasting for Celonis's GTM team.", "url": "https://job-boards.greenhouse.io/celonis/jobs/8046316003?gh_jid=8046316003", "company_url": "", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "greenhouse:5072057101", "company": "Flaconi", "size": "Mid", "title": "Working Student HR Analytics (all genders)", "category": "HR", "role_type": "Working_Student", "german": "German_Plus", "location": "Berlin, Berlin, Germany", "cities": ["Berlin"], "summary": "Produce HR reports, monitor data workflows, and support compensation reviews using Excel and Python.", "url": "https://job-boards.eu.greenhouse.io/flaconi/jobs/5072057101?gh_jid=5072057101", "company_url": "", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "ashby:50b938d8-a39e-4e5f-a96e-2dd18473a5d9", "company": "Bunch", "size": "SME", "title": "Operations & Strategy Working Student - Compliance", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Berlin; Germany ", "cities": ["Berlin"], "summary": "Handle monthly regulatory reporting, verify client data, and improve compliance automation tools for fund operations.", "url": "https://jobs.ashbyhq.com/bunch/50b938d8-a39e-4e5f-a96e-2dd18473a5d9", "company_url": "", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "greenhouse:8068499003", "company": "Celonis", "size": "Mid", "title": "Working Student - Query Engine / Database Systems", "category": "Software_DevOps", "role_type": "Working_Student", "german": "German_Plus", "location": "Munich, Germany", "cities": ["Munich"], "summary": "Develop and optimize the C++ and Java query engine for a high-performance distributed analytical database.", "url": "https://job-boards.greenhouse.io/celonis/jobs/8068499003?gh_jid=8068499003", "company_url": "", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "adzuna:6017243116", "company": "INVERTO GmbH", "size": "Mid_Size", "title": "Working Student IT Service Desk (f/m/d)", "category": "IT_Automation", "role_type": "Working_Student", "german": "German_Plus", "location": "Köln, Nordrhein-Westfalen", "cities": ["Cologne"], "summary": "Support IT service desk operations and assist with internal IT issues for a global consultancy.", "url": "https://inverto.com/en/careers/", "company_url": "https://inverto.com/en/careers/", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "adzuna:6017444501", "company": "Transparent Hiring", "size": "Startup_SME", "title": "Digital Marketing Intern (Russian speaking) - In 3 Minuten erfolgreich bewerben", "category": "Event_Planning", "role_type": "Internship", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support marketing and content initiatives for a relocation agency in a fast-paced environment.", "url": "https://join.com/companies/transparent-hiring/17017498-digital-marketing-intern-russian-speaking", "company_url": "https://join.com/companies/transparent-hiring", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "adzuna:6017199112", "company": "Usercentrics", "size": "Startup_SME", "title": "Working Student, Brand and Communications", "category": "Event_Planning", "role_type": "Working_Student", "german": "No_German", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Support PR, brand marketing, and internal communications by drafting content, managing media lists, and tracking campaign performance.", "url": "https://apply.workable.com/usercentrics/j/C4CD20286A/", "company_url": "https://apply.workable.com/usercentrics/", "added": "2026-12-25", "posted": "2026-12-22"}, {"id": "smartrecruiters:744000168219159", "company": "Delivery Hero", "size": "Large", "title": "Intern, Product Operations (Vendor)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Berlin, de", "cities": ["Berlin"], "summary": "Coordinate global product launches, track adoption metrics, and manage cross-functional stakeholder communication for vendor tools.", "url": "https://jobs.smartrecruiters.com/DeliveryHero/744000168219159", "company_url": "", "added": "2026-12-25", "posted": "2026-12-21"}, {"id": "adzuna:6016213460", "company": "CEPA Study Abroad/ Terra Education Europe GmbH", "size": "Startup_SME", "title": "Marketing Intern - In 3 Minuten erfolgreich bewerben", "category": "Event_Planning", "role_type": "Internship", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support marketing efforts for a study abroad organization with a focus on community and student engagement.", "url": "https://www.terraeducation.com/", "company_url": "https://www.terraeducation.com/", "added": "2026-12-25", "posted": "2026-12-21"}, {"id": "adzuna:6012084966", "company": "Flybaby GmbH", "size": "Startup_SME", "title": "Influencer Marketing & Brand- Working Student - In 3 Minuten erfolgreich bewerben", "category": "Event_Planning", "role_type": "Working_Student", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Manage influencer partnerships and brand presence across online and offline channels.", "url": "https://flybabytoys.com", "company_url": "https://flybabytoys.com", "added": "2026-12-25", "posted": "2026-12-20"}, {"id": "adzuna:6012653210", "company": "Emma", "size": "Mid_Size", "title": "Marketing Intern - (French Speaker)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Frankfurt am Main, Hessen", "cities": ["Frankfurt"], "summary": "Design and optimize marketing copy, manage project plans, and analyze channel performance for the French market.", "url": "https://myemma.com", "company_url": "https://myemma.com", "added": "2026-12-25", "posted": "2026-12-20"}, {"id": "adzuna:6010939911", "company": "Amazon", "size": "Large", "title": "Sourcing Recruiter Intern DEU2027", "category": "HR", "role_type": "Internship", "german": "No_German", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Source and screen candidates for open roles while managing applicant tracking systems and meeting hiring metrics.", "url": "https://www.amazon.jobs/en/jobs/10631942/sourcing-recruiter-intern-deu2027", "company_url": "https://www.amazon.jobs/en/", "added": "2026-12-25", "posted": "2026-12-19"}, {"id": "adzuna:6009185169", "company": "Ucaneo Biotech GmbH", "size": "Startup_SME", "title": "Business Intern / Working Student", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Marzahn, Berlin", "cities": ["Berlin"], "summary": "Assist with business operations, financial reporting, market research, and administrative tasks in a biotech startup.", "url": "https://ucaneo.jobs.personio.de/job/1713232", "company_url": "https://ucaneo.jobs.personio.de", "added": "2026-12-25", "posted": "2026-12-18"}, {"id": "adzuna:6010115049", "company": "Manugy GmbH", "size": "Startup_SME", "title": "Working Student Software", "category": "Software_DevOps", "role_type": "Working_Student", "german": "German_Plus", "location": "Altstadt-Nord, Köln", "cities": ["Cologne"], "summary": "Develop machine control software and UIs using Python and C# for battery cell manufacturing equipment.", "url": "https://www.manugypse.com/en/jobs/", "company_url": "https://www.manugypse.com/en/jobs/", "added": "2026-12-25", "posted": "2026-12-18"}, {"id": "adzuna:6008301905", "company": "35 COINS", "size": "Startup_SME", "title": "Internship Social Media & Content Creation", "category": "Event_Planning", "role_type": "Internship", "german": "No_German", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Create Instagram and TikTok content, assist with photography and video editing, and support social media strategy for a jewelry brand.", "url": "https://35coins.shop/", "company_url": "https://35coins.shop/", "added": "2026-12-25", "posted": "2026-12-17"}, {"id": "smartrecruiters:744000167425159", "company": "Vattenfall", "size": "Large", "title": "Working Student (f/m/d) in our Business Excellence team", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Berlin, de", "cities": ["Berlin"], "summary": "Support digital transformation, maintain performance dashboards, and manage workflows for the onshore wind business unit.", "url": "https://jobs.smartrecruiters.com/Vattenfall/744000167425159", "company_url": "", "added": "2026-12-25", "posted": "2026-12-16"}, {"id": "adzuna:6006966790", "company": "in a nutshell", "size": "Startup_SME", "title": "Working Student eCommerce (all genders)", "category": "Business", "role_type": "Working_Student", "german": "German_Plus", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Manage the kurzgesagt online shop, update product pages, and support digital marketing campaigns across EU and US stores.", "url": "https://inanutshellstudio.com", "company_url": "https://inanutshellstudio.com", "added": "2026-12-25", "posted": "2026-12-16"}, {"id": "adzuna:6006994820", "company": "Iberdrola", "size": "Large", "title": "Accounting & Reporting Working Student France", "category": "Analytics", "role_type": "Working_Student", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support French statutory accounting, monthly closings, and financial reporting for renewable energy entities.", "url": "https://iberdrola.es", "company_url": "https://iberdrola.es", "added": "2026-12-25", "posted": "2026-12-16"}, {"id": "adzuna:6005607179", "company": "RWE", "size": "Large", "title": "Working Student HR & Management Support Functions Controlling d/f/m", "category": "HR", "role_type": "Working_Student", "german": "No_German", "location": "Frillendorf, Essen", "cities": ["Other"], "summary": "Support HR planning, reporting, and financial controlling for the renewable energy business unit.", "url": "https://www.rwe.com/karriere-bei-rwe/", "company_url": "https://www.rwe.com/karriere-bei-rwe/", "added": "2026-12-25", "posted": "2026-12-16"}, {"id": "ashby:3e2ed6f0-067b-441a-91ba-9305de91b506", "company": "Enpal", "size": "Mid", "title": "Venture Engineering Intern (f/m/x)", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "Berlin", "cities": ["Berlin"], "summary": "Develop full-stack features using React, TypeScript, and Supabase for Enpal's AI-powered energy platform.", "url": "https://jobs.ashbyhq.com/enpal/3e2ed6f0-067b-441a-91ba-9305de91b506", "company_url": "", "added": "2026-12-25", "posted": "2026-12-15"}, {"id": "adzuna:6004732907", "company": "C & A", "size": "Large", "title": "Working Student (m/f/d) Digital HR Document Management Solutions", "category": "HR", "role_type": "Working_Student", "german": "German_Plus", "location": "Düsseldorf, Nordrhein-Westfalen", "cities": ["Düsseldorf"], "summary": "Standardize and test HR document templates within the digital HR system for C&A Europe.", "url": "https://www.c-and-a.com/en/en/corporate/company/careers", "company_url": "https://www.c-and-a.com/en/en/corporate/company/careers", "added": "2026-12-25", "posted": "2026-12-15"}, {"id": "adzuna:6003728263", "company": "Miralot", "size": "Startup_SME", "title": "Working Student Content & Community", "category": "Event_Planning", "role_type": "Working_Student", "german": "No_German", "location": "Wedding, Berlin", "cities": ["Berlin"], "summary": "Manage social media channels and engage with filmmaker communities on Discord and WhatsApp to grow brand awareness.", "url": "https://miralotec.com", "company_url": "https://miralotec.com", "added": "2026-12-25", "posted": "2026-12-14"}, {"id": "adzuna:6002297955", "company": "Amazon", "size": "Large", "title": "Business Developer Intern - 2027 - 6 months", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.", "url": "https://www.amazon.jobs/en/jobs/10544726/business-developer-intern-2027-6-months", "company_url": "https://www.amazon.jobs/en/", "added": "2026-12-25", "posted": "2026-12-13"}, {"id": "adzuna:6000835613", "company": "Amazon EU SARL ", "size": "Large", "title": "Business Developer Intern - 2027 - 6 months", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Develop new service pipelines, gather customer insights, and manage partner relationships for a new Amazon launch.", "url": "https://www.amazon.jobs/en/jobs/10544726/business-developer-intern-2027-6-months", "company_url": "https://www.amazon.jobs/en/", "added": "2026-12-25", "posted": "2026-12-12"}, {"id": "adzuna:6000422864", "company": "Inverto, a BCG company", "size": "Mid_Size", "title": "Intern Marketing - Content, Campaigns & Communication (f/m/d)", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Bickendorf, Köln", "cities": ["Cologne"], "summary": "Create B2B content and support digital marketing campaigns for procurement and supply chain topics.", "url": "https://inverto.com/en/careers/", "company_url": "https://inverto.com/en/careers/", "added": "2026-12-25", "posted": "2026-12-12"}, {"id": "adzuna:6000423602", "company": "RWE", "size": "Large", "title": "Business Development Analyst Intern, Flexible Generation, Summer 2027", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Support commercial tracking, customer engagement, and business development for RWE's US flexible generation assets.", "url": "https://www.rwe.com/karriere-bei-rwe/", "company_url": "https://www.rwe.com/karriere-bei-rwe/", "added": "2026-12-25", "posted": "2026-12-12"}, {"id": "adzuna:6000690663", "company": "revel8", "size": "Startup_SME", "title": "Marketing Intern – Motion Design & Video (all genders)", "category": "Event_Planning", "role_type": "Internship", "german": "No_German", "location": "Altstadt-Lehel, München", "cities": ["Munich"], "summary": "Create motion graphics and edit videos for marketing campaigns and social media content.", "url": "https://revel8.jobs.personio.de/job/2930353", "company_url": "https://revel8.jobs.personio.de", "added": "2026-12-25", "posted": "2026-12-12"}, {"id": "adzuna:5999987737", "company": "Bettermile", "size": "Startup_SME", "title": "Working Student HR Admin (d/f/m)", "category": "HR", "role_type": "Working_Student", "german": "No_German", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Manage onboarding, offboarding, payroll data, and HR compliance processes for a tech startup.", "url": "https://jobs.ashbyhq.com/bettermile/fbc17412-b647-4998-b7e4-d8dcf1ace000", "company_url": "https://jobs.ashbyhq.com/bettermile", "added": "2026-12-25", "posted": "2026-12-11"}, {"id": "adzuna:5999981751", "company": "Inverto", "size": "Mid_Size", "title": "BST [CGN] Marketing - Intern Marketing PA & CoE (12/26)", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Bickendorf, Köln", "cities": ["Cologne"], "summary": "Create B2B content, support digital campaigns, and track marketing performance for a global supply chain consultancy.", "url": "https://inverto.com/en/careers/", "company_url": "https://inverto.com/en/careers/", "added": "2026-12-25", "posted": "2026-12-11"}, {"id": "adzuna:5994938770", "company": "Scalable GmbH", "size": "Startup_SME", "title": "Internship Talent Acquisition (m/f/x)", "category": "HR", "role_type": "Internship", "german": "No_German", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Coordinate interviews, manage candidates, publish job ads, maintain ATS, and support university marketing events.", "url": "https://scalable.co", "company_url": "https://scalable.co", "added": "2026-12-25", "posted": "2026-12-08"}, {"id": "adzuna:5992187341", "company": "Textron", "size": "Large", "title": "Thesis Student / Intern - Data Analytics & AI (m/f/x)", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Nordrhein-Westfalen, Deutschland", "cities": ["Other"], "summary": "Develop data analysis approaches and AI applications to support engineering and program management decisions.", "url": "https://careers.textron.com/", "company_url": "https://careers.textron.com/", "added": "2026-12-25", "posted": "2026-12-06"}, {"id": "adzuna:5992549498", "company": "Kautex", "size": "Large", "title": "Thesis Student / Intern – Data Analytics & AI (m/f/x)", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Develop data analytics and AI solutions to optimize engineering and program management decisions for automotive products.", "url": "https://www.kautex-group.com/en/we-are-kautex/we-as-employer/", "company_url": "https://www.kautex-group.com/en/we-are-kautex/we-as-employer/", "added": "2026-12-25", "posted": "2026-12-06"}, {"id": "adzuna:5991341770", "company": "Henkel", "size": "Large", "title": "Internship Marketing Fabric Finishers EU", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Benrath, Düsseldorf", "cities": ["Düsseldorf"], "summary": "Develop consumer profiles, new concepts, and packaging ideas for fabric finishers while collaborating with international teams.", "url": "https://www.henkel.com/careers", "company_url": "https://www.henkel.com/careers", "added": "2026-12-25", "posted": "2026-12-05"}, {"id": "adzuna:5991356070", "company": "InterNations", "size": "Mid_Size", "title": "Online Marketing Intern - SEO", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Research expat needs, create SEO-optimized content using AI, and manage WordPress to drive organic traffic.", "url": "https://internations.jobs.personio.de/job/15083", "company_url": "https://internations.jobs.personio.de", "added": "2026-12-25", "posted": "2026-12-05"}, {"id": "greenhouse:8145776002", "company": "Databricks", "size": "Large", "title": "Product Management Intern (2027) - Berlin", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Berlin, Germany", "cities": ["Berlin"], "summary": "Manage end-to-end feature development for the Databricks platform, collaborating with engineering and design teams.", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002", "company_url": "", "added": "2026-12-25", "posted": "2026-12-04"}, {"id": "greenhouse:8145800002", "company": "Databricks", "size": "Large", "title": "Product Manager, New Grad (2027) - Berlin", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "Berlin, Germany", "cities": ["Berlin"], "summary": "New graduate will build and manage end-to-end features for the Databricks data and AI platform.", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8145800002", "company_url": "", "added": "2026-12-25", "posted": "2026-12-04"}, {"id": "greenhouse:6866531002", "company": "Databricks", "size": "Large", "title": "Software Engineering Intern (2027 Start) - Berlin", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "Berlin, Germany", "cities": ["Berlin"], "summary": "Build features for the Databricks platform through design, coding, and feedback with a dedicated mentor.", "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002", "company_url": "", "added": "2026-12-25", "posted": "2026-12-04"}, {"id": "adzuna:5989060548", "company": "Lufthansa Technik AG", "size": "Large", "title": "Internship System Engineering for Business Jets", "category": "Software_DevOps", "role_type": "Internship", "german": "German_Plus", "location": "Alsterdorf, Hamburg", "cities": ["Hamburg"], "summary": "Intern configuring, testing, and automating software systems for business jet cabin management.", "url": "https://www.lufthansa-technik.com/en/career", "company_url": "https://www.lufthansa-technik.com/en/career", "added": "2026-12-25", "posted": "2026-12-04"}, {"id": "adzuna:5989200343", "company": "SAS", "size": "Large", "title": "AI and Analytics Intern-Telco/Utilities - CareerStart@SAS 2027", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Frankfurt am Main, Hessen", "cities": ["Frankfurt"], "summary": "Develop and deliver AI and analytics demos and proofs of concept for telco and utility clients.", "url": "https://www.sas.com/en_us/careers.html", "company_url": "https://www.sas.com/en_us/careers.html", "added": "2026-12-25", "posted": "2026-12-04"}, {"id": "adzuna:5988275776", "company": "Constellr", "size": "Startup_SME", "title": "Working Student - Tech Project Management", "category": "Business", "role_type": "Working_Student", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support cross-functional tech project planning, tracking, and reporting for a space-tech scale-up in Munich.", "url": "https://job-boards.eu.greenhouse.io/constellrgmbh/jobs/5056126101", "company_url": "https://job-boards.eu.greenhouse.io/constellrgmbh", "added": "2026-12-25", "posted": "2026-12-03"}, {"id": "adzuna:5986483736", "company": "Canadian Solar", "size": "Large", "title": "Working Student, HR & Finance, CFO Office, Energy Storage, Europe (m/f/d) (f/m/d)", "category": "HR", "role_type": "Working_Student", "german": "German_Plus", "location": "München, München (Kreis)", "cities": ["Munich"], "summary": "Support CFO office with finance reporting, budgeting, HR administration, and recruiting coordination.", "url": "https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar", "company_url": "https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar", "added": "2026-12-25", "posted": "2026-12-02"}, {"id": "adzuna:5986240679", "company": "JD.com", "size": "Large", "title": "JD Young Human Resources Internship", "category": "HR", "role_type": "Internship", "german": "German_Plus", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Support HR operations, hiring, employee engagement, and process improvement within a global e-commerce ecosystem.", "url": "https://global.jd.com/careers", "company_url": "https://global.jd.com/careers", "added": "2026-12-25", "posted": "2026-12-02"}, {"id": "adzuna:5984648696", "company": "Inverto, a BCG company", "size": "Mid_Size", "title": "Working Student Digital Marketing (f/m/d)", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Bickendorf, Köln", "cities": ["Cologne"], "summary": "Manage LinkedIn and Google Ads campaigns while building AI-powered reporting dashboards for the digital marketing team.", "url": "https://inverto.com/en/careers/", "company_url": "https://inverto.com/en/careers/", "added": "2026-12-25", "posted": "2026-12-01"}, {"id": "adzuna:5984988606", "company": "constellr", "size": "Startup_SME", "title": "Working Student - Business Project Management", "category": "Business", "role_type": "Working_Student", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support cross-functional project planning, tracking, and internal communications for a space tech scale-up.", "url": "https://job-boards.eu.greenhouse.io/constellrgmbh/jobs/5054507101", "company_url": "https://job-boards.eu.greenhouse.io/constellrgmbh", "added": "2026-12-25", "posted": "2026-12-01"}, {"id": "adzuna:5982736973", "company": "InterNations", "size": "Mid_Size", "title": "Online Marketing Intern — Facebook & Display", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Deutschland", "cities": ["Other"], "summary": "Create and optimize Facebook and Display ad campaigns while analyzing performance data to drive member acquisition.", "url": "https://internations.jobs.personio.de/job/16772", "company_url": "https://internations.jobs.personio.de", "added": "2026-12-25", "posted": "2026-11-29"}, {"id": "adzuna:5980918325", "company": "Peec AI", "size": "Startup_SME", "title": "Visiting Analytics Engineer", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Berlin, Deutschland", "cities": ["Berlin"], "summary": "Build a data foundation and analytics platform by integrating business data and creating dashboards for decision-making.", "url": "https://jobs.ashbyhq.com/peec/69de4fe6-b416-4a78-9310-252d1adbe141", "company_url": "https://jobs.ashbyhq.com/peec", "added": "2026-12-25", "posted": "2026-11-27"}, {"id": "adzuna:5980941214", "company": "PUMA", "size": "Large", "title": "Internship Marketing Content Production", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Deutschland", "cities": ["Other"], "summary": "Support video and photo shoots, manage product logistics, and coordinate seasonal asset calendars for sports and motorsport campaigns.", "url": "https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma", "company_url": "https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma", "added": "2026-12-25", "posted": "2026-11-27"}, {"id": "adzuna:5980913597", "company": "LuxExperience", "size": "Mid_Size", "title": "Intern Business & Web Analytics (f/m/d) @MYTHERESA", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Aschheim, München (Kreis)", "cities": ["Munich"], "summary": "Create web shop and app performance reports, dashboards, and KPI analyses using SQL, GA4, and Power BI.", "url": "https://luxexperience.eu", "company_url": "https://luxexperience.eu", "added": "2026-12-25", "posted": "2026-11-27"}, {"id": "adzuna:5979693584", "company": "Bears with Benefits", "size": "Startup_SME", "title": "Intern Affiliate Marketing – Italy (m/f/d)", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Altstadt-Lehel, München", "cities": ["Munich"], "summary": "Manage end-to-end affiliate partnerships, including partner onboarding, campaign tracking, and performance reporting for the Italian market.", "url": "https://bears-with-benefits.jobs.personio.de/job/2907318", "company_url": "https://bears-with-benefits.jobs.personio.de", "added": "2026-12-25", "posted": "2026-11-26"}, {"id": "adzuna:5979953765", "company": "LiveEO GmbH", "size": "Startup_SME", "title": "Field Marketing Intern (f/m/x)", "category": "Event_Planning", "role_type": "Internship", "german": "German_Plus", "location": "Kreuzberg, Berlin", "cities": ["Berlin"], "summary": "Coordinate global trade shows, manage vendor logistics, and support on-site event execution for a satellite analytics startup.", "url": "https://liveeo-gmbh.jobs.personio.de/job/2649238", "company_url": "https://liveeo-gmbh.jobs.personio.de", "added": "2026-12-25", "posted": "2026-11-26"}, {"id": "personio:2893892", "company": "1KOMMA5°", "size": "Mid", "title": "Working Student Software Engineer - App Growth (m/f/d)", "category": "Software_DevOps", "role_type": "Working_Student", "german": "No_German", "location": "Remote", "cities": ["Remote"], "summary": "Develop Flutter app features and backend pipelines to optimize user growth and conversion.", "url": "https://1komma5grad.jobs.personio.de/job/2893892", "company_url": "", "added": "2026-12-25", "posted": "2026-11-18"}, {"id": "personio:2880710", "company": "Westwing", "size": "Mid", "title": "Intern Pricing & Retail Performance (all genders)", "category": "Analytics", "role_type": "Internship", "german": "German_Plus", "location": "Munich Office", "cities": ["Munich"], "summary": "Support pricing strategy, competitive benchmarking, and KPI monitoring for European retail markets.", "url": "https://westwing.jobs.personio.de/job/2880710", "company_url": "", "added": "2026-12-25", "posted": "2026-11-09"}, {"id": "ashby:e8f17427-9dbf-49ae-9401-bcd0f3e13f4a", "company": "Taktile", "size": "SME", "title": "Software Engineer Internship for HPI Students", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "Berlin Office  (Hybrid)", "cities": ["Berlin"], "summary": "HPI students build backend or frontend features for an AI-driven financial decision platform over 6 months.", "url": "https://jobs.ashbyhq.com/taktile/e8f17427-9dbf-49ae-9401-bcd0f3e13f4a", "company_url": "", "added": "2026-12-25", "posted": "2026-10-14"}, {"id": "ashby:1aa588aa-e05a-42e0-91e7-5da8f4fa2d87", "company": "Bunch", "size": "SME", "title": "Customer Success Internship (f/m/d)", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Hamburg (Hybrid)", "cities": ["Hamburg"], "summary": "Support customer success operations, manage investor communications, and drive process improvements for a FinTech startup.", "url": "https://jobs.ashbyhq.com/bunch/1aa588aa-e05a-42e0-91e7-5da8f4fa2d87", "company_url": "", "added": "2026-12-25", "posted": "2026-10-09"}, {"id": "ashby:bce11078-1da2-4826-a70e-7eccfd702dd1", "company": "Taktile", "size": "SME", "title": "Software Engineer Intern", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "Iasi Office; Berlin Office  (Hybrid)", "cities": ["Berlin"], "summary": "Intern builds backend services in Python/FastAPI or frontend components in React/TypeScript for an AI-native financial platform.", "url": "https://jobs.ashbyhq.com/taktile/bce11078-1da2-4826-a70e-7eccfd702dd1", "company_url": "", "added": "2026-12-25", "posted": "2026-10-07"}, {"id": "ashby:ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8", "company": "Snowflake", "size": "Large", "title": "Software Engineer Intern - Berlin (2027)", "category": "Software_DevOps", "role_type": "Internship", "german": "No_German", "location": "DE-Berlin-Trion Building", "cities": ["Berlin"], "summary": "Build enterprise-grade cloud software and distributed systems using C++ and Java.", "url": "https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8", "company_url": "", "added": "2026-12-25", "posted": "2026-09-29"}, {"id": "ashby:fbf471a9-8c89-4db0-a531-c6ac94ec82aa", "company": "Parloa", "size": "SME", "title": "Founder's Associate Intern", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Berlin", "cities": ["Berlin"], "summary": "Execute cross-functional strategic projects, conduct research, and support daily operations within the CEO Office.", "url": "https://jobs.ashbyhq.com/parloa/fbf471a9-8c89-4db0-a531-c6ac94ec82aa", "company_url": "", "added": "2026-12-25", "posted": "2024-07-03"}, {"id": "radancy:46789232128", "company": "Webfleet", "size": "Large", "title": "Internship - Embedded Software Engineer", "category": "Software_DevOps", "role_type": "Internship", "german": "German_Plus", "location": "Leipzig, Germany", "cities": ["Leipzig"], "summary": "Develop embedded firmware in C/C++ and Python test automation for telematics IoT devices.", "url": "https://careers.webfleet.com/en/job/leipzig/internship-embedded-software-engineer/3261/46789232128", "company_url": "", "added": "2026-12-25", "posted": "2026-12-25"}, {"id": "adzuna:5974338890", "company": "Hapag-Lloyd", "size": "Large", "title": "Intern (m/f/d) Network Controlling Data Engineer", "category": "Analytics", "role_type": "Internship", "german": "No_German", "location": "Hamburg, Deutschland", "cities": ["Hamburg"], "summary": "Automate data processes and build Python scripts to support network controlling and partnership settlements.", "url": "https://hapag-lloyd.com", "company_url": "https://hapag-lloyd.com", "added": "2026-12-19", "posted": "2026-11-21"}, {"id": "smartrecruiters:744000167918906", "company": "Eurofins", "size": "Large", "title": "Working Student (m/f/d) Data Management & International Project Support", "category": "Analytics", "role_type": "Working_Student", "german": "No_German", "location": "Hamburg, de (Remote)", "cities": ["Hamburg", "Remote"], "summary": "Maintain laboratory master data, coordinate with international sites, and support LIMS migration using Excel.", "url": "https://jobs.smartrecruiters.com/Eurofins/744000167918906", "company_url": "", "added": "2026-12-18", "posted": "2026-12-18"}, {"id": "adzuna:6009982513", "company": "Airbus", "size": "Large", "title": "Intern (d/f/m) - Aftermarket Procurement for Aerostructure", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Finkenwerder, Hamburg", "cities": ["Hamburg"], "summary": "Support procurement contract administration, data analysis, and sourcing strategy for aerostructure parts.", "url": "https://ag.wd3.myworkdayjobs.com/Airbus", "company_url": "https://ag.wd3.myworkdayjobs.com/Airbus", "added": "2026-12-18", "posted": "2026-12-18"}, {"id": "adzuna:6006951120", "company": "Eventim Media House", "size": "Mid_Size", "title": "Working Student Search & Display Marketing (m/f/d)", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Hamburg, Deutschland", "cities": ["Hamburg"], "summary": "Support the marketing team in managing and optimizing search engine and display advertising campaigns on Google and Bing.", "url": "https://careers.eventim.de", "company_url": "https://careers.eventim.de", "added": "2026-12-18", "posted": "2026-12-16"}, {"id": "adzuna:6006953716", "company": "Impossible Founders", "size": "Startup_SME", "title": "Working Student Marketing (all genders)", "category": "Business", "role_type": "Working_Student", "german": "No_German", "location": "Hamburg, Deutschland", "cities": ["Hamburg"], "summary": "Manage LinkedIn, create content, and edit short videos for the company's external communication channels.", "url": "https://www.impossible-founders.com/", "company_url": "https://www.impossible-founders.com/", "added": "2026-12-18", "posted": "2026-12-16"}, {"id": "adzuna:6002765255", "company": "Impossible Cloud", "size": "Startup_SME", "title": "Strategic Finance Intern - Finance Operations & Automation", "category": "Business", "role_type": "Internship", "german": "No_German", "location": "Hamburg, Deutschland", "cities": ["Hamburg"], "summary": "Support finance operations and automate processes for a B2B cloud infrastructure company.", "url": "https://jobs.lever.co/impossiblecloud/e86d42ed-5f78-4ec6-9e70-2b0d63b190a7", "company_url": "https://jobs.lever.co/impossiblecloud", "added": "2026-12-18", "posted": "2026-12-13"}, {"id": "ashby:a8a2eeb5-00e3-417b-bc4a-afff66b2d018", "company": "Taktile", "size": "SME", "title": "People Ops Intern", "category": "HR", "role_type": "Internship", "german": "German_Plus", "location": "Berlin Office  (Hybrid)", "cities": ["Berlin"], "summary": "Coordinate employee onboarding, maintain HRIS data, and streamline People workflows using AI tools.", "url": "https://jobs.ashbyhq.com/taktile/a8a2eeb5-00e3-417b-bc4a-afff66b2d018", "company_url": "", "added": "2026-12-18", "posted": "2026-11-04"}, {"id": "ashby:287c0239-776d-4f48-b41d-fc88cd11bd25", "company": "Plancraft", "size": "SME", "title": "Intern GTM AI Growth Development (f/m/d)", "category": "Business", "role_type": "Internship", "german": "German_Plus", "location": "Hamburg (hybrid); Hamburg (hybrid)", "cities": ["Hamburg"], "summary": "Build and launch AI-powered growth experiments to generate qualified demand for the SaaS platform across Europe.", "url": "https://jobs.ashbyhq.com/plancraft/287c0239-776d-4f48-b41d-fc88cd11bd25", "company_url": "", "added": "2026-12-18", "posted": "2026-10-13"}]};
     const IS_PRO = DATA.mode === 'pro';
 
     const CAT = {
@@ -1613,6 +2333,50 @@
     let viewMode = 'cards'; // 'cards' | 'compact' | 'companies'
     let foldCompanies = true;
     let visibleLimit = PAGE_SIZE;
+    let sheetOpen = false;
+    let toastTimer = null;
+
+    const JOBS_BY_ID = new Map();
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-bar');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+    }
+
+    function scrollToListOnMobile() {
+      if (window.innerWidth > 760) return;
+      const sc = document.querySelector('.sticky-console');
+      if (sc) {
+        const y = sc.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY > y + 8) {
+          window.scrollTo({ top: Math.max(0, y - 2), behavior: 'smooth' });
+        }
+      }
+    }
 
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1729,6 +2493,7 @@
         _searchBlob: `${j.company} ${cleanedTitle} ${j.location} ${locInfo.label} ${j.summary || ''} ${CAT[j.category] || ''}`.toLowerCase(),
       };
     });
+    JOBS.forEach(j => JOBS_BY_ID.set(j.id, j));
 
     function filterJobs(exclude) {
       const term = q.trim().toLowerCase();
@@ -1796,6 +2561,8 @@
       const btn = document.getElementById('theme-toggle');
       btn.textContent = isDark ? '☀' : '☾';
       btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      const tc = document.getElementById('theme-color-meta');
+      if (tc) tc.setAttribute('content', isDark ? '#131311' : '#f8f7f3');
     }
 
     function initHeaderAndParams() {
@@ -1855,6 +2622,16 @@
       if (urlCo) companyFilter = urlCo;
       if (params.get('nogerman') === '1') onlyNoGerman = true;
       if (params.get('flex') === '1') onlyFlex = true;
+      const urlSaved = params.get('saved');
+      if (urlSaved) {
+        const imported = urlSaved.split(',').map(s => s.trim()).filter(id => JOBS_BY_ID.has(id));
+        if (imported.length) {
+          imported.forEach(id => savedIds.add(id));
+          persistSet(LS_SAVED, savedIds);
+          onlySaved = true;
+          setTimeout(() => showToast(`Loaded ${imported.length} synced saved ${imported.length === 1 ? 'role' : 'roles'}`), 250);
+        }
+      }
     }
 
     function syncUrl() {
@@ -2020,11 +2797,15 @@
             ${isViewed ? '<span class="pill-viewed">Viewed</span>' : ''}
           </div>
           <div class="card-meta">
-            <button class="company-btn" type="button" data-filter-company="${esc(j.company)}" title="Show all open roles at ${esc(j.company)}">${esc(j.company)}</button>
-            ${sizeBadge}
+            <span class="card-meta-co-row">
+              <button class="company-btn" type="button" data-filter-company="${esc(j.company)}" title="Show all open roles at ${esc(j.company)}">${esc(j.company)}</button>
+              ${sizeBadge}
+            </span>
             <span class="meta-dot">·</span>
-            <span>${esc(j._locLabel)}</span>
-            ${modeBadge}
+            <span class="card-meta-loc-row">
+              <span>${esc(j._locLabel)}</span>
+              ${modeBadge}
+            </span>
           </div>
           ${j.summary ? `<div class="card-summary">${esc(j.summary)}</div>` : ''}
           <div class="card-tags">
@@ -2037,10 +2818,15 @@
           </div>
         </div>
         <div class="card-right">
-          <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="${isSaved ? 'Remove from Saved' : 'Bookmark role'}" aria-label="Bookmark role">${isSaved ? '★' : '☆'}</button>
+          <div class="card-right-actions">
+            <button class="share-btn" type="button" data-share-job="${esc(j.id)}" title="Share role" aria-label="Share role">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2.5M5 5.2 8 2.2l3 3"/><path d="M3 9.5v3a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12.5v-3"/></svg>
+            </button>
+            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="${isSaved ? 'Remove from Saved' : 'Bookmark role'}" aria-label="Bookmark role">${isSaved ? '★' : '☆'}</button>
+          </div>
           <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">
             <span>${esc(relDate(j))}</span>
-            <span>↗</span>
+            <span class="date-arrow">↗</span>
           </a>
         </div>
       </article>`;
@@ -2063,7 +2849,17 @@
           <div class="c-title-cell">
             <a class="c-title" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">${esc(j._title)}</a>
             ${j._isNew ? '<span class="pill-new">New</span>' : ''}
-            ${j.summary ? '<button class="c-peek" type="button" data-peek="1" title="Toggle summary">···</button>' : ''}
+            ${j.summary ? '<button class="c-peek" type="button" data-peek="1" title="Toggle summary" aria-label="Toggle summary">···</button>' : ''}
+          </div>
+          <div class="c-mobile-meta">
+            <span class="c-m-co">${esc(j.company)}</span>
+            <span class="c-m-sep">·</span>
+            <span class="c-m-loc">${esc(j._locLabel)}</span>
+            <span class="c-m-tail">
+              ${modeBadge}
+              <span class="lang-dot ${j.german === 'No_German' ? 'no-de' : 'plus-de'}" title="${dotTitle}"></span>
+              <span class="c-m-age">${esc(relDate(j))}</span>
+            </span>
           </div>
           <div class="c-loc">
             <span>${esc(j._locLabel)}</span>
@@ -2104,13 +2900,20 @@
         if (CAT[j.category]) entry.cats.add(CAT[j.category]);
         if (j.german === 'No_German') entry.noDe++;
       }
-      const companies = [...map.values()].sort((a, b) => b.jobs.length - a.jobs.length || a.company.localeCompare(b.company));
+      const companies = [...map.values()].sort((a, b) =>
+        sortBy === 'company'
+          ? a.company.localeCompare(b.company)
+          : (b.jobs.length - a.jobs.length || a.company.localeCompare(b.company))
+      );
       const shown = companies.slice(0, visibleLimit);
 
       const html = `<div class="company-grid">` + shown.map(co => {
         const cityList = [...co.cities].slice(0, 3).join(' · ') || 'Germany';
         const sampleRoles = co.jobs.slice(0, 2).map(r => `<div class="co-role-item">• ${esc(r._title)}</div>`).join('');
-        const extra = co.jobs.length > 2 ? `<div class="co-more">+ ${co.jobs.length - 2} more open roles →</div>` : `<div class="co-more">View roles →</div>`;
+        const moreCnt = co.jobs.length - 2;
+        const extra = moreCnt > 0
+          ? `<div class="co-more">+ ${moreCnt} more open ${moreCnt === 1 ? 'role' : 'roles'} →</div>`
+          : `<div class="co-more">View ${co.jobs.length === 1 ? 'role' : 'roles'} →</div>`;
         return `
         <div class="co-card" data-select-company="${esc(co.company)}">
           <div class="co-top">
@@ -2149,6 +2952,126 @@
       document.getElementById('reset-filters').style.display = hasAny ? '' : 'none';
     }
 
+    function countSheetFilters() {
+      let n = 0;
+      if (type !== 'ALL') n++;
+      if (cat !== 'ALL') n++;
+      if (city !== 'ALL') n++;
+      if (onlyNoGerman) n++;
+      if (onlyFlex) n++;
+      if (companyFilter) n++;
+      return n;
+    }
+
+    function renderMobileSheet(filteredCount) {
+      const activeCnt = countSheetFilters();
+      const filterBtn = document.getElementById('mobile-filter-btn');
+      const badge = document.getElementById('mobile-filter-badge');
+      if (filterBtn && badge) {
+        filterBtn.classList.toggle('has-active', activeCnt > 0);
+        badge.textContent = activeCnt;
+      }
+
+      const backdrop = document.getElementById('filter-sheet-backdrop');
+      const panel = document.getElementById('filter-sheet');
+      if (!backdrop || !panel) return;
+      backdrop.classList.toggle('open', sheetOpen);
+      backdrop.setAttribute('aria-hidden', sheetOpen ? 'false' : 'true');
+      document.body.style.overflow = sheetOpen ? 'hidden' : '';
+      if (!sheetOpen) return;
+
+      const typeBase = filterJobs('type');
+      const typeCounts = {};
+      typeBase.forEach(j => { typeCounts[j.role_type] = (typeCounts[j.role_type] || 0) + 1; });
+
+      const catBase = filterJobs('cat');
+      const catCounts = { ALL: catBase.length };
+      Object.keys(CAT).forEach(k => { catCounts[k] = 0; });
+      catBase.forEach(j => { if (catCounts[j.category] !== undefined) catCounts[j.category]++; });
+
+      const cityBase = filterJobs('city');
+      const cityCounts = {};
+      cityBase.forEach(j => j._cities.forEach(c => { cityCounts[c] = (cityCounts[c] || 0) + 1; }));
+      const sheetCities = CITY_ORDER.filter(c => (cityCounts[c] || 0) > 0 || city === c);
+
+      const langCnt = filterJobs('lang').filter(j => j.german === 'No_German').length;
+      const flexCnt = filterJobs('flex').filter(j => j._isFlex).length;
+
+      panel.innerHTML = `
+        <div class="sheet-head">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head-row">
+            <span class="sheet-title">Filters &amp; Sort</span>
+            <button class="sheet-close" type="button" data-sheet-act="close" aria-label="Close filters">×</button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div>
+            <div class="sheet-sec-label">${IS_PRO ? 'Seniority Level' : 'Role Type'}</div>
+            <div class="sheet-pills">
+              <button class="sheet-pill ${type === 'ALL' ? 'active' : ''}" type="button" data-sheet-type="ALL">${IS_PRO ? 'All levels' : 'All types'} <span class="cnt">${typeBase.length}</span></button>
+              ${TYPE_ORDER.map(t => `<button class="sheet-pill ${type === t ? 'active' : ''} ${!(typeCounts[t] || 0) && type !== t ? 'zero' : ''}" type="button" data-sheet-type="${t}">${esc(TYPE_LABEL[t])} <span class="cnt">${typeCounts[t] || 0}</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="sheet-sec-label">Field</div>
+            <div class="sheet-pills">
+              <button class="sheet-pill ${cat === 'ALL' ? 'active' : ''}" type="button" data-sheet-cat="ALL">All <span class="cnt">${catCounts.ALL}</span></button>
+              ${Object.entries(CAT).map(([k, label]) => `<button class="sheet-pill ${cat === k ? 'active' : ''} ${!(catCounts[k] || 0) && cat !== k ? 'zero' : ''}" type="button" data-sheet-cat="${k}">${esc(label)} <span class="cnt">${catCounts[k] || 0}</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="sheet-sec-label">City</div>
+            <div class="sheet-pills">
+              <button class="sheet-pill ${city === 'ALL' ? 'active' : ''}" type="button" data-sheet-city="ALL">All Germany <span class="cnt">${cityBase.length}</span></button>
+              ${sheetCities.map(c => `<button class="sheet-pill ${city === c ? 'active' : ''}" type="button" data-sheet-city="${esc(c)}">${esc(CITY_LABEL[c] || c)} <span class="cnt">${cityCounts[c] || 0}</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="sheet-sec-label">Quick Preferences</div>
+            <div class="sheet-pills">
+              <button class="sheet-pill ${onlyNoGerman ? 'on-green' : ''}" type="button" data-sheet-act="lang">✓ Strictly No German <span class="cnt">${langCnt}</span></button>
+              <button class="sheet-pill ${onlyFlex ? 'on-blue' : ''}" type="button" data-sheet-act="flex">Remote / Hybrid <span class="cnt">${flexCnt}</span></button>
+              ${viewMode !== 'companies' ? `<button class="sheet-pill ${foldCompanies ? 'active' : ''}" type="button" data-sheet-act="fold">Fold same company</button>` : ''}
+            </div>
+          </div>
+
+          <div>
+            <div class="sheet-sec-label">Sort Order</div>
+            <div class="sheet-pills">
+              <button class="sheet-pill ${sortBy === 'newest' ? 'active' : ''}" type="button" data-sheet-sort="newest">${viewMode === 'companies' ? 'Most roles' : 'Newest first'}</button>
+              <button class="sheet-pill ${sortBy === 'company' ? 'active' : ''}" type="button" data-sheet-sort="company">Company A–Z</button>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="sheet-reset" type="button" data-sheet-act="reset">Reset</button>
+          <button class="sheet-apply" type="button" data-sheet-act="close">Show ${filteredCount} ${filteredCount === 1 ? 'role' : 'roles'}</button>
+        </div>
+      `;
+    }
+
+    function renderSavedSyncBar(filtered) {
+      const wrap = document.getElementById('saved-sync-bar');
+      if (!wrap) return;
+      if (!onlySaved || !filtered.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="saved-sync-bar">
+          <span class="saved-sync-copy">★ ${filtered.length} saved ${filtered.length === 1 ? 'role' : 'roles'} in this browser — send to laptop to apply:</span>
+          <div class="saved-sync-actions">
+            <button class="saved-sync-btn" id="copy-saved-list" type="button">Copy list</button>
+            <button class="saved-sync-btn saved-sync-btn-primary" id="copy-saved-sync" type="button">Copy sync link</button>
+          </div>
+        </div>
+      `;
+    }
+
     function render() {
       syncFacets();
       renderActiveChips();
@@ -2164,8 +3087,12 @@
       }
 
       document.getElementById('fold-wrap').style.display = viewMode === 'companies' ? 'none' : '';
+      const sortOpt0 = document.querySelector('#sort-select option[value="newest"]');
+      if (sortOpt0) sortOpt0.textContent = viewMode === 'companies' ? 'Most roles' : 'Newest first';
 
       const filtered = sortJobs(filterJobs(null));
+      renderMobileSheet(filtered.length);
+      renderSavedSyncBar(filtered);
       const uniqueCos = new Set(filtered.map(j => j.company)).size;
 
       document.getElementById('results-summary').innerHTML =
@@ -2305,6 +3232,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheetOpen) {
+        sheetOpen = false;
+        render();
+        return;
+      }
       if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
         e.preventDefault();
         document.getElementById('search').focus();
@@ -2317,6 +3249,125 @@
         document.getElementById('search').blur();
       }
     });
+
+    // Mobile expandable newsletter bar
+    document.getElementById('sub-mobile-toggle')?.addEventListener('click', () => {
+      const box = document.getElementById('sub-box');
+      const btn = document.getElementById('sub-mobile-toggle');
+      const cta = document.getElementById('sub-mobile-cta');
+      const expanded = box.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (cta) cta.textContent = expanded ? 'Close ▴' : 'Subscribe ▾';
+      if (expanded) {
+        const inp = box.querySelector('input[type="email"]');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      }
+    });
+
+    // Mobile Bottom Sheet filter drawer
+    document.getElementById('mobile-filter-btn')?.addEventListener('click', () => {
+      sheetOpen = true;
+      render();
+    });
+
+    document.getElementById('filter-sheet-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'filter-sheet-backdrop') {
+        sheetOpen = false;
+        render();
+        return;
+      }
+      const typeBtn = e.target.closest('[data-sheet-type]');
+      if (typeBtn) {
+        type = typeBtn.dataset.sheetType;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+      const catBtn = e.target.closest('[data-sheet-cat]');
+      if (catBtn) {
+        cat = catBtn.dataset.sheetCat;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+      const cityBtn = e.target.closest('[data-sheet-city]');
+      if (cityBtn) {
+        city = cityBtn.dataset.sheetCity;
+        visibleLimit = PAGE_SIZE;
+        syncUrl();
+        render();
+        return;
+      }
+      const sortBtn = e.target.closest('[data-sheet-sort]');
+      if (sortBtn) {
+        sortBy = sortBtn.dataset.sheetSort;
+        const sel = document.getElementById('sort-select');
+        if (sel) sel.value = sortBy;
+        visibleLimit = PAGE_SIZE;
+        render();
+        return;
+      }
+      const actBtn = e.target.closest('[data-sheet-act]');
+      if (actBtn) {
+        const act = actBtn.dataset.sheetAct;
+        if (act === 'close') { sheetOpen = false; render(); return; }
+        if (act === 'lang') { onlyNoGerman = !onlyNoGerman; visibleLimit = PAGE_SIZE; syncUrl(); render(); return; }
+        if (act === 'flex') { onlyFlex = !onlyFlex; visibleLimit = PAGE_SIZE; syncUrl(); render(); return; }
+        if (act === 'fold') {
+          foldCompanies = !foldCompanies;
+          const ft = document.getElementById('fold-toggle');
+          if (ft) ft.checked = foldCompanies;
+          visibleLimit = PAGE_SIZE;
+          render();
+          return;
+        }
+        if (act === 'reset') {
+          cat = 'ALL'; city = 'ALL'; type = 'ALL';
+          onlyNoGerman = false; onlyFlex = false; companyFilter = '';
+          visibleLimit = PAGE_SIZE;
+          syncUrl();
+          render();
+        }
+      }
+    });
+
+    // Saved sync bar actions (Copy list / Copy cross-device sync link)
+    document.getElementById('saved-sync-bar')?.addEventListener('click', (e) => {
+      if (e.target.closest('#copy-saved-list')) {
+        const savedJobs = sortJobs(filterJobs(null));
+        const text = savedJobs.map(j => `${j.company} — ${j._title} (${j._locLabel})\n${j.url}`).join('\n\n');
+        copyText(text, `Copied ${savedJobs.length} saved ${savedJobs.length === 1 ? 'role' : 'roles'}`);
+        return;
+      }
+      if (e.target.closest('#copy-saved-sync')) {
+        const savedJobs = sortJobs(filterJobs(null));
+        const ids = savedJobs.slice(0, 40).map(j => j.id).join(',');
+        const base = location.protocol === 'file:' ? (IS_PRO ? 'https://jobs.penghaus.com/pro/' : 'https://jobs.penghaus.com/') : (location.origin + location.pathname);
+        const syncUrl = `${base}?saved=${encodeURIComponent(ids)}`;
+        if (navigator.share && window.innerWidth <= 760) {
+          navigator.share({
+            title: `My Saved English Jobs (${savedJobs.length})`,
+            text: `Open on laptop to apply to ${savedJobs.length} saved English roles in Germany:`,
+            url: syncUrl,
+          }).catch(() => copyText(syncUrl, 'Sync link copied — open on laptop!'));
+        } else {
+          copyText(syncUrl, 'Sync link copied — open on laptop!');
+        }
+      }
+    });
+
+    // Back to top floating button
+    const bttBtn = document.getElementById('back-to-top');
+    if (bttBtn) {
+      window.addEventListener('scroll', () => {
+        bttBtn.classList.toggle('show', window.scrollY > 420);
+      }, { passive: true });
+      bttBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     document.getElementById('type-pills').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-type]');
@@ -2423,11 +3474,33 @@
     });
 
     document.getElementById('job-list').addEventListener('click', (e) => {
+      const shareBtn = e.target.closest('[data-share-job]');
+      if (shareBtn) {
+        e.preventDefault();
+        const j = JOBS_BY_ID.get(shareBtn.dataset.shareJob);
+        if (!j) return;
+        const shareTitle = `${j._title} at ${j.company}`;
+        const shareText = `${j._title} at ${j.company} (${j._locLabel}) — English role on jobs.penghaus.com`;
+        if (navigator.share && window.innerWidth <= 760) {
+          navigator.share({ title: shareTitle, text: shareText, url: j.url })
+            .catch(() => copyText(j.url, 'Role link copied'));
+        } else {
+          copyText(j.url, 'Role link copied');
+        }
+        return;
+      }
+
       const saveBtn = e.target.closest('[data-save-job]');
       if (saveBtn) {
         e.preventDefault();
         const id = saveBtn.dataset.saveJob;
-        if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          showToast('Removed from Saved');
+        } else {
+          savedIds.add(id);
+          showToast('★ Saved! Open ★ to send to laptop');
+        }
         persistSet(LS_SAVED, savedIds);
         render();
         return;
@@ -2450,6 +3523,10 @@
         visibleLimit = PAGE_SIZE;
         syncUrl();
         render();
+        if (companyFilter) {
+          scrollToListOnMobile();
+          showToast(`Filtered by ${companyFilter}`);
+        }
         return;
       }
 
@@ -2471,6 +3548,10 @@
         visibleLimit = PAGE_SIZE;
         syncUrl();
         render();
+        if (cat !== 'ALL') {
+          scrollToListOnMobile();
+          showToast(`Filtered by ${CAT[cat] || cat}`);
+        }
         return;
       }
 
@@ -2480,6 +3561,10 @@
         visibleLimit = PAGE_SIZE;
         syncUrl();
         render();
+        if (type !== 'ALL') {
+          scrollToListOnMobile();
+          showToast(`Filtered by ${TYPE_LABEL[type] || type}`);
+        }
         return;
       }
 
