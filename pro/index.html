@@ -297,12 +297,26 @@
       display: flex;
       align-items: center;
     }
+    .ui-ico {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .ui-ico-sm {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
     .search-icon {
       position: absolute;
       left: 11px;
-      font-size: 13px;
       color: var(--subtle);
       pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .search-input {
       width: 100%;
@@ -1353,7 +1367,20 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .star-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    .sub-mobile-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
     .saved-sync-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--amber);
@@ -2089,7 +2116,7 @@
         </div>
         <div class="sub-box" id="sub-box">
           <button class="sub-mobile-toggle" id="sub-mobile-toggle" type="button" aria-expanded="false">
-            <span>✉ Free Tue &amp; Fri digest</span>
+            <span class="sub-mobile-toggle-label"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Free Tue &amp; Fri digest</span></span>
             <span class="sub-mobile-toggle-cta" id="sub-mobile-cta">Subscribe ▾</span>
           </button>
           <div class="sub-copy">
@@ -2110,7 +2137,7 @@
     <div class="sticky-console">
       <div class="console-row1">
         <div class="search-wrap">
-          <span class="search-icon">⌕</span>
+          <span class="search-icon" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
           <input class="search-input" id="search" type="search" placeholder="Search role, company, skill, city…" aria-label="Search jobs" />
           <kbd class="search-kbd" id="search-kbd">/</kbd>
           <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">×</button>
@@ -2119,7 +2146,8 @@
         <div class="seg-group" id="type-pills" role="group" aria-label="Role level"></div>
 
         <button class="toggle-pill" id="toggle-lang" type="button" title="Show only jobs where German is not even listed as a plus">
-          <span>✓ No German</span>
+          <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>No German</span>
           <span class="cnt" id="cnt-nogerman"></span>
         </button>
 
@@ -2129,12 +2157,13 @@
         </button>
 
         <button class="mobile-filter-btn" id="mobile-filter-btn" type="button" aria-haspopup="dialog" aria-controls="filter-sheet">
-          <span>⚙ Filters</span>
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          <span>Filters</span>
           <span class="mobile-filter-badge" id="mobile-filter-badge">0</span>
         </button>
 
         <button class="toggle-pill" id="toggle-saved" type="button" title="View your bookmarked roles (stored locally in your browser)">
-          <span id="saved-icon">☆</span>
+          <span id="saved-icon" style="display:inline-flex;align-items:center;"></span>
           <span class="saved-label">Saved</span>
           <span class="cnt" id="cnt-saved">0</span>
         </button>
@@ -2204,7 +2233,7 @@
           <p class="strip-desc">Built as a solo side project. If it saved you hours of filtering out German-only JDs — or helped you land an interview — you can chip in €3 to help cover hosting &amp; AI token costs.</p>
         </div>
         <div class="strip-actions">
-          <a class="strip-btn strip-btn-primary" href="https://ko-fi.com/lylapeng" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi</a>
+          <a class="strip-btn strip-btn-primary" href="https://ko-fi.com/lylapeng" target="_blank" rel="noopener noreferrer"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Support on Ko-fi</span></a>
           <span class="strip-note">Optional · always free for job seekers</span>
         </div>
       </div>
@@ -2243,7 +2272,7 @@
     <div class="sheet-panel" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filters and sort"></div>
   </div>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
   <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
 
   <script>
@@ -2563,6 +2592,9 @@
 
     const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
     const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const ICON_STAR_EMPTY = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    const ICON_STAR_FILLED = '<svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    const ICON_CHECK = '<svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
     function updateThemeBtn() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -2681,7 +2713,7 @@
 
       const validSavedCnt = JOBS.filter(j => savedIds.has(j.id)).length;
       document.getElementById('cnt-saved').textContent = validSavedCnt;
-      document.getElementById('saved-icon').textContent = (onlySaved || validSavedCnt > 0) ? '★' : '☆';
+      document.getElementById('saved-icon').innerHTML = (onlySaved || validSavedCnt > 0) ? ICON_STAR_FILLED : ICON_STAR_EMPTY;
       document.getElementById('toggle-saved').classList.toggle('on-amber', onlySaved);
 
       // 3. Category tabs
@@ -2789,7 +2821,7 @@
       const isViewed = viewedIds.has(j.id);
       const isEntry = ENTRY_TYPES.has(j.role_type);
       const langChip = j.german === 'No_German'
-        ? '<span class="chip lang-no">✓ No German required</span>'
+        ? `<span class="chip lang-no">${ICON_CHECK}<span>No German required</span></span>`
         : '<span class="chip lang-plus">English · German a plus</span>';
       const modeBadge = j._workMode === 'Remote'
         ? '<span class="mode-badge mode-remote">Remote</span>'
@@ -2831,7 +2863,7 @@
             <button class="share-btn" type="button" data-share-job="${esc(j.id)}" title="Share role" aria-label="Share role">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2.5M5 5.2 8 2.2l3 3"/><path d="M3 9.5v3a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12.5v-3"/></svg>
             </button>
-            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="${isSaved ? 'Remove from Saved' : 'Bookmark role'}" aria-label="Bookmark role">${isSaved ? '★' : '☆'}</button>
+            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="${isSaved ? 'Remove from Saved' : 'Bookmark role'}" aria-label="Bookmark role">${isSaved ? ICON_STAR_FILLED : ICON_STAR_EMPTY}</button>
           </div>
           <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}">
             <span>${esc(relDate(j))}</span>
@@ -2887,7 +2919,7 @@
           </div>
           <div class="c-date">${esc(relDate(j))}</div>
           <div class="c-actions">
-            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="Bookmark role">${isSaved ? '★' : '☆'}</button>
+            <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-save-job="${esc(j.id)}" title="Bookmark role" aria-label="Bookmark role">${isSaved ? ICON_STAR_FILLED : ICON_STAR_EMPTY}</button>
             <a class="date-open" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-open-job="${esc(j.id)}" title="Open role">↗</a>
           </div>
         </div>
@@ -2954,7 +2986,7 @@
       if (type !== 'ALL') chips.push(`<button class="active-chip" type="button" data-clear="type">${esc(TYPE_LABEL[type])} ×</button>`);
       if (onlyNoGerman) chips.push(`<button class="active-chip" type="button" data-clear="lang">No German ×</button>`);
       if (onlyFlex) chips.push(`<button class="active-chip" type="button" data-clear="flex">Remote/Hybrid ×</button>`);
-      if (onlySaved) chips.push(`<button class="active-chip" type="button" data-clear="saved">Saved ★ ×</button>`);
+      if (onlySaved) chips.push(`<button class="active-chip" type="button" data-clear="saved">Saved ×</button>`);
       document.getElementById('active-chips').innerHTML = chips.join(' ');
 
       const hasAny = chips.length > 0 || q.trim() !== '';
@@ -3042,7 +3074,7 @@
           <div>
             <div class="sheet-sec-label">Quick Preferences</div>
             <div class="sheet-pills">
-              <button class="sheet-pill ${onlyNoGerman ? 'on-green' : ''}" type="button" data-sheet-act="lang">✓ Strictly No German <span class="cnt">${langCnt}</span></button>
+              <button class="sheet-pill ${onlyNoGerman ? 'on-green' : ''}" type="button" data-sheet-act="lang">${ICON_CHECK}<span>Strictly No German</span><span class="cnt">${langCnt}</span></button>
               <button class="sheet-pill ${onlyFlex ? 'on-blue' : ''}" type="button" data-sheet-act="flex">Remote / Hybrid <span class="cnt">${flexCnt}</span></button>
               ${viewMode !== 'companies' ? `<button class="sheet-pill ${foldCompanies ? 'active' : ''}" type="button" data-sheet-act="fold">Fold same company</button>` : ''}
             </div>
@@ -3072,7 +3104,7 @@
       }
       wrap.innerHTML = `
         <div class="saved-sync-bar">
-          <span class="saved-sync-copy">★ ${filtered.length} saved ${filtered.length === 1 ? 'role' : 'roles'} in this browser — send to laptop to apply:</span>
+          <span class="saved-sync-copy">${ICON_STAR_FILLED}<span>${filtered.length} saved ${filtered.length === 1 ? 'role' : 'roles'} in this browser — send to laptop to apply:</span></span>
           <div class="saved-sync-actions">
             <button class="saved-sync-btn" id="copy-saved-list" type="button">Copy list</button>
             <button class="saved-sync-btn saved-sync-btn-primary" id="copy-saved-sync" type="button">Copy sync link</button>
@@ -3114,7 +3146,7 @@
 
       if (!filtered.length) {
         const msg = onlySaved
-          ? 'You have no bookmarked roles matching these filters yet. Click ☆ on any role to save it here.'
+          ? 'You have no bookmarked roles matching these filters yet. Tap the star on any role to save it here.'
           : 'No matching English roles found. Try clearing a filter above.';
         el.innerHTML = `<div class="empty">${msg}</div>`;
         moreWrap.style.display = 'none';
@@ -3508,7 +3540,7 @@
           showToast('Removed from Saved');
         } else {
           savedIds.add(id);
-          showToast('★ Saved! Open ★ to send to laptop');
+          showToast('Saved — open Saved tab to send to laptop');
         }
         persistSet(LS_SAVED, savedIds);
         render();
