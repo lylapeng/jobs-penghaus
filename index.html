@@ -166,7 +166,7 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--muted);
+      color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -174,8 +174,13 @@
       font-size: 13.5px;
       transition: all 0.14s;
     }
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
     .icon-btn:hover {
-      color: var(--ink);
+      color: var(--accent);
       border-color: var(--border-hover);
     }
 
@@ -2073,7 +2078,7 @@
             <a href="/" id="nav-students">Students <span class="sw-cnt" id="sw-students-cnt"></span></a>
             <a href="/pro/" id="nav-pro">Full-Time <span class="sw-cnt" id="sw-pro-cnt"></span></a>
           </nav>
-          <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">☾</button>
+          <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark/light theme" aria-label="Toggle dark/light theme"></button>
         </div>
       </div>
 
@@ -2556,10 +2561,14 @@
       return { key: 'older', label: 'Earlier' };
     }
 
+    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
     function updateThemeBtn() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const btn = document.getElementById('theme-toggle');
-      btn.textContent = isDark ? '☀' : '☾';
+      btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+      btn.style.color = isDark ? '#ffffff' : '';
       btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
       const tc = document.getElementById('theme-color-meta');
       if (tc) tc.setAttribute('content', isDark ? '#131311' : '#f8f7f3');
