@@ -2216,9 +2216,9 @@
             <strong>Free twice-weekly digest</strong>
             <span>Tue &amp; Fri at 08:30 CET · Unsubscribe anytime</span>
           </div>
-          <form class="sub-form" id="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/runhua" method="post" target="bd-sub-frame" novalidate>
+          <form class="sub-form" id="sub-form" action="https://subscribe.penghaus.com/subscribe" method="post" novalidate>
             <input type="email" name="email" id="sub-email" placeholder="your@email.com" required autocomplete="email" aria-label="Email" />
-            <input type="hidden" value="1" name="embed" />
+            <input type="text" name="website" id="sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
             <input type="hidden" value="students" name="tag" id="sub-tag" />
             <button type="submit" id="sub-submit">Subscribe</button>
           </form>
@@ -2228,12 +2228,11 @@
               <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </span>
             <div class="sub-status-body">
-              <strong>Check your inbox to confirm</strong>
+              <strong id="sub-status-title">Check your inbox to confirm</strong>
               <span id="sub-status-detail">We sent a confirmation link to your email.</span>
             </div>
             <button class="sub-reset-btn" id="sub-reset" type="button">Change</button>
           </div>
-          <iframe name="bd-sub-frame" id="bd-sub-frame" title="Newsletter subscription" tabindex="-1" aria-hidden="true" style="display:none;width:0;height:0;border:0;"></iframe>
         </div>
       </div>
     </header>
@@ -3414,21 +3413,21 @@
       }
     });
 
-    // Inline newsletter subscription (submits to hidden iframe; no Buttondown redirect)
+    // Inline newsletter subscription via Cloudflare Worker + Resend API
     (function setupInlineSubscribe() {
+      const SUBSCRIBE_ENDPOINT = 'https://subscribe.penghaus.com/subscribe';
       const box = document.getElementById('sub-box');
       const form = document.getElementById('sub-form');
       const emailInput = document.getElementById('sub-email');
+      const hpInput = document.getElementById('sub-hp');
+      const tagInput = document.getElementById('sub-tag');
       const submitBtn = document.getElementById('sub-submit');
       const errEl = document.getElementById('sub-error');
+      const titleEl = document.getElementById('sub-status-title');
       const detailEl = document.getElementById('sub-status-detail');
       const resetBtn = document.getElementById('sub-reset');
-      const frame = document.getElementById('bd-sub-frame');
       const mobileCta = document.getElementById('sub-mobile-cta');
-      if (!box || !form || !emailInput || !submitBtn || !frame) return;
-
-      let pending = false;
-      let fallbackTimer = null;
+      if (!box || !form || !emailInput || !submitBtn) return;
 
       const showError = (msg) => {
         emailInput.classList.add('is-invalid');
@@ -3446,43 +3445,78 @@
         }
       };
 
-      const finishSuccess = (email) => {
-        if (!pending) return;
-        pending = false;
-        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Subscribe';
-        if (detailEl) {
-          detailEl.textContent = `Confirmation link sent to ${email} · Check Spam if needed`;
-        }
+      const showSubscribed = (title, detail, ctaLabel) => {
+        if (titleEl) titleEl.textContent = title;
+        if (detailEl) detailEl.textContent = detail;
         box.classList.add('is-subscribed', 'expanded');
-        if (mobileCta) mobileCta.textContent = 'Sent ✓';
-        emailInput.value = '';
+        if (mobileCta) mobileCta.textContent = ctaLabel || 'Sent ✓';
       };
+
+      // Handle redirect back from confirmation link (?subscribed=1|expired|error)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const subParam = params.get('subscribed');
+        if (subParam) {
+          if (subParam === '1') {
+            showSubscribed(
+              'You’re subscribed!',
+              'Watch your inbox Tue & Fri at 08:30 CET · Unsubscribe anytime',
+              'Subscribed ✓'
+            );
+          } else if (subParam === 'expired') {
+            box.classList.add('expanded');
+            showError('That confirmation link expired. Enter your email to get a fresh one.');
+          } else if (subParam === 'error') {
+            box.classList.add('expanded');
+            showError('Could not confirm your subscription. Please try again.');
+          }
+          params.delete('subscribed');
+          const qs = params.toString();
+          const cleanUrl = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
+          window.history.replaceState(null, '', cleanUrl);
+        }
+      } catch (e) {}
 
       emailInput.addEventListener('input', clearError);
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
         const email = emailInput.value.trim();
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          e.preventDefault();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
           showError('Please enter a valid email address.');
           emailInput.focus();
           return;
         }
         clearError();
-        emailInput.value = email;
-        pending = true;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
 
-        const onLoad = () => finishSuccess(email);
-        frame.addEventListener('load', onLoad, { once: true });
-        // Fallback in case cross-origin framing headers delay or suppress load
-        fallbackTimer = setTimeout(() => {
-          frame.removeEventListener('load', onLoad);
-          finishSuccess(email);
-        }, 1400);
+        try {
+          const res = await fetch(SUBSCRIBE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              tag: tagInput ? tagInput.value : 'students',
+              website: hpInput ? hpInput.value : '',
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Subscription failed. Please try again.');
+          }
+          emailInput.value = '';
+          showSubscribed(
+            'Check your inbox to confirm',
+            `Confirmation link sent to ${email} · Check Spam if needed`,
+            'Sent ✓'
+          );
+        } catch (err) {
+          showError(err && err.message ? err.message : 'Network error. Please try again.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Subscribe';
+        }
       });
 
       resetBtn?.addEventListener('click', () => {
